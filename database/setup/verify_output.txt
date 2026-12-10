@@ -1,29 +1,37 @@
 
-DATE_AND_TIME      
--------------------
-2026-12-10 12:07:13
+DATE_AND_TIME                                                                                                                                                                                           
+-------------------                                                                                                                                                                                     
+2026-12-10 15:22:57                                                                                                                                                                                     
 
 
 Session altered.
 
 
-NAME                             OPEN_MODE 
--------------------------------- ----------
-C_28925_GAEL_SSFMS_DB           MOUNTED  
+NAME                             OPEN_MODE                                                                                                                                                              
+-------------------------------- ----------                                                                                                                                                             
+C_28925_GAEL_SSFMS_DB            READ WRITE                                                                                                                                                             
 
 
-NAME                             LOG_MODE    
--------------------------------- ------------
-XE                              NOARCHIVELOG
+NAME                             LOG_MODE                                                                                                                                                               
+-------------------------------- ------------                                                                                                                                                           
+XE                               NOARCHIVELOG                                                                                                                                                           
 
 
-Error starting at line : 31 in command -
-ALTER SESSION SET CONTAINER = c_28925_gael_ssfms_db
-Error report -
-ORA-65024: Pluggable database C_28925_GAEL_SSFMS_DB is not open.
-Help: https://docs.oracle.com/error-help/db/ora-65024/
-CON_NAME 
-------------------------------
-CDB$ROOT
-no rows selected
-no rows selected
+Session altered.
+
+
+CON_NAME                                                                                                                                                                                                
+------------------------------                                                                                                                                                                          
+C_28925_GAEL_SSFMS_DB                                                                                                                                                                                   
+
+USERNAME        DEFAULT_TABLESPACE   TEMPORARY_TABLESPACE                                                                                                                                               
+--------------- -------------------- --------------------                                                                                                                                               
+GAEL_ADMIN      SSFMS_DATA           SSFMS_TEMP                                                                                                                                                         
+
+
+TABLESPACE_NAME    SIZE_MB AUT     MAX_MB                                                                                                                                                               
+--------------- ---------- --- ----------                                                                                                                                                               
+SSFMS_DATA             100 YES       1024                                                                                                                                                               
+SSFMS_IDX               50 YES        500                                                                                                                                                               
+SSFMS_TEMP              50 YES        500                                                                                                                                                               
+

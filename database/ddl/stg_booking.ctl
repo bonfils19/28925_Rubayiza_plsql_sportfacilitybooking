@@ -5,10 +5,11 @@
 -- Group      : C
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- ============================================================
--- Loads the raw CSV file into the all-text staging table. SKIP=1 ignores the header line.
+-- Loads the raw CSV file (24 columns) into the all-text staging table. SKIP=1 ignores the header line.
+-- Run from the database/ddl folder so the relative INFILE path resolves.
 OPTIONS (SKIP=1)
 LOAD DATA
-INFILE '../../data/ssfms_simple.csv'
+INFILE '../../data/ssfms_dataset.csv'
 TRUNCATE
 INTO TABLE stg_booking
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
@@ -35,9 +36,7 @@ TRAILING NULLCOLS
   discount_amount,
   price_charged,
   refund,
-  income_kept,
   payment_method,
   payment_status,
-  membership_plan,
-  reminder_opened
+  membership_plan
 )

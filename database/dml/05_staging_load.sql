@@ -1,4 +1,12 @@
-
+-- ============================================================
+-- Script     : 05_staging_load.sql
+-- Name       : Rubayiza Bonfils Gael
+-- Student ID : 28925
+-- Group      : C
+-- Project    : SSFMS - Smart Sports Facility Booking and Management System
+-- PDB        : c_28925_gael_ssfms_db
+-- ============================================================
+-- Task 7: create the staging tables, then load data/ssfms_dataset.csv into stg_booking.
 
 CONNECT gael_admin/gael@localhost:1521/c_28925_gael_ssfms_db
 SET ECHO ON
@@ -7,7 +15,7 @@ SET PAGESIZE 100
 SHOW USER
 SHOW CON_NAME
 
--- Staging table: one text column for each of the 26 columns of the raw file (data/ssfms_simple.csv).
+-- Staging table: one text column for each of the 24 columns of the raw file (data/ssfms_dataset.csv).
 -- The last two columns are helper columns filled during cleaning (06_clean.sql).
 CREATE TABLE stg_booking (
   booking_id         VARCHAR2(200),
@@ -31,11 +39,9 @@ CREATE TABLE stg_booking (
   discount_amount    VARCHAR2(200),
   price_charged      VARCHAR2(200),
   refund             VARCHAR2(200),
-  income_kept        VARCHAR2(200),
   payment_method     VARCHAR2(200),
   payment_status     VARCHAR2(200),
   membership_plan    VARCHAR2(200),
-  reminder_opened    VARCHAR2(200),
   discount_category  VARCHAR2(30),
   promo_code         VARCHAR2(30)
 ) TABLESPACE ssfms_data;
@@ -51,13 +57,13 @@ CREATE TABLE stg_clean_log (
 -- ------------------------------------------------------------
 -- LOAD THE RAW FILE. Use ONE of the two methods:
 --
--- Method 1 - SQL*Loader (command line, run from this folder, outside SQL*Plus):
+-- Method 1 - SQL*Loader (command line, run from the database/ddl folder, outside SQL*Plus):
 --   sqlldr userid=gael_admin/gael@//localhost:1521/c_28925_gael_ssfms_db control=stg_booking.ctl log=stg_booking.log
---   (the control file stg_booking.ctl reads ../../data/ssfms_simple.csv)
+--   (the control file stg_booking.ctl reads ../../data/ssfms_dataset.csv)
 --
 -- Method 2 - SQL Developer Import Data wizard:
---   Right-click the table STG_BOOKING > Import Data > choose data/ssfms_simple.csv >
---   tick "Header" > map the 26 columns in order > Finish.
+--   Right-click the table STG_BOOKING > Import Data > choose data/ssfms_dataset.csv >
+--   tick "Header" > map the 24 columns in order > Finish.
 -- ------------------------------------------------------------
 
 -- After the load, check the number of rows (expected: 4820)

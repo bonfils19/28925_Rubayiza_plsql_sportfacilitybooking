@@ -61,25 +61,37 @@ BEGIN
   UPDATE stg_booking SET cancel_reason = NULL WHERE cancel_reason = '-';
   log_step(4, 'Cancel reason "-" converted to NULL', SQL%ROWCOUNT);
 
-  -- Step 5: placeholder "No plan" becomes a real NULL
-  UPDATE stg_booking SET membership_plan = NULL WHERE membership_plan = 'No plan';
-  log_step(5, 'Membership "No plan" converted to NULL', SQL%ROWCOUNT);
+  -- Step 5: placeholder "None" / "No plan" becomes a real NULL
+  UPDATE stg_booking SET membership_plan = NULL WHERE membership_plan IN ('None', 'No plan');
+  log_step(5, 'Membership "None" converted to NULL', SQL%ROWCOUNT);
 
   -- Step 6: split discount_type into discount_category and promo_code
-  --         ("Promo WELCOME10" -> category Promo + code WELCOME10; "No discount" -> None)
+  --         ("Promo WELCOME10" -> category Promo + code WELCOME10; blank or "No discount" -> None)
   UPDATE stg_booking
      SET discount_category = CASE WHEN discount_type LIKE 'Promo %' THEN 'Promo'
-                                  WHEN discount_type = 'No discount' THEN 'None'
+                                  WHEN discount_type IS NULL OR discount_type = 'No discount' THEN 'None'
                                   ELSE discount_type END,
          promo_code        = CASE WHEN discount_type LIKE 'Promo %' THEN SUBSTR(discount_type, 7) END;
   log_step(6, 'Split discount type into category and promo code', SQL%ROWCOUNT);
 
-  -- Step 7: remove duplicate bookings (same booking_id), keep the first one
+  -- Step 7: convert the date from M/D/YYYY (as in the CSV, e.g. 9/1/2026) to YYYY-MM-DD
+  UPDATE stg_booking
+     SET play_date = TO_CHAR(TO_DATE(play_date, 'MM/DD/YYYY'), 'YYYY-MM-DD')
+   WHERE REGEXP_LIKE(play_date, '^[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}$');
+  log_step(7, 'Convert date M/D/YYYY to YYYY-MM-DD', SQL%ROWCOUNT);
+
+  -- Step 8: pad one-digit start hours with a zero (7:00:00 -> 07:00:00)
+  UPDATE stg_booking
+     SET start_time = '0' || start_time
+   WHERE REGEXP_LIKE(start_time, '^[0-9]:[0-5][0-9]');
+  log_step(8, 'Pad one-digit start hour with a leading zero', SQL%ROWCOUNT);
+
+  -- Step 9: remove duplicate bookings (same booking_id), keep the first one
   DELETE FROM stg_booking
    WHERE ROWID NOT IN (SELECT MIN(ROWID) FROM stg_booking GROUP BY booking_id);
-  log_step(7, 'Remove duplicate booking IDs (rows deleted)', SQL%ROWCOUNT);
+  log_step(9, 'Remove duplicate booking IDs (rows deleted)', SQL%ROWCOUNT);
 
-  -- Step 8: remove rows whose date or numbers are not valid, so the type conversion cannot fail
+  -- Step 10: remove rows whose date or numbers are not valid, so the type conversion cannot fail
   DELETE FROM stg_booking
    WHERE NOT REGEXP_LIKE(play_date, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
       OR NOT REGEXP_LIKE(start_time, '^[0-2][0-9]:[0-5][0-9]')
@@ -88,7 +100,7 @@ BEGIN
       OR NOT REGEXP_LIKE(original_price, '^[0-9]+(\.[0-9]+)?$')
       OR NOT REGEXP_LIKE(discount_amount, '^[0-9]+(\.[0-9]+)?$')
       OR NOT REGEXP_LIKE(refund, '^[0-9]+(\.[0-9]+)?$');
-  log_step(8, 'Remove rows with invalid date or number (rows deleted)', SQL%ROWCOUNT);
+  log_step(10, 'Remove rows with invalid date or number (rows deleted)', SQL%ROWCOUNT);
 
   COMMIT;
 END;

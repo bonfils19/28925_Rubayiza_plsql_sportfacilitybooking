@@ -67,7 +67,7 @@ SELECT s.booking_id,
        s.promo_code,
        p.plan_id,
        TO_NUMBER(s.discount_amount),
-       CASE s.reminder_opened WHEN 'Yes' THEN 1 ELSE 0 END
+       0   -- the CSV has no reminder column, so every booking starts as "not opened"
 FROM stg_booking s
 JOIN courts      c ON c.court_name = s.court
 JOIN price_tiers t ON t.tier_name  = s.price_time
