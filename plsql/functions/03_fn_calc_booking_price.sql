@@ -6,13 +6,8 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Function   : fn_calc_booking_price  (CALCULATION)
--- Purpose    : Price before discount = court hourly rate x hours x tier multiplier,
---              rounded to 2 decimals. Rates and multipliers are read from COURTS and
---              PRICE_TIERS, so a price change needs no code change.
--- Called from: prc_create_booking, prc_reschedule_booking, pkg_court_ops.change_court_rate.
--- Errors     : ORA-20003  court does not exist
---              ORA-20006  hours outside 1..MAX_HOURS_PER_BOOKING, or unknown price tier
+-- Price before discount = court hourly rate x hours x tier multiplier, rounded to 2 decimals.
+-- Errors: ORA-20003 court not found, ORA-20006 bad hours or unknown tier.
 
 CREATE OR REPLACE FUNCTION fn_calc_booking_price (
   p_court_id     IN courts.court_id%TYPE,

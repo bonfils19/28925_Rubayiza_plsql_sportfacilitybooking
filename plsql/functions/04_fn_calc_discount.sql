@@ -6,18 +6,9 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Function   : fn_calc_discount  (CALCULATION)
--- Purpose    : Money taken off the original price for one discount category:
---                None           -> 0
---                Package Credit -> the whole price (paid with package hours)
---                Membership     -> price x plan discount % (monthly plans only)
---                Promo          -> price x promo code discount %
---              Percentages are read from PLANS and PROMO_CODES. Rounded to 2 decimals,
---              the same way the loaded data was.
--- Called from: prc_create_booking, prc_reschedule_booking, pkg_court_ops.change_court_rate.
--- Errors     : ORA-20006  negative or missing price
---              ORA-20009  unknown category, unknown plan/promo, or a package plan used
---                         as a membership
+-- Discount for one category: None 0, Package Credit the whole price, Membership the plan %,
+-- Promo the promo code %. Rounded to 2 decimals like the loaded data.
+-- Errors: ORA-20006 bad price, ORA-20009 unknown category, plan or promo code.
 
 CREATE OR REPLACE FUNCTION fn_calc_discount (
   p_original_price    IN bookings.original_price%TYPE,

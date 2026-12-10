@@ -6,20 +6,11 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Procedure  : prc_reschedule_booking
--- Purpose    : Moves a booked session to another day/hour on the same court. If the
---              requested hour is taken, it moves forward hour by hour on that day and
---              takes the first free slot, then tells the caller where the booking went.
---              The price tier, original price and discount are worked out again for the
---              new time (same discount category, plan and promo code).
--- Parameters : p_booking_id        IN
---              p_new_date          IN OUT  requested date in, actual date out
---              p_new_start_hour    IN OUT  requested hour in, actual hour out
--- Transaction: one UPDATE, protected by SAVEPOINT sp_reschedule; the row is locked first.
---              The CALLER commits.
--- Errors     : ORA-20002 new date in the past / hour outside opening hours
---              ORA-20007 booking not found   ORA-20008 booking is not 'Booked'
---              ORA-20011 no free slot left on that day   ORA-20099 unexpected error
+-- Moves a booked session on the same court. If the hour is taken it takes the next free hour
+-- that day and returns the actual date and hour (IN OUT). Price and discount are recalculated.
+-- SAVEPOINT sp_reschedule; the caller commits.
+-- Errors: ORA-20002 date/hour, ORA-20007 not found, ORA-20008 not 'Booked',
+--         ORA-20011 no free slot that day, ORA-20099 unexpected.
 
 CREATE OR REPLACE PROCEDURE prc_reschedule_booking (
   p_booking_id     IN     bookings.booking_id%TYPE,

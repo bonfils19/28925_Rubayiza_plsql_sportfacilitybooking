@@ -6,21 +6,13 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Package    : pkg_court_ops (body = the code, including PRIVATE parts)
--- Bulk work  : A closed court can have up to 16 bookings a day, and a rate change can
---              touch every upcoming booking of a court. Instead of one SQL call per row,
---              rows are fetched BULK_FETCH_LIMIT at a time (BULK COLLECT ... LIMIT) and
---              written back with one FORALL per batch: far fewer switches between the
---              PL/SQL and SQL engines, and memory stays bounded.
--- Transaction: each public procedure sets a SAVEPOINT; on any error it closes its cursor,
---              rolls back to the savepoint and raises a clear message. The CALLER commits.
--- Errors     : ORA-20002 date in the past / bad period  ORA-20003 court not found
---              ORA-20006 reason missing or too long      ORA-20012 rate not positive
---              ORA-20099 unexpected error
+-- Rows are fetched BULK_FETCH_LIMIT at a time (BULK COLLECT ... LIMIT) and written with one
+-- FORALL per batch. Each public procedure uses a SAVEPOINT; the caller commits.
+-- Errors: ORA-20002 date/period, ORA-20003 court, ORA-20006 reason, ORA-20012 rate, ORA-20099.
 
 CREATE OR REPLACE PACKAGE BODY pkg_court_ops IS
 
-  -- ---------- PRIVATE collection types ----------
+  -- PRIVATE collection types
   TYPE t_id_tab     IS TABLE OF bookings.booking_id%TYPE;
   TYPE t_amount_tab IS TABLE OF bookings.original_price%TYPE;
   TYPE t_cat_tab    IS TABLE OF bookings.discount_category%TYPE;
@@ -29,7 +21,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_court_ops IS
   TYPE t_plan_tab   IS TABLE OF bookings.plan_id%TYPE;
   TYPE t_promo_tab  IS TABLE OF bookings.promo_code%TYPE;
 
-  -- ---------- PRIVATE explicit cursors ----------
+  -- PRIVATE explicit cursors
   -- Active bookings of one court on one day; rows are locked until the caller commits.
   CURSOR c_day_bookings (cp_court_id courts.court_id%TYPE, cp_date DATE) IS
     SELECT booking_id,
@@ -51,7 +43,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_court_ops IS
        AND booking_date >= TRUNC(SYSDATE)
        FOR UPDATE OF original_price;
 
-  -- ---------- PRIVATE helpers ----------
+  -- PRIVATE helpers
   FUNCTION get_court (p_court_id IN courts.court_id%TYPE) RETURN courts%ROWTYPE IS
     v_court courts%ROWTYPE;
   BEGIN
@@ -67,7 +59,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_court_ops IS
     DBMS_OUTPUT.PUT_LINE('[pkg_court_ops] ' || p_msg);
   END trace;
 
-  -- ---------- PUBLIC ----------
+  -- PUBLIC
   PROCEDURE close_court_for_day (
     p_court_id        IN  courts.court_id%TYPE,
     p_close_date      IN  bookings.booking_date%TYPE,

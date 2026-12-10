@@ -21,8 +21,7 @@ SET SERVEROUTPUT ON SIZE UNLIMITED FORMAT WRAPPED
 SPOOL 03_test_package_output.txt
 SHOW USER
 SHOW CON_NAME
--- Phase VI rule: data can only change on a weekend day that is not a holiday. These tests
--- change data, so they run on a simulated open day (pkg_clock, owner only, this session only).
+-- Phase VI: data only changes on a weekend that is not a holiday, so simulate one.
 EXEC pkg_clock.set_test_date(pkg_clock.next_open_day)
 SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI') AS run_at,
        TO_CHAR(TRUNC(SYSDATE + 7, 'IW'), 'YYYY-MM-DD DY', 'NLS_DATE_LANGUAGE=ENGLISH') AS test_monday
@@ -57,7 +56,6 @@ DECLARE
     RETURN v_new;
   END book;
 BEGIN
-  -- =================================================================
   pkg_test_util.start_section('pkg_court_ops.close_court_for_day (explicit cursor + BULK COLLECT LIMIT + FORALL)');
   v_id    := book('C04', v_wed, 9, p_promo => 'OFFPEAK5');   -- 24.00 - 1.20 = 22.80
   v_id    := book('C04', v_wed, 12);                         -- 30.00
@@ -121,7 +119,6 @@ BEGIN
   SELECT status INTO v_txt FROM bookings WHERE booking_id = v_other;
   pkg_test_util.check_text('K1-13', 'Rollback: after K1-11/K1-12 the C03 booking is still Booked', 'Booked', v_txt);
 
-  -- =================================================================
   pkg_test_util.start_section('pkg_court_ops.change_court_rate (explicit cursor + BULK COLLECT LIMIT + FORALL)');
   v_peak := book('C05', v_fri, 18);                    -- 20 x 1.30 = 26.00, no discount
   v_off  := book('C05', v_fri, 7, p_plan => 'P02');    -- 20 x 0.80 = 16.00, 10% = 1.60
@@ -166,7 +163,6 @@ BEGIN
   SELECT hourly_rate INTO v_num FROM courts WHERE court_id = 'C05';
   pkg_test_util.check_num('K2-11', 'Rollback: after K2-08/K2-09 the C05 rate is still 30', 30, v_num);
 
-  -- =================================================================
   pkg_test_util.start_section('pkg_court_ops.court_occupancy_pct (function)');
   SELECT ROUND(SUM(hours_booked) / (91 * 16) * 100, 1) INTO v_num FROM bookings
    WHERE court_id = 'C01' AND booking_date BETWEEN DATE '2026-09-01' AND DATE '2026-11-30'

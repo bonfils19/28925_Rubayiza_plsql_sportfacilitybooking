@@ -6,7 +6,7 @@ C_28925_GAEL_SSFMS_DB
 
 REAL_DATE_TIME                                                                                                                                                                                                              
 -----------------------------------------------------                                                                                                                                                                       
-2026-12-10 20:18 Thursday                                                                                                                                                                                                   
+2026-12-10 20:43 Thursday                                                                                                                                                                                                   
 
 === fn_dml_block_reason: weekday / weekend / holiday of the upcoming month ===                                                                                                                                             
 ID     Test case                                                              Expected                             Actual                               Result                                                              
@@ -89,7 +89,7 @@ ID     Test case                                                              Ex
 --------------------------------------------------------------------------------------------------------------------------------------------------------------                                                              
 A-01   DELETE from PAYMENTS on a holiday                                      ORA-20101                            ORA-20101                            PASS                                                                
        message: ORA-20101: DELETE on PAYMENTS denied: today (Saturday 2026-12-26) is a public holiday - Boxing Day. Changes are not allowed on public holidays.                                                             
-A-02   After ROLLBACK the denied attempt is still in AUDIT_LOG (+1)           20.00                                20.00                                PASS                                                                
+A-02   After ROLLBACK the denied attempt is still in AUDIT_LOG (+1)           36.00                                36.00                                PASS                                                                
 A-03   After ROLLBACK the business data is back (no test customers)           0.00                                 0.00                                 PASS                                                                
 
 SUMMARY: 49 passed, 0 failed, 49 checks.                                                                                                                                                                                   
@@ -98,20 +98,20 @@ Audit rows written by this test run:
 
   AUDIT_ID DB_USER     TIME     RULE_DATE  SIM TABLE_NAME   OPERATION RESULT   ROWS_AFF MESSAGE                                                                                                                             
 ---------- ----------- -------- ---------- --- ------------ --------- -------- -------- ----------------------------------------------------------------------                                                              
-        18 GAEL_ADMIN  20:18:31 2026-12-16 Y   CUSTOMERS    INSERT    DENIED            INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today                                                              
-        19 GAEL_ADMIN  20:18:31 2026-12-16 Y   COURTS       UPDATE    DENIED            UPDATE on COURTS denied: changes are not allowed on weekdays (today is                                                              
-        20 GAEL_ADMIN  20:18:31 2026-12-16 Y   PROMO_CODES  DELETE    DENIED            DELETE on PROMO_CODES denied: changes are not allowed on weekdays (tod                                                              
-        21 GAEL_ADMIN  20:18:31 2026-12-16 Y   BOOKINGS     UPDATE    DENIED            UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today                                                               
-        22 GAEL_ADMIN  20:18:31 2026-12-16 Y   BOOKINGS     DELETE    DENIED            DELETE on BOOKINGS denied: changes are not allowed on weekdays (today                                                               
-        23 GAEL_ADMIN  20:18:31 2026-12-16 Y   BOOKINGS     INSERT    DENIED            INSERT on BOOKINGS denied: changes are not allowed on weekdays (today                                                               
-        24 GAEL_ADMIN  20:18:31 2026-12-16 Y   CUSTOMERS    INSERT    DENIED            INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today                                                              
-        25 GAEL_ADMIN  20:18:31 2026-12-12 Y   CUSTOMERS    INSERT    ALLOWED           Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
-        26 GAEL_ADMIN  20:18:31 2026-12-12 Y   BOOKINGS     UPDATE    ALLOWED         3 Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
-        27 GAEL_ADMIN  20:18:31 2026-12-12 Y   BOOKINGS     UPDATE    ALLOWED         0 Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
-        28 GAEL_ADMIN  20:18:31 2026-12-12 Y   CUSTOMERS    DELETE    ALLOWED           Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
-        29 GAEL_ADMIN  20:18:31 2026-12-12 Y   BOOKINGS     INSERT    ALLOWED         1 Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
-        30 GAEL_ADMIN  20:18:31 2026-12-12 Y   PAYMENTS     INSERT    ALLOWED           Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
-        31 GAEL_ADMIN  20:18:31 2026-12-12 Y   CUSTOMERS    INSERT    ALLOWED           Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
-        32 GAEL_ADMIN  20:18:31 2026-12-26 Y   CUSTOMERS    INSERT    DENIED            INSERT on CUSTOMERS denied: today (Saturday 2026-12-26) is a public ho                                                              
-        33 GAEL_ADMIN  20:18:31 2026-12-26 Y   BOOKINGS     INSERT    DENIED            INSERT on BOOKINGS denied: today (Saturday 2026-12-26) is a public hol                                                              
-        34 GAEL_ADMIN  20:18:31 2026-12-26 Y   PAYMENTS     DELETE    DENIED            DELETE on PAYMENTS denied: today (Saturday 2026-12-26) is a public hol                                                              
+       491 GAEL_ADMIN  20:43:05 2026-12-16 Y   CUSTOMERS    INSERT    DENIED            INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today                                                              
+       492 GAEL_ADMIN  20:43:05 2026-12-16 Y   COURTS       UPDATE    DENIED            UPDATE on COURTS denied: changes are not allowed on weekdays (today is                                                              
+       493 GAEL_ADMIN  20:43:05 2026-12-16 Y   PROMO_CODES  DELETE    DENIED            DELETE on PROMO_CODES denied: changes are not allowed on weekdays (tod                                                              
+       494 GAEL_ADMIN  20:43:05 2026-12-16 Y   BOOKINGS     UPDATE    DENIED            UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today                                                               
+       495 GAEL_ADMIN  20:43:05 2026-12-16 Y   BOOKINGS     DELETE    DENIED            DELETE on BOOKINGS denied: changes are not allowed on weekdays (today                                                               
+       496 GAEL_ADMIN  20:43:05 2026-12-16 Y   BOOKINGS     INSERT    DENIED            INSERT on BOOKINGS denied: changes are not allowed on weekdays (today                                                               
+       497 GAEL_ADMIN  20:43:05 2026-12-16 Y   CUSTOMERS    INSERT    DENIED            INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today                                                              
+       498 GAEL_ADMIN  20:43:05 2026-12-12 Y   CUSTOMERS    INSERT    ALLOWED           Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
+       499 GAEL_ADMIN  20:43:05 2026-12-12 Y   BOOKINGS     UPDATE    ALLOWED         3 Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
+       500 GAEL_ADMIN  20:43:05 2026-12-12 Y   BOOKINGS     UPDATE    ALLOWED         0 Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
+       501 GAEL_ADMIN  20:43:06 2026-12-12 Y   CUSTOMERS    DELETE    ALLOWED           Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
+       502 GAEL_ADMIN  20:43:06 2026-12-12 Y   BOOKINGS     INSERT    ALLOWED         1 Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
+       503 GAEL_ADMIN  20:43:06 2026-12-12 Y   PAYMENTS     INSERT    ALLOWED           Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
+       504 GAEL_ADMIN  20:43:06 2026-12-12 Y   CUSTOMERS    INSERT    ALLOWED           Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
+       505 GAEL_ADMIN  20:43:06 2026-12-26 Y   CUSTOMERS    INSERT    DENIED            INSERT on CUSTOMERS denied: today (Saturday 2026-12-26) is a public ho                                                              
+       506 GAEL_ADMIN  20:43:06 2026-12-26 Y   BOOKINGS     INSERT    DENIED            INSERT on BOOKINGS denied: today (Saturday 2026-12-26) is a public hol                                                              
+       507 GAEL_ADMIN  20:43:06 2026-12-26 Y   PAYMENTS     DELETE    DENIED            DELETE on PAYMENTS denied: today (Saturday 2026-12-26) is a public hol                                                              

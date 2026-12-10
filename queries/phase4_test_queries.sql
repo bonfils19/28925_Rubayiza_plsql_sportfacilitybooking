@@ -31,9 +31,7 @@ COLUMN payment_method FORMAT A14
 COLUMN status         FORMAT A10
 COLUMN cancel_reason  FORMAT A22
 
--- ============================================================
 -- Part 1: JOINS
--- ============================================================
 -- 1.1 Inner join of four tables: first 10 bookings with court, customer, price tier and payment
 SELECT b.booking_id, b.booking_date, b.start_hour, c.court_name, u.customer_name,
        t.tier_name, b.original_price - b.discount_amount AS price_charged, p.payment_method
@@ -61,9 +59,7 @@ WHERE p.payment_status = 'Refunded'
 ORDER BY p.refund_amount DESC
 FETCH FIRST 10 ROWS ONLY;
 
--- ============================================================
 -- Part 2: GROUP BY
--- ============================================================
 -- 2.1 Bookings and income per sport
 SELECT c.sport,
        COUNT(*)                                                              AS bookings,
@@ -98,9 +94,7 @@ GROUP BY start_hour
 ORDER BY bookings DESC
 FETCH FIRST 5 ROWS ONLY;
 
--- ============================================================
 -- Part 3: SUBQUERIES
--- ============================================================
 -- 3.1 Customers who spent more than the average customer (subquery in HAVING)
 SELECT u.customer_id, u.customer_name, u.customer_type,
        SUM(b.original_price - b.discount_amount) AS total_spent
@@ -141,9 +135,7 @@ FROM promo_codes
 WHERE promo_code IN (SELECT promo_code FROM bookings WHERE promo_code IS NOT NULL)
 ORDER BY promo_code;
 
--- ============================================================
 -- Part 4: VIEWS
--- ============================================================
 -- 4.1 Reporting view (joins six tables, WITH READ ONLY)
 SELECT booking_id, booking_date, court_name, customer_name, status, price_charged, refund_amount, income_kept
 FROM vw_booking_details

@@ -6,21 +6,10 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Procedure  : prc_cancel_booking
--- Purpose    : A customer cancels a booked session. The booking becomes 'Cancelled' with
---              its reason, and the payment gets the refund from fn_calc_refund and the
---              matching status (Refunded / Partially Refunded / Paid / Package Credit).
--- Parameters : p_booking_id, p_cancel_reason  IN
---              p_refund_amount                OUT  money returned to the customer
---              p_cancel_time                  IN   when the customer cancelled (default now);
---                                                  lets tests and back-office staff record
---                                                  a cancellation received earlier
--- Transaction: booking UPDATE and payment UPDATE are one unit (SAVEPOINT sp_cancel_booking).
---              The booking row is locked (FOR UPDATE) so two cancellations of the same
---              booking cannot both pay a refund. The CALLER commits.
--- Errors     : ORA-20006 reason missing or too long   ORA-20007 booking or payment not found
---              ORA-20008 booking is not 'Booked' or the session has already started
---              ORA-20099 unexpected error
+-- Cancels a booked session and refunds the payment with fn_calc_refund. The booking is locked
+-- FOR UPDATE so a refund cannot be paid twice. SAVEPOINT sp_cancel_booking; the caller commits.
+-- Errors: ORA-20006 bad reason, ORA-20007 not found, ORA-20008 not 'Booked' or already started,
+--         ORA-20099 unexpected.
 
 CREATE OR REPLACE PROCEDURE prc_cancel_booking (
   p_booking_id    IN  bookings.booking_id%TYPE,

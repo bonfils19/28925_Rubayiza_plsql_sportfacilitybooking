@@ -62,7 +62,6 @@ DECLARE
     RETURN v_out;
   END last_audit_rows;
 BEGIN
-  -- =================================================================
   pkg_test_util.start_section('fn_dml_block_reason: weekday / weekend / holiday of the upcoming month');
   pkg_test_util.check_text('R1-01', 'Weekday: Thursday 2026-12-10',               'WEEKDAY', fn_dml_block_reason(DATE '2026-12-10', DATE '2026-12-10'));
   pkg_test_util.check_text('R1-02', 'Edge: Friday 2026-12-11 (last weekday)',     'WEEKDAY', fn_dml_block_reason(DATE '2026-12-11', DATE '2026-12-11'));
@@ -83,7 +82,6 @@ BEGIN
   pkg_test_util.check_text('R1-15', 'Real date ' || TO_CHAR(SYSDATE, 'Dy YYYY-MM-DD', 'NLS_DATE_LANGUAGE=ENGLISH') ||
                            ' (clock cleared, not simulated)', 'N', pkg_clock.is_simulated);
 
-  -- =================================================================
   pkg_test_util.start_section('Weekday (Wednesday 2026-12-16): INSERT / UPDATE / DELETE are DENIED');
   pkg_clock.set_test_date(c_weekday);
   BEGIN
@@ -141,7 +139,6 @@ BEGIN
   SELECT COUNT(*) INTO v_num FROM bookings WHERE booking_id = 'BK00001' AND reminder_opened = 0;
   pkg_test_util.check_num('W-14', 'Nothing changed: BK00001 still there, not updated', 1, v_num);
 
-  -- =================================================================
   pkg_test_util.start_section('Weekend (Saturday 2026-12-12): INSERT / UPDATE / DELETE are ALLOWED');
   pkg_clock.set_test_date(c_weekend);
   INSERT INTO customers (customer_id, customer_name, age_group, customer_type) VALUES ('CUT002', 'Weekend Test', '21-25', 'Individual');
@@ -174,7 +171,6 @@ BEGIN
   END;
   pkg_test_util.check_text('E-12', 'The attempt is still logged as ALLOWED', 'CUSTOMERS/INSERT/ALLOWED/GAEL_ADMIN', last_audit);
 
-  -- =================================================================
   pkg_test_util.start_section('Holiday (Saturday 2026-12-26, Boxing Day): INSERT is DENIED');
   pkg_clock.set_test_date(c_holiday);
   BEGIN
@@ -195,7 +191,6 @@ BEGIN
   END;
   pkg_test_util.check_text('H-05', 'Audit row: denied booking insert', 'BOOKINGS/INSERT/DENIED/GAEL_ADMIN', last_audit);
 
-  -- =================================================================
   pkg_test_util.start_section('A denied attempt survives the ROLLBACK (autonomous transaction)');
   SELECT COUNT(*) INTO v_before FROM audit_log WHERE result = 'DENIED';
   BEGIN

@@ -12,9 +12,8 @@
 --           HOLIDAYS and pkg_clock are blocked by privileges.
 --   Part 2  SSFMS_VIEWER (reporting): may read the report views only.
 --   Part 3  GAEL_ADMIN reads the audit rows written for SSFMS_STAFF.
--- Each statement is echoed, followed by Oracle's answer. "EXPECTED" lines say what must
--- happen. The weekday results assume the script runs Monday-Friday (as recorded); on a
--- weekend the three DML statements in Part 1 are allowed instead and rolled back.
+-- Each EXPECTED line is followed by Oracle's answer. The weekday results assume a
+-- Monday-Friday run; on a weekend the Part 1 changes are allowed and rolled back.
 -- Run from tests/phase6:  sqlplus /nolog @02_test_access_control.sql
 
 SET ECHO OFF

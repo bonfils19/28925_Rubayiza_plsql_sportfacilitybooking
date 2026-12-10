@@ -9,7 +9,7 @@ ID     Test case                                                              Ex
 --------------------------------------------------------------------------------------------------------------------------------------------------------------                                                              
 J-01   Unsafe search for "x' OR '1'='1" returns EVERY customer                330.00                               330.00                               PASS                                                                
 J-02   Unsafe count of "bookings WHERE 1=0" is falsified to 0                 0.00                                 0.00                                 PASS                                                                
-J-03   Unsafe count via UNION reads the hidden AUDIT_LOG instead              37.00                                37.00                                PASS                                                                
+J-03   Unsafe count via UNION reads the hidden AUDIT_LOG instead              510.00                               510.00                               PASS                                                                
 
 === The protection: pkg_secure_search (bind variables + whitelist + DBMS_ASSERT) ===                                                                                                                                       
 ID     Test case                                                              Expected                             Actual                               Result                                                              

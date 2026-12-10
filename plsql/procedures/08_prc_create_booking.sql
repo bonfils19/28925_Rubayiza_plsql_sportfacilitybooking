@@ -6,28 +6,11 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Procedure  : prc_create_booking
--- Purpose    : The main task of the app: a customer books a court for a future session.
---              It checks the customer, date, group size and free slot, works out the price
---              tier, original price and the one discount allowed, then saves the booking
---              (status 'Booked') AND its payment.
--- Parameters : IN      customer, court, date, start hour, hours, players, payment method,
---                      booked via, plan id OR promo code (optional)
---              OUT     p_booking_id     new BKnnnnn number
---                      p_price_charged  amount the customer pays (0 for package credit)
--- Rules      : - one discount per booking: package credit, monthly membership or promo
---              - Student Monthly plan only for Student customers
---              - WELCOME10   only on a customer's first booking
---              - OFFPEAK5    only for OFFPEAK sessions
---              - TEAMNIGHT10 only for TEAMNIGHT_HOURS-hour sessions with >= TEAMNIGHT_MIN_PLAYERS
---              - "Package Credit" payment only with a package plan
--- Transaction: booking + payment must both be saved or neither. SAVEPOINT sp_create_booking
---              is set first; any error rolls back to it, so nothing half-done is left.
---              The CALLER commits.
--- Errors     : ORA-20002 date in the past / outside opening hours  ORA-20003 court not found
---              ORA-20004 customer not found                        ORA-20005 slot taken
---              ORA-20006 invalid input value                       ORA-20009 discount not allowed
---              ORA-20099 unexpected error
+-- Books a court for a future session: checks customer, date, players and free slot, prices it,
+-- applies at most one discount, then saves the booking ('Booked') and its payment together.
+-- SAVEPOINT sp_create_booking undoes both on any error; the caller commits.
+-- Errors: ORA-20002 date/hours, ORA-20003 court, ORA-20004 customer, ORA-20005 slot taken,
+--         ORA-20006 invalid input, ORA-20009 discount not allowed, ORA-20099 unexpected.
 
 CREATE OR REPLACE PROCEDURE prc_create_booking (
   p_customer_id    IN  bookings.customer_id%TYPE,
@@ -92,7 +75,6 @@ BEGIN
     RAISE e_slot_taken;
   END IF;
 
-  -- 4. Price before discount.
   v_tier_id        := fn_get_price_tier(v_booking_date, p_start_hour);
   v_original_price := fn_calc_booking_price(p_court_id, p_hours_booked, v_tier_id);
 

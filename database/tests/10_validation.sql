@@ -23,12 +23,10 @@ SPOOL 10_validation_output.txt
 SHOW USER
 SHOW CON_NAME
 
--- ============================================================
 -- 1. Row counts: staging vs tables
 --    bookings and payments hold one row per staging row; customers hold one row per
 --    distinct customer_id; courts, price tiers, plans and promo codes are reference
 --    data inserted directly, compared with the distinct values found in staging.
--- ============================================================
 COLUMN table_name FORMAT A12
 SELECT 'bookings' AS table_name, (SELECT COUNT(*) FROM stg_booking) AS staging_rows,
        (SELECT COUNT(*) FROM bookings) AS table_rows FROM dual
@@ -50,9 +48,7 @@ SELECT COUNT(*) AS staging_rows_not_loaded
 FROM stg_booking s
 WHERE NOT EXISTS (SELECT 1 FROM bookings b WHERE b.booking_id = s.booking_id);
 
--- ============================================================
 -- 2. Orphan check: every foreign key value finds its parent (all expected: 0)
--- ============================================================
 SELECT 'bookings -> courts' AS relationship, COUNT(*) AS orphans
 FROM bookings b WHERE NOT EXISTS (SELECT 1 FROM courts c WHERE c.court_id = b.court_id)
 UNION ALL
@@ -76,9 +72,7 @@ UNION ALL
 SELECT 'bookings without payment', COUNT(*)
 FROM bookings b WHERE NOT EXISTS (SELECT 1 FROM payments p WHERE p.booking_id = b.booking_id);
 
--- ============================================================
 -- 3. Constraint and index status
--- ============================================================
 -- Constraints that are NOT enabled and validated (expected: no rows)
 COLUMN constraint_name FORMAT A32
 SELECT constraint_name, table_name, status, validated
@@ -98,9 +92,7 @@ FROM user_indexes
 WHERE table_name IN ('COURTS','CUSTOMERS','PRICE_TIERS','PLANS','PROMO_CODES','BOOKINGS','PAYMENTS')
 ORDER BY table_name, index_name;
 
--- ============================================================
 -- 4. Business checks on the loaded values (all expected: 0)
--- ============================================================
 SELECT 'cancelled without reason' AS check_name, COUNT(*) AS problems
 FROM bookings WHERE status = 'Cancelled' AND cancel_reason IS NULL
 UNION ALL
@@ -129,7 +121,6 @@ SELECT (SELECT SUM(original_price - discount_amount) FROM bookings)  AS charged_
        (SELECT SUM(TO_NUMBER(refund)) FROM stg_booking)               AS refunds_in_raw_file
 FROM dual;
 
--- ============================================================
 -- 5. Task 5: execution plan before and after an index
 --    Query: the court-availability check ("what is booked on court C01 on 15 Sep 2026?"),
 --    the most frequent search in the system. Without an index on court and date, Oracle must
@@ -137,7 +128,6 @@ FROM dual;
 --    IDX_BOOKINGS_COURT_DATE_HOUR it jumps straight to the few matching rows (INDEX RANGE SCAN).
 --    The indexes that could serve this query are made INVISIBLE for the "before" plan,
 --    then VISIBLE again. INVISIBLE keeps the index maintained but hidden from the optimizer.
--- ============================================================
 EXEC DBMS_STATS.GATHER_SCHEMA_STATS(USER);
 
 ALTER INDEX idx_bookings_court_date_hour INVISIBLE;

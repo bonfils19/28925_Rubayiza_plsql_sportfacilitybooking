@@ -7,7 +7,7 @@ C_28925_GAEL_SSFMS_DB
 
 RUN_AT           TEST_MONDAY                                                                                                                                                                                                
 ---------------- -----------------------                                                                                                                                                                                    
-2026-12-10 20:18 2026-12-14 MON                                                                                                                                                                                             
+2026-12-10 20:43 2026-12-14 MON                                                                                                                                                                                             
 
 === pkg_court_ops.close_court_for_day (explicit cursor + BULK COLLECT LIMIT + FORALL) ===                                                                                                                                  
 ID     Test case                                                              Expected                             Actual                               Result                                                              

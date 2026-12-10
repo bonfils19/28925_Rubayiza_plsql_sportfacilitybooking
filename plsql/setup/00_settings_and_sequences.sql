@@ -6,21 +6,14 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Phase V support objects. Run once before the functions, procedures and package.
---   1. SSFMS_SETTINGS   : business values that may change (opening hours, refund rules,
---                         promo limits ...). The PL/SQL code reads them with fn_get_setting
---                         instead of writing the numbers into the code.
---   2. SEQ_BOOKING_NO / SEQ_CUSTOMER_NO : generate new BKnnnnn / CUnnnn numbers.
---                         They start after the highest number loaded in Phase IV.
---   3. Status 'Booked'  : a booking made for a future date is 'Booked' until it is played
---                         ('Completed'), missed ('No-Show') or 'Cancelled'. The Phase IV
---                         check constraint, column default and the unique "one active
---                         booking per court and hour" index are extended to include it.
--- The script is safe to run more than once.
+-- Phase V support objects (safe to run more than once):
+--   1. SSFMS_SETTINGS: business values read by fn_get_setting instead of hard-coded numbers
+--   2. SEQ_BOOKING_NO / SEQ_CUSTOMER_NO for new BKnnnnn / CUnnnn numbers
+--   3. 'Booked' status for future bookings (check constraint, default and unique index)
 
 SET SERVEROUTPUT ON
 
--- ---------- 1. Settings table ----------
+-- 1. Settings table
 DECLARE
   v_count PLS_INTEGER;
 BEGIN
@@ -62,7 +55,7 @@ WHEN NOT MATCHED THEN INSERT (setting_key, setting_value, description) VALUES (n
 
 COMMIT;
 
--- ---------- 2. Sequences for new booking / customer numbers ----------
+-- 2. Sequences for new booking / customer numbers
 DECLARE
   v_count PLS_INTEGER;
   v_start NUMBER;
@@ -83,7 +76,7 @@ BEGIN
 END;
 /
 
--- ---------- 3. Add the 'Booked' status ----------
+-- 3. Add the 'Booked' status
 ALTER TABLE bookings DROP CONSTRAINT ck_bookings_status;
 ALTER TABLE bookings ADD CONSTRAINT ck_bookings_status
   CHECK (status IN ('Booked','Completed','Cancelled','No-Show'));

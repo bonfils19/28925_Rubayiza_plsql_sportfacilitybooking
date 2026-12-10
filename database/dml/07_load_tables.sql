@@ -16,7 +16,7 @@ SET PAGESIZE 100
 SHOW USER
 SHOW CON_NAME
 
--- ---------- 1. Parent tables with reference data ----------
+-- 1. Parent tables with reference data
 INSERT INTO price_tiers (tier_id, tier_name, price_multiplier, tier_rule) VALUES ('PEAK',    'Peak (busy)',      1.30, 'Weekdays 17:00-21:59 and weekends 09:00-17:59');
 INSERT INTO price_tiers (tier_id, tier_name, price_multiplier, tier_rule) VALUES ('NORMAL',  'Normal',           1.00, 'All other times');
 INSERT INTO price_tiers (tier_id, tier_name, price_multiplier, tier_rule) VALUES ('OFFPEAK', 'Off-peak (quiet)', 0.80, 'Weekdays 06:00-10:59');
@@ -41,13 +41,13 @@ INSERT INTO courts (court_id, court_name, sport, hourly_rate) VALUES ('C08', 'Ba
 INSERT INTO courts (court_id, court_name, sport, hourly_rate) VALUES ('C09', 'Badminton Court 2',  'Badminton',  15);
 INSERT INTO courts (court_id, court_name, sport, hourly_rate) VALUES ('C10', 'Volleyball Court',   'Volleyball', 25);
 
--- ---------- 2. Customers (one row per customer, taken from the staging data) ----------
+-- 2. Customers (one row per customer, taken from the staging data)
 INSERT INTO customers (customer_id, customer_name, age_group, customer_type)
 SELECT customer_id, MIN(customer_name), MIN(age_group), MIN(customer_type)
 FROM stg_booking
 GROUP BY customer_id;
 
--- ---------- 3. Bookings (child of courts, customers, price_tiers, plans, promo_codes) ----------
+-- 3. Bookings (child of courts, customers, price_tiers, plans, promo_codes)
 INSERT INTO bookings (booking_id, booking_date, start_hour, hours_booked, court_id, customer_id, booked_via, players,
                       status, cancel_reason, tier_id, original_price, discount_category, promo_code, plan_id,
                       discount_amount, reminder_opened)
@@ -73,14 +73,14 @@ JOIN courts      c ON c.court_name = s.court
 JOIN price_tiers t ON t.tier_name  = s.price_time
 LEFT JOIN plans  p ON p.plan_name  = s.membership_plan;
 
--- ---------- 4. Payments (child of bookings) ----------
+-- 4. Payments (child of bookings)
 INSERT INTO payments (payment_id, booking_id, payment_method, payment_status, refund_amount)
 SELECT 'PAY' || SUBSTR(booking_id, 3), booking_id, payment_method, payment_status, TO_NUMBER(refund)
 FROM stg_booking;
 
 COMMIT;
 
--- ---------- Rows loaded ----------
+-- Rows loaded
 SELECT 'price_tiers' AS table_name, COUNT(*) AS row_count FROM price_tiers
 UNION ALL SELECT 'plans',       COUNT(*) FROM plans
 UNION ALL SELECT 'promo_codes', COUNT(*) FROM promo_codes

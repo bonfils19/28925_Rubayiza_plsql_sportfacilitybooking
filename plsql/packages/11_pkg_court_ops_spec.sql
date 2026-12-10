@@ -6,17 +6,8 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Package    : pkg_court_ops (specification = the PUBLIC part)
--- Purpose    : Court-level operations for the venue manager. Each one works on a whole
---              court, so it can touch many bookings at once:
---                close_court_for_day  - court shut (maintenance, rain on an outdoor pitch):
---                                       cancel every booking on it that day with a full refund
---                change_court_rate    - new hourly rate; upcoming bookings are re-priced
---                                       when the new price is LOWER (price protection:
---                                       a customer never pays more than they were quoted)
---                court_occupancy_pct  - share of opening hours a court was booked
--- Hidden     : the explicit cursors, collection types, get_court and trace live only in
---              the body; other users cannot call them or depend on them.
+-- Court-level operations for the venue manager. Cursors, collection types and helpers
+-- are private to the body.
 
 CREATE OR REPLACE PACKAGE pkg_court_ops AUTHID DEFINER IS
 

@@ -6,11 +6,8 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Test helper used by every Phase V test script. Each check prints ONE line:
---   ID | test case | expected | actual | PASS/FAIL
--- so a reader can compare the expected result with the actual result directly.
--- For an error test the Oracle message the user would see is printed under the line.
--- summary prints how many checks passed and failed.
+-- Test helper: each check prints one line (ID, case, expected, actual, PASS/FAIL);
+-- summary prints the totals.
 
 CONNECT gael_admin/gael@localhost:1521/c_28925_gael_ssfms_db
 

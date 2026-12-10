@@ -20,8 +20,7 @@ SET SERVEROUTPUT ON SIZE UNLIMITED FORMAT WRAPPED
 SPOOL 01_test_functions_output.txt
 SHOW USER
 SHOW CON_NAME
--- Phase VI rule: data can only change on a weekend day that is not a holiday. These tests
--- change data, so they run on a simulated open day (pkg_clock, owner only, this session only).
+-- Phase VI: data only changes on a weekend that is not a holiday, so simulate one.
 EXEC pkg_clock.set_test_date(pkg_clock.next_open_day)
 SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI') AS run_at,
        TO_CHAR(TRUNC(SYSDATE + 7, 'IW'), 'YYYY-MM-DD DY', 'NLS_DATE_LANGUAGE=ENGLISH') AS test_monday
@@ -43,7 +42,6 @@ BEGIN
                         status, tier_id, original_price, discount_category, plan_id, discount_amount)
   VALUES ('BKTEST2', v_mon, 18, 2, 'C02', 'CU0016', 4, 'Booked', 'PEAK', 104, 'Package Credit', 'P04', 104);
 
-  -- ---------------------------------------------------------------
   pkg_test_util.start_section('fn_get_setting (lookup)');
   pkg_test_util.check_num('F1-01', 'Normal: OPEN_HOUR', 6, fn_get_setting('OPEN_HOUR'));
   pkg_test_util.check_num('F1-02', 'Normal: HALF_REFUND_PCT', 0.5, fn_get_setting('HALF_REFUND_PCT'));
@@ -61,7 +59,6 @@ BEGIN
     pkg_test_util.check_error('F1-05', 'Invalid: NULL key', 'ORA-20006', SQLCODE, SQLERRM);
   END;
 
-  -- ---------------------------------------------------------------
   pkg_test_util.start_section('fn_get_price_tier (lookup)');
   pkg_test_util.check_text('F2-01', 'Normal: Monday 07:00',                        'OFFPEAK', fn_get_price_tier(v_mon, 7));
   pkg_test_util.check_text('F2-02', 'Normal: Monday 13:00',                        'NORMAL',  fn_get_price_tier(v_mon, 13));
@@ -99,7 +96,6 @@ BEGIN
     pkg_test_util.check_error('F2-18', 'Invalid: no date', 'ORA-20002', SQLCODE, SQLERRM);
   END;
 
-  -- ---------------------------------------------------------------
   pkg_test_util.start_section('fn_calc_booking_price (calculation)');
   pkg_test_util.check_num('F3-01', 'Normal: C05 tennis 20 x 1h x PEAK 1.30',        26,   fn_calc_booking_price('C05', 1, 'PEAK'));
   pkg_test_util.check_num('F3-02', 'Normal: C01 football 40 x 2h x NORMAL 1.00',    80,   fn_calc_booking_price('C01', 2, 'NORMAL'));
@@ -135,7 +131,6 @@ BEGIN
     pkg_test_util.check_error('F3-10', 'Invalid: price tier XMAS does not exist', 'ORA-20006', SQLCODE, SQLERRM);
   END;
 
-  -- ---------------------------------------------------------------
   pkg_test_util.start_section('fn_calc_discount (calculation)');
   pkg_test_util.check_num('F4-01', 'Normal: no discount',                          0,    fn_calc_discount(100, 'None'));
   pkg_test_util.check_num('F4-02', 'Normal: promo WELCOME10 on 26.00',             2.6,  fn_calc_discount(26, 'Promo', NULL, 'WELCOME10'));
@@ -169,7 +164,6 @@ BEGIN
     pkg_test_util.check_error('F4-11', 'Invalid: negative price', 'ORA-20006', SQLCODE, SQLERRM);
   END;
 
-  -- ---------------------------------------------------------------
   pkg_test_util.start_section('fn_calc_refund (calculation) - BKTEST1 starts Monday 18:00, charged 52.00');
   pkg_test_util.check_num('F5-01', 'Normal: cancelled 48 h before -> full',        52, fn_calc_refund('BKTEST1', v_start - 2));
   pkg_test_util.check_num('F5-02', 'Normal: cancelled 6 h before -> half',         26, fn_calc_refund('BKTEST1', v_start - 6/24));
@@ -186,7 +180,6 @@ BEGIN
     pkg_test_util.check_error('F5-09', 'Invalid: booking BK99999 does not exist', 'ORA-20007', SQLCODE, SQLERRM);
   END;
 
-  -- ---------------------------------------------------------------
   pkg_test_util.start_section('fn_is_slot_available (validation) - BKTEST1 holds C01 Monday 18:00-20:00');
   pkg_test_util.check_text('F6-01', 'Normal: C01 Monday 13:00 1h is free',                 'Y', fn_is_slot_available('C01', v_mon, 13, 1));
   pkg_test_util.check_text('F6-02', 'Normal: C01 Monday 18:00 1h, same start',              'N', fn_is_slot_available('C01', v_mon, 18, 1));

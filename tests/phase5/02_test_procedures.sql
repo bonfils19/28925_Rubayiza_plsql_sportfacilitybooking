@@ -21,8 +21,7 @@ SET SERVEROUTPUT ON SIZE UNLIMITED FORMAT WRAPPED
 SPOOL 02_test_procedures_output.txt
 SHOW USER
 SHOW CON_NAME
--- Phase VI rule: data can only change on a weekend day that is not a holiday. These tests
--- change data, so they run on a simulated open day (pkg_clock, owner only, this session only).
+-- Phase VI: data only changes on a weekend that is not a holiday, so simulate one.
 EXEC pkg_clock.set_test_date(pkg_clock.next_open_day)
 SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI') AS run_at,
        TO_CHAR(TRUNC(SYSDATE + 7, 'IW'), 'YYYY-MM-DD DY', 'NLS_DATE_LANGUAGE=ENGLISH') AS test_monday
@@ -40,7 +39,6 @@ DECLARE
   v_count_before NUMBER;
   v_count_after  NUMBER;
 
-  -- bookings created by the tests
   v_b1 bookings.booking_id%TYPE;  v_b2 bookings.booking_id%TYPE;  v_b3 bookings.booking_id%TYPE;
   v_b4 bookings.booking_id%TYPE;  v_b5 bookings.booking_id%TYPE;  v_b6 bookings.booking_id%TYPE;
   v_b7 bookings.booking_id%TYPE;  v_b8 bookings.booking_id%TYPE;
@@ -55,7 +53,6 @@ DECLARE
 BEGIN
   SELECT MIN(customer_id) INTO v_student FROM customers WHERE customer_type = 'Student';
 
-  -- =================================================================
   pkg_test_util.start_section('prc_register_customer (IN x3, OUT customer_id)');
   prc_register_customer('Test Player One', '21-25', 'Individual', v_new_cust);
   SELECT customer_name INTO v_txt FROM customers WHERE customer_id = v_new_cust;
@@ -90,7 +87,6 @@ BEGIN
     pkg_test_util.check_error('P1-07', 'Invalid: age group missing', 'ORA-20010', SQLCODE, SQLERRM);
   END;
 
-  -- =================================================================
   pkg_test_util.start_section('prc_create_booking (IN ..., OUT booking_id, OUT price_charged)');
   prc_create_booking(p_customer_id => 'CU0016', p_court_id => 'C05', p_booking_date => v_mon, p_start_hour => 18,
                      p_hours_booked => 1, p_players => 4, p_payment_method => 'Card',
@@ -267,7 +263,6 @@ BEGIN
   pkg_test_util.check_num('P2-26', 'Rollback: bookings count unchanged after P2-25', v_count_before, v_count_after);
   pkg_test_util.check_text('P2-27', 'Rollback: C02 Mon 12:00 is still free', 'Y', fn_is_slot_available('C02', v_mon, 12, 1));
 
-  -- =================================================================
   pkg_test_util.start_section('prc_cancel_booking (IN id, IN reason, OUT refund, IN cancel time)');
   prc_cancel_booking(v_b1, 'Schedule conflict', v_refund, v_mon + 18/24 - 2);
   SELECT * INTO v_row FROM bookings WHERE booking_id = v_b1;
@@ -325,7 +320,6 @@ BEGIN
   SELECT status INTO v_txt FROM bookings WHERE booking_id = v_b5;
   pkg_test_util.check_text('P3-13', 'Rollback: failed cancellations left ' || v_b5 || ' Booked', 'Booked', v_txt);
 
-  -- =================================================================
   pkg_test_util.start_section('prc_reschedule_booking (IN id, IN OUT date, IN OUT hour)');
   -- Blockers on C10 Tuesday: 17:00-18:00 and 20:00-21:00
   prc_create_booking(p_customer_id => 'CU0016', p_court_id => 'C10', p_booking_date => v_tue, p_start_hour => 17,

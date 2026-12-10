@@ -6,14 +6,10 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Function   : fn_get_price_tier  (LOOKUP)
--- Purpose    : Decides the price period of a session from its day and start hour:
---                Weekdays : before 11:00 OFFPEAK, from 17:00 PEAK, otherwise NORMAL
---                Weekends : 09:00-17:59 PEAK, otherwise NORMAL
---              The hour limits come from SSFMS_SETTINGS. The rule matches all 4,820
---              loaded bookings.
--- Called from: prc_create_booking, prc_reschedule_booking, SQL reports.
--- Errors     : ORA-20002  date missing, or start hour outside opening hours
+-- Price period of a session from its day and start hour (limits come from SSFMS_SETTINGS):
+--   weekdays: before 11:00 OFFPEAK, from 17:00 PEAK, otherwise NORMAL
+--   weekends: 09:00-17:59 PEAK, otherwise NORMAL
+-- Errors: ORA-20002 date missing or hour outside opening hours.
 
 CREATE OR REPLACE FUNCTION fn_get_price_tier (
   p_booking_date IN bookings.booking_date%TYPE,

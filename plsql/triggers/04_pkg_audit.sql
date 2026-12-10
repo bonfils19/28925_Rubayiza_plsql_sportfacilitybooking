@@ -6,17 +6,9 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Package    : pkg_audit (Phase VI, Tasks 3 and 4)
--- Purpose    : Enforces the rule and logs EVERY attempt, allowed or denied.
---                enforce_rule  - called by every protected-table trigger: checks the day
---                                with fn_dml_block_reason, writes one AUDIT_LOG row
---                                (ALLOWED or DENIED) and, if denied, raises a clear error
---                complete      - adds the row count and booking ids after the statement
---                                (used by the compound trigger on BOOKINGS)
--- Denied attempts must survive the rollback that the error causes, so the private
--- procedures that write AUDIT_LOG are AUTONOMOUS TRANSACTIONS: they commit only their
--- own audit row, in a separate transaction, before the error is raised.
--- Error codes: ORA-20100 denied on a weekday, ORA-20101 denied on a holiday.
+-- Enforces the rule and logs every attempt. Audit rows are written in autonomous transactions,
+-- so denied attempts survive the rollback.
+-- ORA-20100 denied on a weekday, ORA-20101 denied on a holiday.
 
 CREATE OR REPLACE PACKAGE pkg_audit AUTHID DEFINER IS
 
@@ -27,7 +19,6 @@ CREATE OR REPLACE PACKAGE pkg_audit AUTHID DEFINER IS
     p_operation  IN audit_log.operation%TYPE
   ) RETURN audit_log.audit_id%TYPE;
 
-  -- Same, for triggers that do not need the audit_id.
   PROCEDURE enforce_rule (
     p_table_name IN audit_log.table_name%TYPE,
     p_operation  IN audit_log.operation%TYPE

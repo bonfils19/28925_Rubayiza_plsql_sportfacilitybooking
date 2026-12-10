@@ -6,15 +6,9 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Function   : fn_calc_refund  (CALCULATION)
--- Purpose    : Applies the refund policy to one booking for a given cancellation time:
---                cancelled >= FULL_REFUND_HOURS (24) before the start -> full refund
---                cancelled >= HALF_REFUND_HOURS (2)  before the start -> HALF_REFUND_PCT (50%)
---                later than that, or after the start                  -> nothing
---              The refund is a share of the price actually charged, so a package-credit
---              booking (charged 0) always returns 0.
--- Called from: prc_cancel_booking; can also be used in SELECT to preview a refund.
--- Errors     : ORA-20007  booking does not exist
+-- Refund policy: cancelled >= 24 h before the start full refund, >= 2 h half, later nothing
+-- (limits from SSFMS_SETTINGS). Based on the price charged, so package credit refunds 0.
+-- Errors: ORA-20007 booking not found.
 
 CREATE OR REPLACE FUNCTION fn_calc_refund (
   p_booking_id  IN bookings.booking_id%TYPE,

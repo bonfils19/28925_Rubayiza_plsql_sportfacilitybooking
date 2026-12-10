@@ -7,12 +7,12 @@ C_28925_GAEL_SSFMS_DB
 
 RUN_AT           TEST_MONDAY                                                                                                                                                                                                
 ---------------- -----------------------                                                                                                                                                                                    
-2026-12-10 20:18 2026-12-14 MON                                                                                                                                                                                             
+2026-12-10 20:43 2026-12-14 MON                                                                                                                                                                                             
 
 === prc_register_customer (IN x3, OUT customer_id) ===                                                                                                                                                                     
 ID     Test case                                                              Expected                             Actual                               Result                                                              
 --------------------------------------------------------------------------------------------------------------------------------------------------------------                                                              
-P1-01  Normal: new Individual saved, OUT id = CU0371                          Test Player One                      Test Player One                      PASS                                                                
+P1-01  Normal: new Individual saved, OUT id = CU0377                          Test Player One                      Test Player One                      PASS                                                                
 P1-02  Normal: OUT id follows the CUnnnn format                               Y                                    Y                                    PASS                                                                
 P1-03  Edge: spaces around the name are trimmed                               Ann Test                             Ann Test                             PASS                                                                
 P1-04  Invalid: age group 15-18 not allowed                                   ORA-20010                            ORA-20010                            PASS                                                                
@@ -28,7 +28,7 @@ P1-07  Invalid: age group missing                                             OR
 ID     Test case                                                              Expected                             Actual                               Result                                                              
 --------------------------------------------------------------------------------------------------------------------------------------------------------------                                                              
 P2-01  Normal: C05 Mon 18:00 1h, no discount -> charged                       26.00                                26.00                                PASS                                                                
-P2-02  Normal: booking BK05075 saved as Booked / PEAK                         Booked/PEAK                          Booked/PEAK                          PASS                                                                
+P2-02  Normal: booking BK05164 saved as Booked / PEAK                         Booked/PEAK                          Booked/PEAK                          PASS                                                                
 P2-03  Normal: payment row saved with it                                      Card/Paid                            Card/Paid                            PASS                                                                
 P2-04  Normal: new customer first booking + WELCOME10 (39 - 3.90)             35.10                                35.10                                PASS                                                                
 P2-05  Normal: Monthly Basic, off-peak C08 (12 - 1.20)                        10.80                                10.80                                PASS                                                                
@@ -80,9 +80,9 @@ P3-04  Edge: exactly 2 h before -> half of 10.80                              5.
 P3-05  Edge: 1 h before -> no refund, stays Paid                              0/Paid                               0/Paid                               PASS                                                                
 P3-06  Edge: package credit booking -> 0, Package Credit                      0/Package Credit                     0/Package Credit                     PASS                                                                
 P3-07  Invalid: cancel the same booking twice                                 ORA-20008                            ORA-20008                            PASS                                                                
-       message: ORA-20008: Booking BK05075 is Cancelled and can no longer be cancelled.                                                                                                                                     
+       message: ORA-20008: Booking BK05164 is Cancelled and can no longer be cancelled.                                                                                                                                     
 P3-08  Invalid: cancel 1 minute after the start                               ORA-20008                            ORA-20008                            PASS                                                                
-       message: ORA-20008: Booking BK05079 started at 2026-12-14 19:00; a session cannot be cancelled after it starts.                                                                                                      
+       message: ORA-20008: Booking BK05168 started at 2026-12-14 19:00; a session cannot be cancelled after it starts.                                                                                                      
 P3-09  Invalid: BK00001 is already Completed                                  ORA-20008                            ORA-20008                            PASS                                                                
        message: ORA-20008: Booking BK00001 is Completed and can no longer be cancelled.                                                                                                                                     
 P3-10  Invalid: booking BK99999 does not exist                                ORA-20007                            ORA-20007                            PASS                                                                
@@ -91,7 +91,7 @@ P3-11  Invalid: blank reason                                                  OR
        message: ORA-20006: A cancellation reason is required.                                                                                                                                                               
 P3-12  Invalid: reason of 50 characters (max 40)                              ORA-20006                            ORA-20006                            PASS                                                                
        message: ORA-20006: Cancellation reason is too long (max 40 characters).                                                                                                                                             
-P3-13  Rollback: failed cancellations left BK05079 Booked                     Booked                               Booked                               PASS                                                                
+P3-13  Rollback: failed cancellations left BK05168 Booked                     Booked                               Booked                               PASS                                                                
 
 === prc_reschedule_booking (IN id, IN OUT date, IN OUT hour) ===                                                                                                                                                           
 ID     Test case                                                              Expected                             Actual                               Result                                                              
@@ -108,7 +108,7 @@ P4-07  Invalid: new date yesterday                                            OR
 P4-08  Invalid: new hour 23:00                                                ORA-20002                            ORA-20002                            PASS                                                                
        message: ORA-20002: Start hour 23 on 2026-12-15 is outside opening hours 6:00-22:00.                                                                                                                                 
 P4-09  Invalid: move a Cancelled booking                                      ORA-20008                            ORA-20008                            PASS                                                                
-       message: ORA-20008: Booking BK05075 is Cancelled and cannot be moved.                                                                                                                                                
+       message: ORA-20008: Booking BK05164 is Cancelled and cannot be moved.                                                                                                                                                
 P4-10  Invalid: booking BK99999 does not exist                                ORA-20007                            ORA-20007                            PASS                                                                
        message: ORA-20007: Booking "BK99999" does not exist.                                                                                                                                                                
 

@@ -6,12 +6,8 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Phase VI, Task 1.
---   HOLIDAYS  : public holiday dates (Rwanda) used by the weekday/holiday rule.
---   AUDIT_LOG : one row per INSERT / UPDATE / DELETE attempt on a protected table:
---               who, when, which table, which operation, ALLOWED or DENIED, why,
---               and (for BOOKINGS) how many rows and which booking ids.
--- Safe to run more than once: tables are created only if missing, holidays are MERGEd.
+-- HOLIDAYS (public holidays used by the rule) and AUDIT_LOG (one row per DML attempt).
+-- Safe to run more than once.
 
 SET SERVEROUTPUT ON
 

@@ -6,7 +6,7 @@ C_28925_GAEL_SSFMS_DB
 
 RUN_AT                                                                                                                                                                                                  
 ----------------                                                                                                                                                                                        
-2026-12-10 19:48                                                                                                                                                                                        
+2026-12-10 20:42                                                                                                                                                                                        
 
 1 row selected.
 
@@ -62,8 +62,8 @@ WE_PEAK_UNTIL                       18 Weekends: sessions starting before this h
 
 SEQUENCE_NAME        LAST_NUMBER                                                                                                                                                                        
 -------------------- -----------                                                                                                                                                                        
-SEQ_BOOKING_NO              5046                                                                                                                                                                        
-SEQ_CUSTOMER_NO              363                                                                                                                                                                        
+SEQ_BOOKING_NO              5164                                                                                                                                                                        
+SEQ_CUSTOMER_NO              377                                                                                                                                                                        
 
 2 rows selected.
 
@@ -124,20 +124,27 @@ OBJECT_NAME                OBJECT_TYPE    STATUS  COMPILED_AT
 -------------------------- -------------- ------- ----------------                                                                                                                                      
 FN_CALC_BOOKING_PRICE      FUNCTION       VALID   2026-12-10 19:34                                                                                                                                      
 FN_CALC_DISCOUNT           FUNCTION       VALID   2026-12-10 19:34                                                                                                                                      
-FN_CALC_REFUND             FUNCTION       VALID   2026-12-10 19:48                                                                                                                                      
+FN_CALC_REFUND             FUNCTION       VALID   2026-12-10 20:42                                                                                                                                      
+FN_DML_BLOCK_REASON        FUNCTION       VALID   2026-12-10 20:15                                                                                                                                      
 FN_GET_PRICE_TIER          FUNCTION       VALID   2026-12-10 19:34                                                                                                                                      
 FN_GET_SETTING             FUNCTION       VALID   2026-12-10 19:34                                                                                                                                      
-FN_IS_SLOT_AVAILABLE       FUNCTION       VALID   2026-12-10 19:34                                                                                                                                      
+FN_IS_SLOT_AVAILABLE       FUNCTION       VALID   2026-12-10 20:15                                                                                                                                      
+PKG_AUDIT                  PACKAGE        VALID   2026-12-10 20:15                                                                                                                                      
+PKG_CLOCK                  PACKAGE        VALID   2026-12-10 20:15                                                                                                                                      
 PKG_COURT_OPS              PACKAGE        VALID   2026-12-10 19:34                                                                                                                                      
+PKG_SECURE_SEARCH          PACKAGE        VALID   2026-12-10 20:15                                                                                                                                      
 PKG_TEST_UTIL              PACKAGE        VALID   2026-12-10 19:37                                                                                                                                      
-PKG_COURT_OPS              PACKAGE BODY   VALID   2026-12-10 19:34                                                                                                                                      
-PKG_TEST_UTIL              PACKAGE BODY   VALID   2026-12-10 19:41                                                                                                                                      
-PRC_CANCEL_BOOKING         PROCEDURE      VALID   2026-12-10 19:48                                                                                                                                      
-PRC_CREATE_BOOKING         PROCEDURE      VALID   2026-12-10 19:34                                                                                                                                      
-PRC_REGISTER_CUSTOMER      PROCEDURE      VALID   2026-12-10 19:34                                                                                                                                      
-PRC_RESCHEDULE_BOOKING     PROCEDURE      VALID   2026-12-10 19:48                                                                                                                                      
+PKG_AUDIT                  PACKAGE BODY   VALID   2026-12-10 20:15                                                                                                                                      
+PKG_CLOCK                  PACKAGE BODY   VALID   2026-12-10 20:15                                                                                                                                      
+PKG_COURT_OPS              PACKAGE BODY   VALID   2026-12-10 20:42                                                                                                                                      
+PKG_SECURE_SEARCH          PACKAGE BODY   VALID   2026-12-10 20:15                                                                                                                                      
+PKG_TEST_UTIL              PACKAGE BODY   VALID   2026-12-10 20:18                                                                                                                                      
+PRC_CANCEL_BOOKING         PROCEDURE      VALID   2026-12-10 20:42                                                                                                                                      
+PRC_CREATE_BOOKING         PROCEDURE      VALID   2026-12-10 20:42                                                                                                                                      
+PRC_REGISTER_CUSTOMER      PROCEDURE      VALID   2026-12-10 20:16                                                                                                                                      
+PRC_RESCHEDULE_BOOKING     PROCEDURE      VALID   2026-12-10 20:42                                                                                                                                      
 
-14 rows selected.
+21 rows selected.
 
 ===== Compile errors (expected: no rows selected) =====
 

@@ -33,7 +33,6 @@ DECLARE
   v_total NUMBER;
   v_rc    SYS_REFCURSOR;
 
-  -- Rows returned by a customer cursor.
   FUNCTION rows_of (p_rc IN OUT SYS_REFCURSOR) RETURN NUMBER IS
     v_id   customers.customer_id%TYPE;
     v_name customers.customer_name%TYPE;
@@ -69,7 +68,6 @@ DECLARE
 BEGIN
   SELECT COUNT(*) INTO v_total FROM customers;
 
-  -- =================================================================
   pkg_test_util.start_section('The threat: an UNSAFE concatenated query (test-only code)');
   pkg_test_util.check_num('J-01', 'Unsafe search for "' || c_attack_value || '" returns EVERY customer',
                           v_total, unsafe_find(c_attack_value));
@@ -79,7 +77,6 @@ BEGIN
   pkg_test_util.check_num('J-03', 'Unsafe count via UNION reads the hidden AUDIT_LOG instead',
                           v_num, unsafe_count(c_attack_union));
 
-  -- =================================================================
   pkg_test_util.start_section('The protection: pkg_secure_search (bind variables + whitelist + DBMS_ASSERT)');
   SELECT COUNT(*) INTO v_num FROM customers WHERE UPPER(customer_name) LIKE '%OTIENO%';
   v_rc := pkg_secure_search.find_customers('otieno');

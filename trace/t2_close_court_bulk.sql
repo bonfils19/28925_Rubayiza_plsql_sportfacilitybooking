@@ -6,14 +6,9 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Traced transaction T2: BULK.
--- The same work as T1 (cancel and refund the 16 bookings of a closed court day), done by
--- pkg_court_ops.close_court_for_day: explicit cursor, BULK COLLECT ... LIMIT, FORALL.
--- Note: close_court_for_day gives a FULL refund (the venue closed the court), while
--- T1 applies the customer refund policy; both cancel the same 16 bookings 6+ days ahead,
--- so both refund in full and the money moved is the same.
--- Setup (16 bookings) is NOT traced; everything is rolled back at the end.
--- Run through trace/run_trace.ps1 (it also runs TKPROF).
+-- Traced transaction T2: the same 16 cancellations with pkg_court_ops.close_court_for_day
+-- (BULK COLLECT + FORALL). Setup is not traced; everything is rolled back.
+-- Run through run_trace.ps1.
 
 CONNECT gael_admin/gael@localhost:1521/c_28925_gael_ssfms_db
 SET ECHO OFF
@@ -27,7 +22,7 @@ SHOW CON_NAME
 
 EXEC pkg_clock.set_test_date(pkg_clock.next_open_day)
 
--- ---------- Setup (not traced): the same 16 bookings as T1 ----------
+-- Setup (not traced): the same 16 bookings as T1
 DECLARE
   v_id    bookings.booking_id%TYPE;
   v_price bookings.original_price%TYPE;
@@ -40,7 +35,7 @@ BEGIN
 END;
 /
 
--- ---------- Traced transaction ----------
+-- Traced transaction
 ALTER SESSION SET tracefile_identifier = 'ssfms_t2_bulk';
 ALTER SESSION SET timed_statistics = TRUE;
 EXEC DBMS_SESSION.SESSION_TRACE_ENABLE(waits => TRUE, binds => FALSE)

@@ -28,8 +28,7 @@ SET SERVEROUTPUT ON SIZE UNLIMITED FORMAT WRAPPED
 SPOOL 04_test_transactions_output.txt
 SHOW USER
 SHOW CON_NAME
--- Phase VI rule: data can only change on a weekend day that is not a holiday. These tests
--- change data, so they run on a simulated open day (pkg_clock, owner only, this session only).
+-- Phase VI: data only changes on a weekend that is not a holiday, so simulate one.
 EXEC pkg_clock.set_test_date(pkg_clock.next_open_day)
 
 PROMPT Row counts BEFORE the test:
@@ -64,7 +63,7 @@ DECLARE
 BEGIN
   pkg_test_util.start_section('Transactions: SAVEPOINT, ROLLBACK, COMMIT');
 
-  -- T1 + T2 ---------------------------------------------------------
+  -- T1 + T2
   SELECT COUNT(*) INTO v_bk_before FROM bookings;
   SELECT COUNT(*) INTO v_pay_before FROM payments;
 
@@ -87,14 +86,14 @@ BEGIN
   pkg_test_util.check_text('T1-04', 'Part-way failure: C02 15:00 is still free', 'Y', fn_is_slot_available('C02', v_mon, 15, 1));
   pkg_test_util.check_num('T2-01', 'Earlier success kept: ' || v_a || ' still visible here', 1, own_rows(v_a));
 
-  -- T3 + T4 ---------------------------------------------------------
+  -- T3 + T4
   pkg_test_util.check_num('T3-01', 'No COMMIT inside procedure: other transaction sees 0', 0, committed_rows(v_a));
   ROLLBACK;
   pkg_test_util.check_num('T4-01', 'Caller ROLLBACK: ' || v_a || ' is gone', 0, own_rows(v_a));
   SELECT COUNT(*) INTO v_bk_after FROM bookings;
   pkg_test_util.check_num('T4-02', 'Caller ROLLBACK: bookings back to the starting count', v_bk_before, v_bk_after);
 
-  -- T5 --------------------------------------------------------------
+  -- T5
   prc_create_booking(p_customer_id => 'CU0016', p_court_id => 'C02', p_booking_date => v_mon, p_start_hour => 18,
                      p_hours_booked => 1, p_players => 4, p_payment_method => 'Card',
                      p_booking_id => v_a, p_price_charged => v_price);          -- occupies C02 18:00
@@ -114,7 +113,7 @@ BEGIN
   pkg_test_util.check_num('T5-02', 'Sign-up unit: new customer ' || v_cust || ' undone too', v_cu_before, v_cu_after);
   pkg_test_util.check_num('T5-03', 'Sign-up unit: work before the savepoint is kept', 1, own_rows(v_a));
 
-  -- T6 --------------------------------------------------------------
+  -- T6
   COMMIT;
   pkg_test_util.check_num('T6-01', 'Caller COMMIT: other transaction now sees ' || v_a, 1, committed_rows(v_a));
   DELETE FROM bookings WHERE booking_id = v_a;   -- payment goes with it (ON DELETE CASCADE)

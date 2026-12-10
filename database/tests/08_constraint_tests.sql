@@ -21,17 +21,13 @@ SPOOL 08_constraint_tests_output.txt
 SHOW USER
 SHOW CON_NAME
 
--- ------------------------------------------------------------
 -- 1. PRIMARY KEY  -> expected ORA-00001 unique constraint (GAEL_ADMIN.PK_COURTS) violated
 --    Court C01 already exists.
--- ------------------------------------------------------------
 INSERT INTO courts (court_id, court_name, sport, hourly_rate)
 VALUES ('C01', 'Test Court', 'Tennis', 20);
 
--- ------------------------------------------------------------
 -- 2. FOREIGN KEY  -> expected ORA-02291 integrity constraint (GAEL_ADMIN.FK_BOOKINGS_COURTS) violated - parent key not found
 --    Court C99 does not exist.
--- ------------------------------------------------------------
 INSERT INTO bookings (booking_id, booking_date, start_hour, hours_booked, court_id, customer_id,
                       players, tier_id, original_price)
 VALUES ('BK99001', DATE '2026-12-25', 10, 1, 'C99', 'CU0016', 4, 'NORMAL', 20);
@@ -40,16 +36,12 @@ VALUES ('BK99001', DATE '2026-12-25', 10, 1, 'C99', 'CU0016', 4, 'NORMAL', 20);
 INSERT INTO payments (payment_id, booking_id, payment_method)
 VALUES ('PAY99001', 'BK99999', 'Card');
 
--- ------------------------------------------------------------
 -- 3. NOT NULL  -> expected ORA-01400 cannot insert NULL into ("GAEL_ADMIN"."CUSTOMERS"."CUSTOMER_NAME")
--- ------------------------------------------------------------
 INSERT INTO customers (customer_id, customer_name, age_group, customer_type)
 VALUES ('CU9999', NULL, '21-25', 'Student');
 
--- ------------------------------------------------------------
 -- 4. UNIQUE  -> expected ORA-00001 unique constraint (GAEL_ADMIN.UQ_COURTS_COURT_NAME) violated
 --    The name "Football Pitch A" is already used by C01.
--- ------------------------------------------------------------
 INSERT INTO courts (court_id, court_name, sport, hourly_rate)
 VALUES ('C11', 'Football Pitch A', 'Football', 40);
 
@@ -57,9 +49,7 @@ VALUES ('C11', 'Football Pitch A', 'Football', 40);
 INSERT INTO payments (payment_id, booking_id, payment_method)
 VALUES ('PAY99002', 'BK00001', 'Card');
 
--- ------------------------------------------------------------
 -- 5. CHECK constraints  -> expected ORA-02290 check constraint (GAEL_ADMIN.<name>) violated
--- ------------------------------------------------------------
 -- 5a. CK_COURTS_SPORT: sport must be one of the five sports offered
 UPDATE courts SET sport = 'Swimming' WHERE court_id = 'C01';
 
@@ -98,17 +88,14 @@ VALUES ('P99', 'Broken Plan', 'Monthly', 0.10, 5);
 -- 5l. CK_PAYMENTS_REFUND_AMOUNT: a refund cannot be negative
 UPDATE payments SET refund_amount = -5 WHERE booking_id = 'BK00001';
 
--- ------------------------------------------------------------
 -- 6. UNIQUE function-based index IDX_BOOKINGS_ACTIVE_SLOT (no double booking)
 --    -> expected ORA-00001 unique constraint (GAEL_ADMIN.IDX_BOOKINGS_ACTIVE_SLOT) violated
 --    Copies BK00001's court, date and hour into a new, active booking.
--- ------------------------------------------------------------
 INSERT INTO bookings (booking_id, booking_date, start_hour, hours_booked, court_id, customer_id,
                       players, tier_id, original_price)
 SELECT 'BK99002', booking_date, start_hour, 1, court_id, 'CU0016', 4, tier_id, original_price
 FROM bookings WHERE booking_id = 'BK00001';
 
--- ------------------------------------------------------------
 -- 7. Protected views
 -- 7a. WITH READ ONLY -> expected ORA-42399 cannot perform a DML operation on a read-only view
 UPDATE vw_booking_details SET status = 'No-Show' WHERE booking_id = 'BK00001';
@@ -118,11 +105,9 @@ UPDATE vw_booking_details SET status = 'No-Show' WHERE booking_id = 'BK00001';
 UPDATE vw_cancelled_bookings SET status = 'Completed', cancel_reason = NULL
 WHERE booking_id = (SELECT MIN(booking_id) FROM bookings WHERE status = 'Cancelled');
 
--- ------------------------------------------------------------
 -- 8. DEFAULT values -> this insert must SUCCEED.
 --    booked_via, status, discount_category, discount_amount and reminder_opened are left out,
 --    so Oracle fills them with their DEFAULT values. The payment uses payment_status and refund_amount defaults.
--- ------------------------------------------------------------
 INSERT INTO bookings (booking_id, booking_date, start_hour, hours_booked, court_id, customer_id,
                       players, tier_id, original_price)
 VALUES ('BK99003', DATE '2026-12-25', 10, 1, 'C01', 'CU0016', 6, 'NORMAL', 40);
@@ -144,9 +129,7 @@ ROLLBACK;
 
 SELECT COUNT(*) AS test_rows_left FROM bookings WHERE booking_id LIKE 'BK99%';
 
--- ------------------------------------------------------------
 -- 9. Status of every constraint (all must be ENABLED and VALIDATED)
--- ------------------------------------------------------------
 COLUMN constraint_name FORMAT A32
 COLUMN table_name      FORMAT A14
 COLUMN delete_rule     FORMAT A11

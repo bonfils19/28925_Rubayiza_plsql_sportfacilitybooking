@@ -44,7 +44,7 @@ ORA-04088: error during execution of trigger 'GAEL_ADMIN.TRG_CUSTOMERS_DML_RULE'
 
 S-03 EXPECTED on a weekday: ORA-20100 UPDATE on BOOKINGS denied ... (compound trigger)
 UPDATE gael_admin.bookings SET reminder_opened = 1 WHERE booking_id = 'BK00001'
-                  *
+                                                                *
 ERROR at line 1:
 ORA-20100: UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today is Thursday 2026-12-10). Please make changes on a Saturday or Sunday that is not a public holiday. 
 ORA-06512: at "GAEL_ADMIN.PKG_AUDIT", line 58 
@@ -192,14 +192,11 @@ C_28925_GAEL_SSFMS_DB
 
   AUDIT_ID DB_USER      ACTION_TIME         S TABLE_NAME OPERATION RESULT   MESSAGE                                                                                                                     
 ---------- ------------ ------------------- - ---------- --------- -------- --------------------------------------------------------------------------------                                            
-        35 SSFMS_STAFF  2026-12-10 20:18:32 N CUSTOMERS  INSERT    DENIED   INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Thursd                                            
-        36 SSFMS_STAFF  2026-12-10 20:18:32 N BOOKINGS   UPDATE    DENIED   UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today is Thursda                                            
-        37 SSFMS_STAFF  2026-12-10 20:18:32 N PAYMENTS   DELETE    DENIED   DELETE on PAYMENTS denied: changes are not allowed on weekdays (today is Thursda                                            
-       391 SSFMS_STAFF  2026-12-10 20:20:53 N CUSTOMERS  INSERT    DENIED   INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Thursd                                            
-       392 SSFMS_STAFF  2026-12-10 20:20:53 N BOOKINGS   UPDATE    DENIED   UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today is Thursda                                            
-       393 SSFMS_STAFF  2026-12-10 20:20:53 N PAYMENTS   DELETE    DENIED   DELETE on PAYMENTS denied: changes are not allowed on weekdays (today is Thursda                                            
+       508 SSFMS_STAFF  2026-12-10 20:43:06 N CUSTOMERS  INSERT    DENIED   INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Thursd                                            
+       509 SSFMS_STAFF  2026-12-10 20:43:06 N BOOKINGS   UPDATE    DENIED   UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today is Thursda                                            
+       510 SSFMS_STAFF  2026-12-10 20:43:06 N PAYMENTS   DELETE    DENIED   DELETE on PAYMENTS denied: changes are not allowed on weekdays (today is Thursda                                            
 
-6 rows selected.
+3 rows selected.
 
 Note: S-05 to S-08 never reach a trigger. Oracle refuses them while checking
 privileges, before the statement runs, so they do not appear in AUDIT_LOG.

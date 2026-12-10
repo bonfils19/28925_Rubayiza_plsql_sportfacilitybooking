@@ -6,13 +6,8 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Function   : fn_get_setting  (LOOKUP)
--- Purpose    : Returns one business value from SSFMS_SETTINGS (opening hours, refund
---              limits, promo limits ...). Every other subprogram calls it, so a rule
---              change is an UPDATE on the table, not a code change.
--- Called from: all functions, procedures and pkg_court_ops.
--- Errors     : ORA-20001  the setting does not exist (NO_DATA_FOUND)
---              ORA-20006  no key was given
+-- Returns one business value from SSFMS_SETTINGS, so a rule change is an UPDATE, not a code change.
+-- Errors: ORA-20001 setting not found, ORA-20006 no key given.
 
 CREATE OR REPLACE FUNCTION fn_get_setting (
   p_setting_key IN ssfms_settings.setting_key%TYPE

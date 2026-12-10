@@ -6,14 +6,9 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Traced transaction T1: ROW BY ROW.
--- A court is closed for a day and its 16 bookings are cancelled ONE AT A TIME with the
--- Phase V procedure prc_cancel_booking (one call = SELECT ... FOR UPDATE, refund
--- function, UPDATE bookings, UPDATE payments, plus the Phase VI triggers).
--- Compare with t2_close_court_bulk.sql, which does the same work with
--- pkg_court_ops.close_court_for_day (explicit cursor + BULK COLLECT + FORALL).
--- Setup (16 bookings) is NOT traced; everything is rolled back at the end.
--- Run through trace/run_trace.ps1 (it also runs TKPROF).
+-- Traced transaction T1: cancel 16 bookings one at a time with prc_cancel_booking.
+-- Compare with t2_close_court_bulk.sql. Setup is not traced; everything is rolled back.
+-- Run through run_trace.ps1.
 
 CONNECT gael_admin/gael@localhost:1521/c_28925_gael_ssfms_db
 SET ECHO OFF
@@ -28,7 +23,7 @@ SHOW CON_NAME
 -- Data can only change on an open day: simulate one for this session (owner only).
 EXEC pkg_clock.set_test_date(pkg_clock.next_open_day)
 
--- ---------- Setup (not traced): 16 one-hour bookings on C04, next Saturday 06:00-21:00 ----------
+-- Setup (not traced): 16 one-hour bookings on C04, next Saturday 06:00-21:00
 DECLARE
   v_id    bookings.booking_id%TYPE;
   v_price bookings.original_price%TYPE;
@@ -41,7 +36,7 @@ BEGIN
 END;
 /
 
--- ---------- Traced transaction ----------
+-- Traced transaction
 ALTER SESSION SET tracefile_identifier = 'ssfms_t1_row_by_row';
 ALTER SESSION SET timed_statistics = TRUE;
 EXEC DBMS_SESSION.SESSION_TRACE_ENABLE(waits => TRUE, binds => FALSE)

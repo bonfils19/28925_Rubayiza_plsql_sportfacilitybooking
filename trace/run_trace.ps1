@@ -6,13 +6,8 @@
 # Project    : SSFMS - Smart Sports Facility Booking and Management System
 # PDB        : c_28925_gael_ssfms_db
 # ============================================================
-# Phase VI, Task 5: runs the two traced transactions, then formats each raw trace file
-# with TKPROF:
-#   t1_row_by_row_tkprof.txt  - 16 x prc_cancel_booking
-#   t2_bulk_tkprof.txt        - 1 x pkg_court_ops.close_court_for_day
-# TKPROF options: sys=no hides Oracle's own SYS recursive SQL; sort puts the most
-# expensive statements first; aggregate=yes adds up identical statements.
-# Run from the trace folder:   .\run_trace.ps1
+# Runs the two traced transactions and formats each trace file with TKPROF
+# (sys=no hides Oracle's own SYS SQL). Run from the trace folder: .un_trace.ps1
 
 Set-Location $PSScriptRoot
 

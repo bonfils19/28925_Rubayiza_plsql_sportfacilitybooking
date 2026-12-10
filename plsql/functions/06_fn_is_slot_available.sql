@@ -6,18 +6,10 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Function   : fn_is_slot_available  (VALIDATION)
--- Purpose    : Returns 'Y' when the court is free for the whole session, 'N' when any
---              active booking (Booked, Completed, No-Show) overlaps it.
---              The Phase IV unique index only stops two bookings that START at the same
---              hour; this function also catches a 2-hour booking that runs into the next
---              hour (e.g. 17:00-19:00 blocks a new 18:00 booking).
---              Returns VARCHAR2 instead of BOOLEAN so it can be used inside SQL.
--- Parameters : p_ignore_booking_id - leave out the booking being moved (reschedule).
--- Called from: prc_create_booking, prc_reschedule_booking, the app's "free slots" screen.
--- Errors     : ORA-20002  session starts before opening or ends after closing
---              ORA-20003  court does not exist
---              ORA-20006  hours outside 1..MAX_HOURS_PER_BOOKING
+-- 'Y' when the court is free for the whole session, 'N' when an active booking overlaps it.
+-- Unlike the Phase IV unique index it also catches a 2-hour booking running into the next hour.
+-- Returns VARCHAR2 so it can be used in SQL. p_ignore_booking_id skips the booking being moved.
+-- Errors: ORA-20002 outside opening hours, ORA-20003 court not found, ORA-20006 bad hours.
 
 CREATE OR REPLACE FUNCTION fn_is_slot_available (
   p_court_id          IN bookings.court_id%TYPE,

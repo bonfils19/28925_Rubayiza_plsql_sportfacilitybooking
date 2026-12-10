@@ -54,7 +54,6 @@ CREATE TABLE stg_clean_log (
   logged_at     DATE DEFAULT SYSDATE
 ) TABLESPACE ssfms_data;
 
--- ------------------------------------------------------------
 -- LOAD THE RAW FILE. Use ONE of the two methods:
 --
 -- Method 1 - SQL*Loader (command line, run from the database/ddl folder, outside SQL*Plus):
@@ -64,7 +63,6 @@ CREATE TABLE stg_clean_log (
 -- Method 2 - SQL Developer Import Data wizard:
 --   Right-click the table STG_BOOKING > Import Data > choose data/ssfms_dataset.csv >
 --   tick "Header" > map the 24 columns in order > Finish.
--- ------------------------------------------------------------
 
 -- After the load, check the number of rows (expected: 4820)
 SELECT COUNT(*) AS rows_in_staging FROM stg_booking;

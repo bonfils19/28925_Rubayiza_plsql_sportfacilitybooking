@@ -6,13 +6,13 @@ C_28925_GAEL_SSFMS_DB
 
 RUN_AT                                                                                                                                                                                                  
 -----------------------------------------------------                                                                                                                                                   
-2026-12-10 20:15 Thursday                                                                                                                                                                               
+2026-12-10 20:42 Thursday                                                                                                                                                                               
 
 1 row selected.
 
 ===== 00 HOLIDAYS and AUDIT_LOG tables =====
-Table HOLIDAYS created.                                                                                                                                                                                 
-Table AUDIT_LOG created.                                                                                                                                                                                
+Table HOLIDAYS already exists.                                                                                                                                                                          
+Table AUDIT_LOG already exists.                                                                                                                                                                         
 
 PL/SQL procedure successfully completed.
 

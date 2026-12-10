@@ -6,14 +6,7 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Phase VI, Task 3: SIMPLE triggers.
--- One BEFORE ... statement-level trigger per protected table (all except BOOKINGS, which
--- has the compound trigger in 06). It fires ONCE per INSERT / UPDATE / DELETE statement,
--- before any row changes, so a denied statement changes nothing at all.
--- The trigger only decides the operation; pkg_audit.enforce_rule checks the day, writes
--- the audit row and raises the error.
--- Protected tables: COURTS, CUSTOMERS, PRICE_TIERS, PLANS, PROMO_CODES, PAYMENTS (simple)
---                   BOOKINGS (compound).
+-- One BEFORE statement trigger per protected table (BOOKINGS has the compound trigger in 06).
 
 CREATE OR REPLACE TRIGGER trg_courts_dml_rule
   BEFORE INSERT OR UPDATE OR DELETE ON courts

@@ -6,23 +6,9 @@
 -- Project    : SSFMS - Smart Sports Facility Booking and Management System
 -- PDB        : c_28925_gael_ssfms_db
 -- ============================================================
--- Function   : fn_dml_block_reason  (Phase VI, Task 2)
--- Purpose    : Checks whether a day is a WEEKDAY or a HOLIDAY of the upcoming month.
---              Returns NULL when changes are allowed, otherwise the reason:
---                'HOLIDAY: <name>'  the day is a public holiday in the upcoming month
---                'WEEKDAY'          the day is Monday to Friday
---              (A holiday that falls on a weekday is reported as HOLIDAY, the more
---              specific reason.)
--- Upcoming month : the window starts on the reference day ("today") and ends one
---              calendar month later, exclusive:  [ref, ADD_MONTHS(ref, 1) ).
---              ADD_MONTHS handles month ends (31 Jan -> 28/29 Feb) and year ends
---              (20 Dec 2026 -> 20 Jan 2027) without special code. A holiday stored for
---              a later date is ignored until it enters the window.
--- Parameters : p_check_date  the day to check   (default: pkg_clock.today)
---              p_ref_date    "today" for the window (default: pkg_clock.today)
--- Errors     : none of its own. If the check itself fails (e.g. HOLIDAYS missing),
---              the error goes up and the trigger fails, so the change is refused:
---              the rule FAILS CLOSED.
+-- Returns NULL when changes are allowed, otherwise 'HOLIDAY: <name>' or 'WEEKDAY'.
+-- Holidays count only inside [today, ADD_MONTHS(today, 1)); ADD_MONTHS handles month and year ends.
+-- No exception handler: if the check fails, the trigger fails and the change is refused.
 
 CREATE OR REPLACE FUNCTION fn_dml_block_reason (
   p_check_date IN DATE DEFAULT NULL,
