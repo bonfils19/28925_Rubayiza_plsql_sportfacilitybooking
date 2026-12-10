@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!--
+  ERD source: Smart Sports Facility Booking and Management System (SSFMS), Phase IV
+  Name: Rubayiza Bonfils Gael | Student ID: 28925 | Group: C
+  This file is the source of docs/design/erd.png. Tables, columns and relationships are the
+  data below; they match database/ddl/01_create_tables.sql and 02_constraints.sql exactly.
+  Edit the data, open the file in a browser, or render the PNG with:
+    chrome --headless --screenshot=erd.png --window-size=1960,1060 --force-device-scale-factor=2 erd_source.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SSFMS ERD</title>
+<style>
+  html, body { margin: 0; background: #ffffff; }
+  svg { display: block; font-family: "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+<svg id="erd" xmlns="http://www.w3.org/2000/svg" width="1960" height="1060" viewBox="0 0 1960 1060"></svg>
+<script>
+// ---------- Data: tables (name, position, columns) ----------
+// column: [name, oracle type, key tags, flags]
+//   key tags: PK, FK, UQ   flags: NN = NOT NULL, CK = CHECK, DF = DEFAULT, null = optional
+const T = {
+  courts: { x: 60, y: 140, w: 420, cols: [
+    ['court_id',       'VARCHAR2(5)',   'PK', ''],
+    ['court_name',     'VARCHAR2(50)',  'UQ', 'NN'],
+    ['sport',          'VARCHAR2(20)',  '',   'NN CK'],
+    ['hourly_rate',    'NUMBER(8,2)',   '',   'NN CK'] ] },
+  customers: { x: 60, y: 360, w: 420, cols: [
+    ['customer_id',    'VARCHAR2(10)',  'PK', ''],
+    ['customer_name',  'VARCHAR2(100)', '',   'NN'],
+    ['age_group',      'VARCHAR2(10)',  '',   'NN CK'],
+    ['customer_type',  'VARCHAR2(20)',  '',   'NN CK'] ] },
+  price_tiers: { x: 60, y: 580, w: 420, cols: [
+    ['tier_id',          'VARCHAR2(10)',  'PK', ''],
+    ['tier_name',        'VARCHAR2(20)',  'UQ', 'NN'],
+    ['price_multiplier', 'NUMBER(3,2)',   '',   'NN CK'],
+    ['tier_rule',        'VARCHAR2(100)', '',   'NN'] ] },
+  bookings: { x: 750, y: 140, w: 460, cols: [
+    ['booking_id',        'VARCHAR2(10)', 'PK', ''],
+    ['booking_date',      'DATE',         '',   'NN CK'],
+    ['start_hour',        'NUMBER(2)',    '',   'NN CK'],
+    ['hours_booked',      'NUMBER(1)',    '',   'NN CK'],
+    ['court_id',          'VARCHAR2(5)',  'FK', 'NN'],
+    ['customer_id',       'VARCHAR2(10)', 'FK', 'NN'],
+    ['booked_via',        'VARCHAR2(15)', '',   'NN CK DF'],
+    ['players',           'NUMBER(3)',    '',   'NN CK'],
+    ['status',            'VARCHAR2(12)', '',   'NN CK DF'],
+    ['cancel_reason',     'VARCHAR2(40)', '',   'null CK'],
+    ['tier_id',           'VARCHAR2(10)', 'FK', 'NN'],
+    ['original_price',    'NUMBER(8,2)',  '',   'NN CK'],
+    ['discount_category', 'VARCHAR2(15)', '',   'NN CK DF'],
+    ['promo_code',        'VARCHAR2(20)', 'FK', 'null'],
+    ['plan_id',           'VARCHAR2(5)',  'FK', 'null'],
+    ['discount_amount',   'NUMBER(8,2)',  '',   'NN CK DF'],
+    ['reminder_opened',   'NUMBER(1)',    '',   'NN CK DF'] ],
+    rules: [
+      'ck_bookings_end_hour: start_hour + hours_booked <= 22',
+      'ck_bookings_cancel_reason: reason only when status = Cancelled',
+      'ck_bookings_discount_amount: 0 <= discount_amount <= original_price',
+      'idx_bookings_active_slot (UNIQUE): one active booking per court, date, hour' ] },
+  payments: { x: 1480, y: 140, w: 420, cols: [
+    ['payment_id',     'VARCHAR2(10)', 'PK',    ''],
+    ['booking_id',     'VARCHAR2(10)', 'FK UQ', 'NN'],
+    ['payment_method', 'VARCHAR2(15)', '',      'NN CK'],
+    ['payment_status', 'VARCHAR2(20)', '',      'NN CK DF'],
+    ['refund_amount',  'NUMBER(8,2)',  '',      'NN CK DF'] ] },
+  promo_codes: { x: 1480, y: 380, w: 420, cols: [
+    ['promo_code',   'VARCHAR2(20)',  'PK', ''],
+    ['discount_pct', 'NUMBER(3,2)',   '',   'NN CK'],
+    ['promo_rule',   'VARCHAR2(100)', '',   'NN'] ] },
+  plans: { x: 1480, y: 570, w: 420, cols: [
+    ['plan_id',        'VARCHAR2(5)',  'PK', ''],
+    ['plan_name',      'VARCHAR2(30)', 'UQ', 'NN'],
+    ['plan_type',      'VARCHAR2(10)', '',   'NN CK'],
+    ['discount_pct',   'NUMBER(3,2)',  '',   'null CK'],
+    ['hours_included', 'NUMBER(3)',    '',   'null CK'] ],
+    rules: [ 'ck_plans_type_rule: Monthly has discount_pct only;',
+             '  Package has hours_included only' ] }
+};
+
+// ---------- Data: relationships ----------
+// parent end / child end notation: 'one' (exactly one), 'zeroOne', 'zeroMany'
+const R = [
+  { parent: 'courts',      child: 'bookings', col: 'court_id',    pEnd: 'one',     cEnd: 'zeroMany', fk: 'fk_bookings_courts',      rule: 'NO ACTION' },
+  { parent: 'customers',   child: 'bookings', col: 'customer_id', pEnd: 'one',     cEnd: 'zeroMany', fk: 'fk_bookings_customers',   rule: 'NO ACTION' },
+  { parent: 'price_tiers', child: 'bookings', col: 'tier_id',     pEnd: 'one',     cEnd: 'zeroMany', fk: 'fk_bookings_price_tiers', rule: 'NO ACTION' },
+  { parent: 'promo_codes', child: 'bookings', col: 'promo_code',  pEnd: 'zeroOne', cEnd: 'zeroMany', fk: 'fk_bookings_promo_codes', rule: 'ON DELETE SET NULL' },
+  { parent: 'plans',       child: 'bookings', col: 'plan_id',     pEnd: 'zeroOne', cEnd: 'zeroMany', fk: 'fk_bookings_plans',       rule: 'ON DELETE SET NULL' },
+  { parent: 'bookings',    child: 'payments', col: 'booking_id',  pEnd: 'one',     cEnd: 'zeroOne',  fk: 'fk_payments_bookings',    rule: 'ON DELETE CASCADE' }
+];
+
+// ---------- Drawing ----------
+const C = { ink: '#1f2933', muted: '#52606d', line: '#334e68', head: '#243b53', headText: '#ffffff',
+            pk: '#fff3c4', fk: '#dceefb', rule: '#f5f7fa', border: '#9aa5b1', grid: '#e4e7eb' };
+const ROW = 26, HEAD = 40;
+const svg = document.getElementById('erd');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  svg.appendChild(e);
+  return e;
+}
+function rowY(t, i) { return t.y + HEAD + ROW * i; }
+function colIndex(t, name) { return t.cols.findIndex(c => c[0] === name); }
+
+// Title
+el('text', { x: 980, y: 52, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 700, fill: C.ink },
+   'SSFMS: Entity Relationship Diagram (Phase IV, Oracle tables)');
+el('text', { x: 980, y: 84, 'text-anchor': 'middle', 'font-size': 16, fill: C.muted },
+   'Smart Sports Facility Booking and Management System  |  PDB c_28925_gael_ssfms_db  |  schema GAEL_ADMIN  |  crow\'s-foot notation');
+
+// Tables
+for (const name in T) {
+  const t = T[name];
+  const nRules = t.rules ? t.rules.length : 0;
+  const h = HEAD + ROW * t.cols.length + (nRules ? 14 + 20 * nRules : 0);
+  el('rect', { x: t.x, y: t.y, width: t.w, height: h, fill: '#fff', stroke: C.head, 'stroke-width': 1.5, rx: 4 });
+  el('rect', { x: t.x, y: t.y, width: t.w, height: HEAD, fill: C.head, rx: 4 });
+  el('rect', { x: t.x, y: t.y + HEAD - 6, width: t.w, height: 6, fill: C.head });
+  el('text', { x: t.x + t.w / 2, y: t.y + 27, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: C.headText },
+     name.toUpperCase());
+  t.cols.forEach((c, i) => {
+    const y = rowY(t, i);
+    const bg = c[2].includes('PK') ? C.pk : c[2].includes('FK') ? C.fk : '#fff';
+    el('rect', { x: t.x + 1, y: y, width: t.w - 2, height: ROW, fill: bg });
+    if (i > 0) el('line', { x1: t.x, x2: t.x + t.w, y1: y, y2: y, stroke: C.grid });
+    el('text', { x: t.x + 10, y: y + 18, 'font-size': 12, 'font-weight': 700, fill: C.ink }, c[2]);
+    el('text', { x: t.x + 62, y: y + 18, 'font-size': 14, 'font-weight': c[2].includes('PK') ? 700 : 400, fill: C.ink,
+                 'text-decoration': c[2].includes('PK') ? 'underline' : 'none' }, c[0]);
+    el('text', { x: t.x + t.w - 210, y: y + 18, 'font-size': 13, fill: C.muted, 'font-family': 'Consolas, monospace' }, c[1]);
+    el('text', { x: t.x + t.w - 10, y: y + 18, 'text-anchor': 'end', 'font-size': 12, fill: c[3].includes('null') ? '#8a6100' : C.muted }, c[3]);
+  });
+  if (nRules) {
+    const y0 = rowY(t, t.cols.length);
+    el('rect', { x: t.x + 1, y: y0, width: t.w - 2, height: 14 + 20 * nRules - 1, fill: C.rule });
+    el('line', { x1: t.x, x2: t.x + t.w, y1: y0, y2: y0, stroke: C.border });
+    t.rules.forEach((r, i) => el('text', { x: t.x + 10, y: y0 + 22 + 20 * i, 'font-size': 12, fill: C.muted, 'xml:space': 'preserve' }, r));
+  }
+}
+
+// Crow's-foot end marker. (px,py) = point on the entity edge, s = +1 if the entity is to the right.
+function tick(px, py, s, d) { el('line', { x1: px - s * d, x2: px - s * d, y1: py - 9, y2: py + 9, stroke: C.line, 'stroke-width': 2 }); }
+function ring(px, py, s, d) { el('circle', { cx: px - s * d, cy: py, r: 6, fill: '#fff', stroke: C.line, 'stroke-width': 2 }); }
+function crow(px, py, s) {
+  const bx = px - s * 16;
+  for (const dy of [-10, 0, 10]) el('line', { x1: bx, y1: py, x2: px, y2: py + dy, stroke: C.line, 'stroke-width': 2 });
+}
+function marker(kind, px, py, s) {
+  if (kind === 'one')      { tick(px, py, s, 8); tick(px, py, s, 15); }
+  if (kind === 'zeroOne')  { tick(px, py, s, 8); ring(px, py, s, 22); }
+  if (kind === 'zeroMany') { crow(px, py, s); ring(px, py, s, 24); }
+}
+const CARD = { one: '1..1', zeroOne: '0..1', zeroMany: '0..*' };
+
+for (const r of R) {
+  const p = T[r.parent], c = T[r.child];
+  // parent attaches at its PK row, child at its FK row
+  const pY = rowY(p, 0) + ROW / 2;
+  const cY = rowY(c, colIndex(c, r.col)) + ROW / 2;
+  const pLeft = p.x > c.x;                // parent is to the right of the child?
+  const pX = pLeft ? p.x : p.x + p.w;
+  const cX = pLeft ? c.x + c.w : c.x;
+  const sP = pLeft ? 1 : -1, sC = -sP;
+  const stub = 40, mid = (pX + cX) / 2;
+  el('path', { d: `M ${pX} ${pY} H ${pX - sP * stub} C ${mid} ${pY}, ${mid} ${cY}, ${cX - sC * stub} ${cY} H ${cX}`,
+               fill: 'none', stroke: C.line, 'stroke-width': 2 });
+  marker(r.pEnd, pX, pY, sP);
+  marker(r.cEnd, cX, cY, sC);
+  el('text', { x: pX - sP * 34, y: pY - 12, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: C.line }, CARD[r.pEnd]);
+  el('text', { x: cX - sC * 36, y: cY - 12, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: C.line }, CARD[r.cEnd]);
+  // delete-rule label at the middle of the connector
+  const ly = (pY + cY) / 2;
+  const label1 = r.fk, label2 = r.rule;
+  const w = Math.max(label1.length, label2.length) * 6.6 + 14;
+  el('rect', { x: mid - w / 2, y: ly - 19, width: w, height: 38, rx: 4, fill: '#fff', stroke: C.border });
+  el('text', { x: mid, y: ly - 3, 'text-anchor': 'middle', 'font-size': 11, fill: C.muted }, label1);
+  el('text', { x: mid, y: ly + 13, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700,
+               fill: r.rule.includes('CASCADE') ? '#b42318' : r.rule.includes('SET NULL') ? '#8a6100' : C.line }, label2);
+}
+
+// ---------- Legend ----------
+const LX = 60, LY = 840;
+el('rect', { x: LX, y: LY, width: 1840, height: 190, rx: 6, fill: C.rule, stroke: C.border });
+el('text', { x: LX + 20, y: LY + 30, 'font-size': 16, 'font-weight': 700, fill: C.ink }, 'Legend');
+const sym = [['one', 'exactly one (mandatory)'], ['zeroOne', 'zero or one (optional)'], ['zeroMany', 'zero or many (optional)']];
+sym.forEach((s, i) => {
+  const y = LY + 62 + 34 * i, x1 = LX + 30, x2 = LX + 120;
+  el('line', { x1: x1, x2: x2, y1: y, y2: y, stroke: C.line, 'stroke-width': 2 });
+  marker(s[0], x2, y, 1);
+  el('text', { x: x2 + 20, y: y + 5, 'font-size': 14, fill: C.ink }, `${CARD[s[0]]}  ${s[1]}`);
+});
+const keys = [
+  ['PK', C.pk, 'primary key (underlined)'], ['FK', C.fk, 'foreign key'], ['UQ', '#fff', 'unique constraint'] ];
+keys.forEach((k, i) => {
+  const y = LY + 48 + 34 * i, x = LX + 470;
+  el('rect', { x: x, y: y, width: 44, height: 24, fill: k[1], stroke: C.border });
+  el('text', { x: x + 22, y: y + 17, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: C.ink }, k[0]);
+  el('text', { x: x + 56, y: y + 17, 'font-size': 14, fill: C.ink }, k[2]);
+});
+const flags = ['NN  NOT NULL constraint', 'CK  CHECK constraint (allowed values or range)', 'DF  DEFAULT value', 'null  column is optional (NULL allowed)'];
+flags.forEach((f, i) => el('text', { x: LX + 900, y: LY + 64 + 28 * i, 'font-size': 14, fill: C.ink, 'xml:space': 'preserve' }, f));
+const notes = [
+  'Delete rules: NO ACTION = parent delete is refused while',
+  'children exist; SET NULL = children keep their row and the',
+  'FK becomes NULL; CASCADE = children are deleted too.',
+  'No many-to-many relationships remain: BOOKINGS is the',
+  'associative entity between CUSTOMERS and COURTS.' ];
+notes.forEach((n, i) => el('text', { x: LX + 1400, y: LY + 64 + 24 * i, 'font-size': 13, fill: C.muted }, n));
+</script>
+</body>
+</html>
