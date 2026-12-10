@@ -1,0 +1,205 @@
+================================================================
+Part 1: employee SSFMS_STAFF
+================================================================
+USER is "SSFMS_STAFF"
+
+CON_NAME                                                                                                                                                                                                
+------------------------------                                                                                                                                                                          
+C_28925_GAEL_SSFMS_DB                                                                                                                                                                                   
+
+REAL_TODAY                                                                                                                                                                                              
+-----------------------------------------------                                                                                                                                                         
+2026-12-10 Thursday                                                                                                                                                                                     
+
+1 row selected.
+
+
+ROLE                                                                                                                                                                                                    
+--------------------------------------------------------------------------------------------------------------------------------                                                                        
+SSFMS_EMPLOYEE                                                                                                                                                                                          
+
+1 row selected.
+
+
+S-01 EXPECTED: allowed (SELECT is granted)
+
+BOOKINGS_VISIBLE                                                                                                                                                                                        
+----------------                                                                                                                                                                                        
+            4820                                                                                                                                                                                        
+
+1 row selected.
+
+
+S-02 EXPECTED on a weekday: ORA-20100 INSERT on CUSTOMERS denied ... (trigger)
+INSERT INTO gael_admin.customers (customer_id, customer_name, age_group, customer_type)
+                       *
+ERROR at line 1:
+ORA-20100: INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Thursday 2026-12-10). Please make changes on a Saturday or Sunday that is not a public holiday. 
+ORA-06512: at "GAEL_ADMIN.PKG_AUDIT", line 58 
+ORA-06512: at "GAEL_ADMIN.PKG_AUDIT", line 68 
+ORA-06512: at "GAEL_ADMIN.TRG_CUSTOMERS_DML_RULE", line 2 
+ORA-04088: error during execution of trigger 'GAEL_ADMIN.TRG_CUSTOMERS_DML_RULE' 
+
+
+
+S-03 EXPECTED on a weekday: ORA-20100 UPDATE on BOOKINGS denied ... (compound trigger)
+UPDATE gael_admin.bookings SET reminder_opened = 1 WHERE booking_id = 'BK00001'
+                  *
+ERROR at line 1:
+ORA-20100: UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today is Thursday 2026-12-10). Please make changes on a Saturday or Sunday that is not a public holiday. 
+ORA-06512: at "GAEL_ADMIN.PKG_AUDIT", line 58 
+ORA-06512: at "GAEL_ADMIN.TRG_BOOKINGS_DML_COMPOUND", line 13 
+ORA-04088: error during execution of trigger 'GAEL_ADMIN.TRG_BOOKINGS_DML_COMPOUND' 
+
+
+
+S-04 EXPECTED on a weekday: ORA-20100 DELETE on PAYMENTS denied ... (trigger)
+DELETE FROM gael_admin.payments WHERE payment_id = 'PAY00001'
+                       *
+ERROR at line 1:
+ORA-20100: DELETE on PAYMENTS denied: changes are not allowed on weekdays (today is Thursday 2026-12-10). Please make changes on a Saturday or Sunday that is not a public holiday. 
+ORA-06512: at "GAEL_ADMIN.PKG_AUDIT", line 58 
+ORA-06512: at "GAEL_ADMIN.PKG_AUDIT", line 68 
+ORA-06512: at "GAEL_ADMIN.TRG_PAYMENTS_DML_RULE", line 2 
+ORA-04088: error during execution of trigger 'GAEL_ADMIN.TRG_PAYMENTS_DML_RULE' 
+
+
+
+Rollback complete.
+
+
+S-05 EXPECTED: ORA-01031 insufficient privileges (employee may only read COURTS)
+UPDATE gael_admin.courts SET hourly_rate = 1 WHERE court_id = 'C01'
+                  *
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+
+S-06 EXPECTED: ORA-00942 (employee cannot read the audit log)
+SELECT COUNT(*) FROM gael_admin.audit_log
+                                *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+
+S-07 EXPECTED: ORA-00942 (employee cannot delete audit rows to hide an attempt)
+DELETE FROM gael_admin.audit_log
+                       *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+
+S-08 EXPECTED: ORA-00942 (employee cannot add or remove holidays)
+INSERT INTO gael_admin.holidays VALUES (DATE '2026-12-11', 'Fake holiday')
+                       *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+
+S-09 EXPECTED: PLS-00201 (employee cannot simulate a weekend to bypass the rule)
+BEGIN gael_admin.pkg_clock.set_test_date(DATE '2026-12-12'); END;
+
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7: 
+PLS-00201: identifier 'GAEL_ADMIN.PKG_CLOCK' must be declared 
+ORA-06550: line 1, column 7: 
+PL/SQL: Statement ignored 
+
+
+
+S-10 EXPECTED: allowed; an injection attempt through the secure search returns no rows
+
+PL/SQL procedure successfully completed.
+
+
+no rows selected
+
+================================================================
+Part 2: reporting user SSFMS_VIEWER
+================================================================
+USER is "SSFMS_VIEWER"
+
+CON_NAME                                                                                                                                                                                                
+------------------------------                                                                                                                                                                          
+C_28925_GAEL_SSFMS_DB                                                                                                                                                                                   
+
+ROLE                                                                                                                                                                                                    
+--------------------------------------------------------------------------------------------------------------------------------                                                                        
+SSFMS_REPORTING                                                                                                                                                                                         
+
+1 row selected.
+
+
+V-01 EXPECTED: allowed (report view)
+
+BOOKING TOTAL_BOOKINGS INCOME_KEPT                                                                                                                                                                      
+------- -------------- -----------                                                                                                                                                                      
+2026-09           1419     42126.1                                                                                                                                                                      
+2026-10           1671    53248.79                                                                                                                                                                      
+2026-11           1730     56904.3                                                                                                                                                                      
+
+3 rows selected.
+
+
+V-02 EXPECTED: ORA-00942 (no access to the base table)
+SELECT COUNT(*) FROM gael_admin.bookings
+                                *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+
+V-03 EXPECTED: ORA-00942 (no change rights at all)
+INSERT INTO gael_admin.customers (customer_id, customer_name, age_group, customer_type)
+                       *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+
+V-04 EXPECTED: ORA-01031 (the view is granted for SELECT only)
+DELETE FROM gael_admin.vw_cancelled_bookings
+                       *
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+
+V-05 EXPECTED: PLS-00201 (booking procedures are for employees only)
+BEGIN gael_admin.prc_create_booking('CU0016', 'C01', SYSDATE + 7, 10, 1, 4, 'Card', :bk, :pr); END;
+
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7: 
+PLS-00201: identifier 'GAEL_ADMIN.PRC_CREATE_BOOKING' must be declared 
+ORA-06550: line 1, column 7: 
+PL/SQL: Statement ignored 
+
+
+================================================================
+Part 3: owner reads the audit rows written for SSFMS_STAFF
+================================================================
+USER is "GAEL_ADMIN"
+
+CON_NAME                                                                                                                                                                                                
+------------------------------                                                                                                                                                                          
+C_28925_GAEL_SSFMS_DB                                                                                                                                                                                   
+
+  AUDIT_ID DB_USER      ACTION_TIME         S TABLE_NAME OPERATION RESULT   MESSAGE                                                                                                                     
+---------- ------------ ------------------- - ---------- --------- -------- --------------------------------------------------------------------------------                                            
+        35 SSFMS_STAFF  2026-12-10 20:18:32 N CUSTOMERS  INSERT    DENIED   INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Thursd                                            
+        36 SSFMS_STAFF  2026-12-10 20:18:32 N BOOKINGS   UPDATE    DENIED   UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today is Thursda                                            
+        37 SSFMS_STAFF  2026-12-10 20:18:32 N PAYMENTS   DELETE    DENIED   DELETE on PAYMENTS denied: changes are not allowed on weekdays (today is Thursda                                            
+       391 SSFMS_STAFF  2026-12-10 20:20:53 N CUSTOMERS  INSERT    DENIED   INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Thursd                                            
+       392 SSFMS_STAFF  2026-12-10 20:20:53 N BOOKINGS   UPDATE    DENIED   UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today is Thursda                                            
+       393 SSFMS_STAFF  2026-12-10 20:20:53 N PAYMENTS   DELETE    DENIED   DELETE on PAYMENTS denied: changes are not allowed on weekdays (today is Thursda                                            
+
+6 rows selected.
+
+Note: S-05 to S-08 never reach a trigger. Oracle refuses them while checking
+privileges, before the statement runs, so they do not appear in AUDIT_LOG.

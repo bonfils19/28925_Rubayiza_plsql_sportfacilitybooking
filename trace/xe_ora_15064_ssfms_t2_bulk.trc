@@ -1,0 +1,540 @@
+Trace file C:\APP\HI\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_15064_ssfms_t2_bulk.trc
+Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+Build label:    RDBMS_21.3.0.0.0_WINDOWS.X64_210927
+Windows NT Version V10.0  OS Build 18362
+ORACLE_HOME = C:\app\hi\product\21c\dbhomeXE
+Node name           : DESKTOP-8DIGU3M
+CPU                 : 8 - type 86644 physical cores
+Process Affinity    : 0x0000000000000000
+Memory (Avail/Total): Ph:862M/8035M, Ph+PgF:6750M/22883M 
+Instance name: xe
+Redo thread mounted by this instance: 1
+Oracle process number: 68
+Windows thread id: 15064, image: ORACLE.EXE (SHAD)
+
+
+*** 2026-12-10T20:19:36.537007+02:00 (C_28925_GAEL_SSFMS_DB(6))
+*** SESSION ID:(507.64787) 2026-12-10T20:19:36.537007+02:00
+*** CLIENT ID:() 2026-12-10T20:19:36.537007+02:00
+*** SERVICE NAME:(c_28925_gael_ssfms_db) 2026-12-10T20:19:36.537007+02:00
+*** MODULE NAME:(SQL*Plus) 2026-12-10T20:19:36.537007+02:00
+*** ACTION NAME:() 2026-12-10T20:19:36.537007+02:00
+*** CLIENT DRIVER:(SQL*PLUS) 2026-12-10T20:19:36.537007+02:00
+*** CONTAINER ID:(6) 2026-12-10T20:19:36.537007+02:00
+*** CLIENT IP:(127.0.0.1) 2026-12-10T20:19:36.537007+02:00
+*** CONNECTION ID:(vziRQ0obQpKnkUitDsRMhA==) 2026-12-10T20:19:36.537007+02:00
+ 
+
+*** TRACE CONTINUED FROM FILE C:\APP\HI\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_15064.trc ***
+
+=====================
+PARSING IN CURSOR #2091757218672 len=77 dep=0 uid=109 oct=47 lid=109 tim=63659594093 hv=3161941026 ad='7ff894a1b1e0' sqlid='0ykpd92y7ft12'
+BEGIN DBMS_SESSION.SESSION_TRACE_ENABLE(waits => TRUE, binds => FALSE); END;
+
+END OF STMT
+EXEC #2091757218672:c=0,e=1212,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=63659594089
+WAIT #2091757218672: nam='SQL*Net message to client' ela= 17 driver id=1952673792 #bytes=1 p3=0 obj#=-1 tim=63659601608
+WAIT #2091757218672: nam='SQL*Net message from client' ela= 332 driver id=1952673792 #bytes=1 p3=0 obj#=-1 tim=63659602023
+=====================
+PARSING IN CURSOR #2091757008336 len=52 dep=0 uid=109 oct=47 lid=109 tim=63659602282 hv=1029988163 ad='7ff88d5861d0' sqlid='9babjv8yq8ru3'
+BEGIN DBMS_OUTPUT.GET_LINES(:LINES, :NUMLINES); END;
+END OF STMT
+PARSE #2091757008336:c=0,e=94,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=63659602280
+WAIT #2091757008336: nam='PGA memory operation' ela= 31 p1=65536 p2=1 p3=0 obj#=-1 tim=63659602953
+WAIT #2091757008336: nam='SQL*Net message to client' ela= 15 driver id=1952673792 #bytes=1 p3=0 obj#=-1 tim=63659603199
+EXEC #2091757008336:c=0,e=805,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=63659603319
+WAIT #2091757008336: nam='SQL*Net message from client' ela= 654 driver id=1952673792 #bytes=1 p3=0 obj#=-1 tim=63659604128
+CLOSE #2091757218672:c=0,e=31,dep=0,type=1,tim=63659604261
+CLOSE #2091757008336:c=0,e=9,dep=0,type=3,tim=63659604307
+=====================
+PARSING IN CURSOR #2091757316504 len=265 dep=0 uid=109 oct=47 lid=109 tim=63659608953 hv=3102398469 ad='7ff8965228c0' sqlid='c1a6wc2wfpq05'
+DECLARE
+  v_count PLS_INTEGER;
+  v_total NUMBER;
+BEGIN
+  pkg_court_ops.close_court_for_day('C04', TRUNC(SYSDATE + 7, 'IW') + 5, 'Maintenance', v_count, v_total);
+  DBMS_OUTPUT.PUT_LINE('T2 bulk: ' || v_count || ' bookings cancelled, refund total ' || v_total);
+END;
+END OF STMT
+PARSE #2091757316504:c=6020,e=4586,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=63659608951
+=====================
+PARSING IN CURSOR #2091757274888 len=24 dep=1 uid=109 oct=46 lid=109 tim=63659609399 hv=1295773065 ad='0' sqlid='a73z36p6mrvc9'
+SAVEPOINT SP_CLOSE_COURT
+END OF STMT
+PARSE #2091757274888:c=9,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=0,plh=0,tim=63659609399
+EXEC #2091757274888:c=21,e=21,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=0,plh=0,tim=63659609515
+CLOSE #2091757274888:c=2,e=2,dep=1,type=3,tim=63659609550
+=====================
+PARSING IN CURSOR #2091757296672 len=42 dep=1 uid=109 oct=3 lid=109 tim=63659609653 hv=4277187938 ad='7ff8b0af8f40' sqlid='aab7m6vzg1db2'
+SELECT * FROM COURTS WHERE COURT_ID = :B1 
+END OF STMT
+PARSE #2091757296672:c=69,e=69,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=4057516843,tim=63659609653
+EXEC #2091757296672:c=55,e=55,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=4057516843,tim=63659609921
+FETCH #2091757296672:c=32,e=31,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=1,plh=4057516843,tim=63659610004
+STAT #2091757296672 id=1 cnt=1 pid=0 pos=1 obj=75709 op='TABLE ACCESS BY INDEX ROWID COURTS (cr=2 pr=0 pw=0 str=1 time=32 us cost=1 size=33 card=1)'
+STAT #2091757296672 id=2 cnt=1 pid=1 pos=1 obj=75716 op='INDEX UNIQUE SCAN PK_COURTS (cr=1 pr=0 pw=0 str=1 time=18 us cost=0 size=0 card=1)'
+CLOSE #2091757296672:c=1,e=0,dep=1,type=3,tim=63659610242
+=====================
+PARSING IN CURSOR #2091757289776 len=78 dep=1 uid=109 oct=3 lid=109 tim=63659610398 hv=2414935923 ad='7ff8b0221b40' sqlid='0uwy49q7z1zvm'
+SELECT SETTING_VALUE FROM SSFMS_SETTINGS WHERE SETTING_KEY = UPPER(TRIM(:B1 ))
+END OF STMT
+PARSE #2091757289776:c=35,e=35,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=2701586910,tim=63659610397
+EXEC #2091757289776:c=44,e=44,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=2701586910,tim=63659610532
+FETCH #2091757289776:c=23,e=22,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=1,plh=2701586910,tim=63659610585
+STAT #2091757289776 id=1 cnt=1 pid=0 pos=1 obj=75744 op='TABLE ACCESS BY INDEX ROWID SSFMS_SETTINGS (cr=2 pr=0 pw=0 str=1 time=24 us cost=1 size=35 card=1)'
+STAT #2091757289776 id=2 cnt=1 pid=1 pos=1 obj=75745 op='INDEX UNIQUE SCAN PK_SSFMS_SETTINGS (cr=1 pr=0 pw=0 str=1 time=15 us cost=1 size=0 card=1)'
+CLOSE #2091757289776:c=1,e=1,dep=1,type=3,tim=63659610792
+=====================
+PARSING IN CURSOR #2091757498944 len=208 dep=1 uid=109 oct=3 lid=109 tim=63659610872 hv=114930236 ad='7ff8b0b01180' sqlid='frph39h3dmcjw'
+SELECT BOOKING_ID, ORIGINAL_PRICE - DISCOUNT_AMOUNT AS PRICE_CHARGED, DISCOUNT_CATEGORY FROM BOOKINGS WHERE COURT_ID = :B2 AND BOOKING_DATE = :B1 AND STATUS = 'Booked' ORDER BY START_HOUR FOR UPDATE OF STATUS
+END OF STMT
+PARSE #2091757498944:c=42,e=42,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=3245230702,tim=63659610872
+EXEC #2091757498944:c=641,e=639,p=0,cr=3,cu=16,mis=0,r=0,dep=1,og=1,plh=3245230702,tim=63659611597
+WAIT #2091757498944: nam='PGA memory operation' ela= 17 p1=65536 p2=1 p3=0 obj#=-1 tim=63659611753
+FETCH #2091757498944:c=117,e=117,p=0,cr=0,cu=0,mis=0,r=16,dep=1,og=1,plh=3245230702,tim=63659611836
+STAT #2091757498944 id=1 cnt=16 pid=0 pos=1 obj=0 op='FOR UPDATE  (cr=3 pr=0 pw=0 str=1 time=617 us)'
+STAT #2091757498944 id=2 cnt=32 pid=1 pos=1 obj=0 op='BUFFER SORT (cr=3 pr=0 pw=0 str=2 time=284 us)'
+STAT #2091757498944 id=3 cnt=16 pid=2 pos=1 obj=75714 op='TABLE ACCESS BY INDEX ROWID BOOKINGS (cr=3 pr=0 pw=0 str=1 time=189 us cost=3 size=48 card=1)'
+STAT #2091757498944 id=4 cnt=16 pid=3 pos=1 obj=75727 op='INDEX RANGE SCAN IDX_BOOKINGS_COURT_DATE_HOUR (cr=2 pr=0 pw=0 str=1 time=72 us cost=1 size=0 card=1)'
+=====================
+PARSING IN CURSOR #2091757496336 len=85 dep=1 uid=109 oct=6 lid=109 tim=63659612245 hv=344500722 ad='7ff894fb9900' sqlid='924anj0a8jagk'
+UPDATE BOOKINGS SET STATUS = 'Cancelled', CANCEL_REASON = :B2 WHERE BOOKING_ID = :B1 
+END OF STMT
+PARSE #2091757496336:c=58,e=57,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=590166582,tim=63659612244
+=====================
+PARSING IN CURSOR #2091757595664 len=126 dep=2 uid=109 oct=3 lid=109 tim=63659612708 hv=2657402339 ad='7ff89069f200' sqlid='5663p96g69gg3'
+SELECT MIN(HOLIDAY_NAME) FROM HOLIDAYS WHERE HOLIDAY_DATE = :B2 AND HOLIDAY_DATE >= :B1 AND HOLIDAY_DATE < ADD_MONTHS(:B1 , 1)
+END OF STMT
+PARSE #2091757595664:c=51,e=52,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659612707
+EXEC #2091757595664:c=83,e=82,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659612995
+FETCH #2091757595664:c=44,e=43,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659613110
+STAT #2091757595664 id=1 cnt=1 pid=0 pos=1 obj=0 op='SORT AGGREGATE (cr=1 pr=0 pw=0 str=1 time=61 us)'
+STAT #2091757595664 id=2 cnt=0 pid=1 pos=1 obj=0 op='FILTER  (cr=1 pr=0 pw=0 str=1 time=40 us)'
+STAT #2091757595664 id=3 cnt=0 pid=2 pos=1 obj=75765 op='TABLE ACCESS BY INDEX ROWID HOLIDAYS (cr=1 pr=0 pw=0 str=1 time=28 us cost=1 size=41 card=1)'
+STAT #2091757595664 id=4 cnt=0 pid=3 pos=1 obj=75766 op='INDEX UNIQUE SCAN PK_HOLIDAYS (cr=1 pr=0 pw=0 str=1 time=22 us cost=1 size=0 card=1)'
+CLOSE #2091757595664:c=2,e=3,dep=2,type=3,tim=63659613750
+=====================
+PARSING IN CURSOR #2091757572752 len=377 dep=2 uid=109 oct=2 lid=109 tim=63659613950 hv=2181126750 ad='7ff899658370' sqlid='1d6a1yy102qky'
+INSERT INTO AUDIT_LOG (DB_USER, OS_USER, CLIENT_HOST, RULE_DATE, DATE_SIMULATED, TABLE_NAME, OPERATION, RESULT, MESSAGE) VALUES (SYS_CONTEXT('USERENV', 'SESSION_USER'), SUBSTR(SYS_CONTEXT('USERENV', 'OS_USER'), 1, 128), SUBSTR(SYS_CONTEXT('USERENV', 'HOST'), 1, 128), PKG_CLOCK.TODAY, PKG_CLOCK.IS_SIMULATED, :B4 , :B3 , :B2 , SUBSTR(:B1 , 1, 400)) RETURNING AUDIT_ID INTO :O0 
+END OF STMT
+PARSE #2091757572752:c=64,e=64,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=514373847,tim=63659613949
+EXEC #2091757572752:c=1926,e=1922,p=0,cr=0,cu=10,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659616057
+STAT #2091757572752 id=1 cnt=1 pid=0 pos=1 obj=75767 op='LOAD TABLE CONVENTIONAL  AUDIT_LOG (cr=0 pr=0 pw=0 str=1 time=1637 us)'
+STAT #2091757572752 id=2 cnt=1 pid=1 pos=1 obj=75768 op='SEQUENCE  ISEQ$$_75767 (cr=0 pr=0 pw=0 str=1 time=148 us)'
+CLOSE #2091757572752:c=3,e=5,dep=2,type=3,tim=63659616906
+XCTEND rlbk=0, rd_only=0, tim=63659617070
+=====================
+PARSING IN CURSOR #2091757221544 len=6 dep=2 uid=109 oct=44 lid=109 tim=63659617422 hv=255718823 ad='0' sqlid='8ggw94h7mvxd7'
+COMMIT
+END OF STMT
+EXEC #2091757221544:c=392,e=393,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659617421
+CLOSE #2091757221544:c=2,e=2,dep=2,type=3,tim=63659617649
+=====================
+PARSING IN CURSOR #2091757580040 len=95 dep=2 uid=109 oct=6 lid=109 tim=63659618239 hv=2833246419 ad='7ff88dbe7bb0' sqlid='c6s7vh2ndzu6m'
+UPDATE AUDIT_LOG SET ROWS_AFFECTED = :B3 , DETAILS = SUBSTR(:B2 , 1, 400) WHERE AUDIT_ID = :B1 
+END OF STMT
+PARSE #2091757580040:c=102,e=103,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=2347023943,tim=63659618238
+EXEC #2091757580040:c=264,e=264,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659618740
+STAT #2091757580040 id=1 cnt=0 pid=0 pos=1 obj=75767 op='UPDATE  AUDIT_LOG (cr=1 pr=0 pw=0 str=1 time=137 us)'
+STAT #2091757580040 id=2 cnt=1 pid=1 pos=1 obj=75769 op='INDEX UNIQUE SCAN PK_AUDIT_LOG (cr=1 pr=0 pw=0 str=1 time=25 us cost=1 size=228 card=1)'
+CLOSE #2091757580040:c=0,e=7,dep=2,type=3,tim=63659619145
+PARSE #2091757221544:c=0,e=7,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659619209
+XCTEND rlbk=0, rd_only=0, tim=63659619271
+EXEC #2091757221544:c=0,e=190,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659619437
+CLOSE #2091757221544:c=0,e=2,dep=2,type=3,tim=63659619513
+EXEC #2091757595664:c=0,e=110,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659619893
+FETCH #2091757595664:c=0,e=28,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659619994
+CLOSE #2091757595664:c=0,e=1,dep=2,type=3,tim=63659620090
+EXEC #2091757572752:c=0,e=543,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659620760
+CLOSE #2091757572752:c=0,e=5,dep=2,type=3,tim=63659620899
+PARSE #2091757221544:c=0,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659620977
+XCTEND rlbk=0, rd_only=0, tim=63659621056
+EXEC #2091757221544:c=0,e=250,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659621276
+CLOSE #2091757221544:c=0,e=2,dep=2,type=3,tim=63659621358
+EXEC #2091757580040:c=0,e=238,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659621933
+CLOSE #2091757580040:c=0,e=3,dep=2,type=3,tim=63659622068
+PARSE #2091757221544:c=0,e=6,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659622121
+XCTEND rlbk=0, rd_only=0, tim=63659622168
+EXEC #2091757221544:c=0,e=121,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659622273
+CLOSE #2091757221544:c=0,e=1,dep=2,type=3,tim=63659622334
+EXEC #2091757595664:c=0,e=74,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659622638
+FETCH #2091757595664:c=0,e=29,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659622727
+CLOSE #2091757595664:c=0,e=1,dep=2,type=3,tim=63659622797
+=====================
+PARSING IN CURSOR #2091757206032 len=129 dep=3 uid=0 oct=6 lid=0 tim=63659623572 hv=2635489469 ad='7ff897929368' sqlid='4m7m0t6fjcs5x'
+update seq$ set increment$=:2,minvalue=:3,maxvalue=:4,cycle#=:5,order$=:6,cache=:7,highwater=:8,audit$=:9,flags=:10 where obj#=:1
+END OF STMT
+EXEC #2091757206032:c=467,e=466,p=0,cr=1,cu=3,mis=0,r=1,dep=3,og=4,plh=1935744642,tim=63659623570
+CLOSE #2091757206032:c=2,e=2,dep=3,type=3,tim=63659623858
+EXEC #2091757572752:c=1616,e=1616,p=0,cr=1,cu=13,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659624486
+CLOSE #2091757572752:c=1,e=1,dep=2,type=3,tim=63659624646
+PARSE #2091757221544:c=10,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659624733
+XCTEND rlbk=0, rd_only=0, tim=63659624795
+EXEC #2091757221544:c=209,e=209,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659624980
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659625042
+EXEC #2091757580040:c=226,e=225,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659625650
+CLOSE #2091757580040:c=2,e=3,dep=2,type=3,tim=63659625805
+PARSE #2091757221544:c=9,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659625887
+XCTEND rlbk=0, rd_only=0, tim=63659625951
+EXEC #2091757221544:c=168,e=168,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659626097
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659626175
+EXEC #2091757595664:c=86,e=85,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659626549
+FETCH #2091757595664:c=31,e=30,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659626663
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659626735
+EXEC #2091757572752:c=408,e=407,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659627205
+CLOSE #2091757572752:c=1,e=1,dep=2,type=3,tim=63659627311
+PARSE #2091757221544:c=7,e=7,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659627372
+XCTEND rlbk=0, rd_only=0, tim=63659627421
+EXEC #2091757221544:c=161,e=161,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659627566
+CLOSE #2091757221544:c=1,e=2,dep=2,type=3,tim=63659627637
+EXEC #2091757580040:c=158,e=158,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659628100
+CLOSE #2091757580040:c=1,e=1,dep=2,type=3,tim=63659628200
+PARSE #2091757221544:c=6,e=6,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659628247
+XCTEND rlbk=0, rd_only=0, tim=63659628287
+EXEC #2091757221544:c=119,e=119,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659628389
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659628439
+EXEC #2091757595664:c=60,e=59,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659628673
+FETCH #2091757595664:c=16,e=16,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659628727
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659628770
+EXEC #2091757572752:c=242,e=242,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659629089
+CLOSE #2091757572752:c=1,e=0,dep=2,type=3,tim=63659629144
+PARSE #2091757221544:c=3,e=3,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659629179
+XCTEND rlbk=0, rd_only=0, tim=63659629211
+EXEC #2091757221544:c=97,e=97,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659629297
+CLOSE #2091757221544:c=0,e=0,dep=2,type=3,tim=63659629334
+EXEC #2091757580040:c=76,e=76,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659629580
+CLOSE #2091757580040:c=0,e=0,dep=2,type=3,tim=63659629630
+PARSE #2091757221544:c=3,e=3,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659629659
+XCTEND rlbk=0, rd_only=0, tim=63659629685
+EXEC #2091757221544:c=59,e=59,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659629737
+CLOSE #2091757221544:c=0,e=0,dep=2,type=3,tim=63659629768
+EXEC #2091757595664:c=37,e=36,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659629928
+FETCH #2091757595664:c=13,e=14,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659629981
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659630025
+EXEC #2091757572752:c=221,e=221,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659630289
+CLOSE #2091757572752:c=1,e=1,dep=2,type=3,tim=63659630338
+PARSE #2091757221544:c=3,e=3,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659630368
+XCTEND rlbk=0, rd_only=0, tim=63659630397
+EXEC #2091757221544:c=79,e=79,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659630468
+CLOSE #2091757221544:c=0,e=0,dep=2,type=3,tim=63659630597
+EXEC #2091757580040:c=89,e=89,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659630892
+CLOSE #2091757580040:c=0,e=0,dep=2,type=3,tim=63659630945
+PARSE #2091757221544:c=3,e=4,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659630975
+XCTEND rlbk=0, rd_only=0, tim=63659631002
+EXEC #2091757221544:c=66,e=66,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659631060
+CLOSE #2091757221544:c=0,e=0,dep=2,type=3,tim=63659631095
+EXEC #2091757595664:c=35,e=35,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659631234
+FETCH #2091757595664:c=11,e=11,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659631277
+CLOSE #2091757595664:c=0,e=1,dep=2,type=3,tim=63659631314
+EXEC #2091757572752:c=215,e=215,p=0,cr=0,cu=10,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659631566
+CLOSE #2091757572752:c=1,e=1,dep=2,type=3,tim=63659631613
+PARSE #2091757221544:c=3,e=3,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659631642
+XCTEND rlbk=0, rd_only=0, tim=63659631669
+EXEC #2091757221544:c=64,e=64,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659631726
+CLOSE #2091757221544:c=1,e=0,dep=2,type=3,tim=63659631760
+EXEC #2091757580040:c=219,e=220,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659632703
+CLOSE #2091757580040:c=0,e=6,dep=2,type=3,tim=63659632900
+PARSE #2091757221544:c=0,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659632972
+XCTEND rlbk=0, rd_only=0, tim=63659633041
+EXEC #2091757221544:c=0,e=202,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659633216
+CLOSE #2091757221544:c=0,e=1,dep=2,type=3,tim=63659633295
+EXEC #2091757595664:c=0,e=130,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659633696
+FETCH #2091757595664:c=0,e=41,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659633871
+CLOSE #2091757595664:c=0,e=3,dep=2,type=3,tim=63659633976
+EXEC #2091757572752:c=0,e=609,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659634700
+CLOSE #2091757572752:c=0,e=5,dep=2,type=3,tim=63659634904
+PARSE #2091757221544:c=0,e=15,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659635012
+XCTEND rlbk=0, rd_only=0, tim=63659635083
+EXEC #2091757221544:c=0,e=227,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659635281
+CLOSE #2091757221544:c=0,e=1,dep=2,type=3,tim=63659635356
+EXEC #2091757580040:c=0,e=227,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659636001
+CLOSE #2091757580040:c=0,e=4,dep=2,type=3,tim=63659636165
+PARSE #2091757221544:c=0,e=6,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659636227
+XCTEND rlbk=0, rd_only=0, tim=63659636284
+EXEC #2091757221544:c=0,e=237,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659636499
+CLOSE #2091757221544:c=0,e=1,dep=2,type=3,tim=63659636582
+EXEC #2091757595664:c=0,e=92,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659636917
+FETCH #2091757595664:c=0,e=26,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659637015
+CLOSE #2091757595664:c=0,e=3,dep=2,type=3,tim=63659637092
+EXEC #2091757572752:c=0,e=371,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659637570
+CLOSE #2091757572752:c=0,e=1,dep=2,type=3,tim=63659637654
+PARSE #2091757221544:c=0,e=7,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659637706
+XCTEND rlbk=0, rd_only=0, tim=63659637848
+EXEC #2091757221544:c=0,e=246,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659638075
+CLOSE #2091757221544:c=0,e=4,dep=2,type=3,tim=63659638193
+EXEC #2091757580040:c=0,e=144,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659638632
+CLOSE #2091757580040:c=0,e=1,dep=2,type=3,tim=63659638725
+PARSE #2091757221544:c=7,e=7,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659638780
+XCTEND rlbk=0, rd_only=0, tim=63659638828
+EXEC #2091757221544:c=137,e=136,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659638947
+CLOSE #2091757221544:c=0,e=0,dep=2,type=3,tim=63659639004
+EXEC #2091757595664:c=91,e=91,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659639296
+FETCH #2091757595664:c=35,e=36,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659639413
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659639501
+EXEC #2091757572752:c=432,e=431,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659640012
+CLOSE #2091757572752:c=2,e=2,dep=2,type=3,tim=63659640104
+PARSE #2091757221544:c=9,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659640168
+XCTEND rlbk=0, rd_only=0, tim=63659640229
+EXEC #2091757221544:c=224,e=224,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659640429
+CLOSE #2091757221544:c=0,e=0,dep=2,type=3,tim=63659640496
+EXEC #2091757580040:c=139,e=139,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659640942
+CLOSE #2091757580040:c=1,e=1,dep=2,type=3,tim=63659641030
+PARSE #2091757221544:c=5,e=5,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659641077
+XCTEND rlbk=0, rd_only=0, tim=63659641122
+EXEC #2091757221544:c=112,e=112,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659641221
+CLOSE #2091757221544:c=1,e=0,dep=2,type=3,tim=63659641276
+EXEC #2091757595664:c=66,e=65,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659641572
+FETCH #2091757595664:c=22,e=22,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659641650
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659641714
+EXEC #2091757572752:c=482,e=481,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659642279
+CLOSE #2091757572752:c=2,e=2,dep=2,type=3,tim=63659642391
+PARSE #2091757221544:c=7,e=7,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659642448
+XCTEND rlbk=0, rd_only=0, tim=63659642498
+EXEC #2091757221544:c=169,e=169,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659642650
+CLOSE #2091757221544:c=0,e=1,dep=2,type=3,tim=63659642713
+EXEC #2091757580040:c=675,e=674,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659643669
+CLOSE #2091757580040:c=2,e=2,dep=2,type=3,tim=63659644005
+PARSE #2091757221544:c=10,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659644103
+XCTEND rlbk=0, rd_only=0, tim=63659644162
+EXEC #2091757221544:c=189,e=189,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659644324
+CLOSE #2091757221544:c=0,e=1,dep=2,type=3,tim=63659644402
+EXEC #2091757595664:c=76,e=76,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659644686
+FETCH #2091757595664:c=30,e=30,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659644770
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659644848
+EXEC #2091757572752:c=315,e=314,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659645213
+CLOSE #2091757572752:c=1,e=1,dep=2,type=3,tim=63659645286
+PARSE #2091757221544:c=5,e=6,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659645325
+XCTEND rlbk=0, rd_only=0, tim=63659645363
+EXEC #2091757221544:c=126,e=126,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659645474
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659645521
+EXEC #2091757580040:c=141,e=141,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659645979
+CLOSE #2091757580040:c=1,e=1,dep=2,type=3,tim=63659646055
+PARSE #2091757221544:c=5,e=5,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659646090
+XCTEND rlbk=0, rd_only=0, tim=63659646124
+EXEC #2091757221544:c=82,e=82,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659646194
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659646231
+EXEC #2091757595664:c=54,e=54,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659646432
+FETCH #2091757595664:c=37,e=38,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659646526
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659646572
+EXEC #2091757572752:c=350,e=349,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659646972
+CLOSE #2091757572752:c=1,e=1,dep=2,type=3,tim=63659647082
+PARSE #2091757221544:c=9,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659647148
+XCTEND rlbk=0, rd_only=0, tim=63659647214
+EXEC #2091757221544:c=261,e=261,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659647450
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659647526
+EXEC #2091757580040:c=179,e=179,p=0,cr=1,cu=4,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659647986
+CLOSE #2091757580040:c=1,e=1,dep=2,type=3,tim=63659648078
+PARSE #2091757221544:c=6,e=6,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659648121
+XCTEND rlbk=0, rd_only=0, tim=63659648172
+EXEC #2091757221544:c=163,e=163,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659648316
+CLOSE #2091757221544:c=0,e=1,dep=2,type=3,tim=63659648376
+EXEC #2091757595664:c=0,e=148,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659648834
+FETCH #2091757595664:c=0,e=68,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659649047
+CLOSE #2091757595664:c=0,e=6,dep=2,type=3,tim=63659649201
+EXEC #2091757572752:c=0,e=1519,p=0,cr=0,cu=11,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659650958
+CLOSE #2091757572752:c=0,e=8,dep=2,type=3,tim=63659651330
+PARSE #2091757221544:c=0,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659651464
+XCTEND rlbk=0, rd_only=0, tim=63659651555
+EXEC #2091757221544:c=0,e=289,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659651803
+CLOSE #2091757221544:c=0,e=3,dep=2,type=3,tim=63659651903
+EXEC #2091757580040:c=0,e=302,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659652702
+CLOSE #2091757580040:c=0,e=5,dep=2,type=3,tim=63659652893
+PARSE #2091757221544:c=0,e=8,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659652969
+XCTEND rlbk=0, rd_only=0, tim=63659653035
+EXEC #2091757221544:c=0,e=217,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659653228
+CLOSE #2091757221544:c=0,e=1,dep=2,type=3,tim=63659653320
+EXEC #2091757595664:c=5712,e=114,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659653715
+FETCH #2091757595664:c=31,e=31,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659653825
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659653908
+EXEC #2091757572752:c=550,e=549,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659654532
+CLOSE #2091757572752:c=1,e=2,dep=2,type=3,tim=63659654649
+PARSE #2091757221544:c=10,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659654721
+XCTEND rlbk=0, rd_only=0, tim=63659654785
+EXEC #2091757221544:c=163,e=163,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659654927
+CLOSE #2091757221544:c=0,e=0,dep=2,type=3,tim=63659655001
+EXEC #2091757580040:c=189,e=189,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659655552
+CLOSE #2091757580040:c=0,e=1,dep=2,type=3,tim=63659655661
+PARSE #2091757221544:c=6,e=6,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659655713
+XCTEND rlbk=0, rd_only=0, tim=63659655756
+EXEC #2091757221544:c=135,e=135,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659655873
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659655924
+EXEC #2091757595664:c=92,e=91,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659656219
+FETCH #2091757595664:c=26,e=27,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659656316
+CLOSE #2091757595664:c=0,e=1,dep=2,type=3,tim=63659656376
+EXEC #2091757572752:c=422,e=421,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659656857
+CLOSE #2091757572752:c=1,e=2,dep=2,type=3,tim=63659656983
+PARSE #2091757221544:c=7,e=8,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659657067
+XCTEND rlbk=0, rd_only=0, tim=63659657117
+EXEC #2091757221544:c=198,e=198,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659657296
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659657381
+EXEC #2091757580040:c=143,e=142,p=0,cr=1,cu=3,mis=0,r=1,dep=2,og=1,plh=2347023943,tim=63659657773
+CLOSE #2091757580040:c=1,e=1,dep=2,type=3,tim=63659657854
+PARSE #2091757221544:c=4,e=5,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659657889
+XCTEND rlbk=0, rd_only=0, tim=63659657924
+EXEC #2091757221544:c=103,e=103,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659658015
+CLOSE #2091757221544:c=0,e=1,dep=2,type=3,tim=63659658058
+EXEC #2091757496336:c=47845,e=45740,p=0,cr=54,cu=281,mis=0,r=16,dep=1,og=1,plh=590166582,tim=63659658093
+STAT #2091757496336 id=1 cnt=0 pid=0 pos=1 obj=75714 op='UPDATE  BOOKINGS (cr=21 pr=0 pw=0 str=16 time=3706 us)'
+STAT #2091757496336 id=2 cnt=16 pid=1 pos=1 obj=75721 op='INDEX UNIQUE SCAN PK_BOOKINGS (cr=21 pr=0 pw=0 str=16 time=598 us cost=1 size=36 card=1)'
+CLOSE #2091757496336:c=1,e=1,dep=1,type=3,tim=63659658386
+=====================
+PARSING IN CURSOR #2091757485824 len=157 dep=1 uid=109 oct=6 lid=109 tim=63659658578 hv=3213514825 ad='7ff8b0af88e0' sqlid='2xcx7hqzsnq29'
+UPDATE PAYMENTS SET REFUND_AMOUNT = :B2 , PAYMENT_STATUS = CASE WHEN :B1 = 'Package Credit' THEN 'Package Credit' ELSE 'Refunded' END WHERE BOOKING_ID = :B3 
+END OF STMT
+PARSE #2091757485824:c=137,e=137,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=3642215546,tim=63659658577
+EXEC #2091757595664:c=85,e=85,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659659146
+FETCH #2091757595664:c=35,e=36,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659659268
+CLOSE #2091757595664:c=2,e=2,dep=2,type=3,tim=63659659355
+EXEC #2091757572752:c=522,e=521,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659659986
+CLOSE #2091757572752:c=1,e=2,dep=2,type=3,tim=63659660125
+PARSE #2091757221544:c=10,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=63659660204
+XCTEND rlbk=0, rd_only=0, tim=63659660260
+EXEC #2091757221544:c=160,e=161,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659660399
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659660472
+EXEC #2091757595664:c=79,e=79,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659660943
+FETCH #2091757595664:c=20,e=19,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659661028
+CLOSE #2091757595664:c=1,e=0,dep=2,type=3,tim=63659661090
+EXEC #2091757572752:c=333,e=332,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659661480
+CLOSE #2091757572752:c=2,e=1,dep=2,type=3,tim=63659661566
+XCTEND rlbk=0, rd_only=0, tim=63659661619
+EXEC #2091757221544:c=147,e=146,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659661748
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659661822
+EXEC #2091757595664:c=82,e=82,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659662285
+FETCH #2091757595664:c=18,e=18,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659662381
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659662457
+EXEC #2091757572752:c=358,e=357,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659662874
+CLOSE #2091757572752:c=1,e=1,dep=2,type=3,tim=63659662985
+XCTEND rlbk=0, rd_only=0, tim=63659663050
+EXEC #2091757221544:c=143,e=143,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659663171
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659663219
+EXEC #2091757595664:c=62,e=63,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659663556
+FETCH #2091757595664:c=17,e=16,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659663626
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659663680
+EXEC #2091757572752:c=0,e=326,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659664060
+CLOSE #2091757572752:c=0,e=1,dep=2,type=3,tim=63659664154
+XCTEND rlbk=0, rd_only=0, tim=63659664207
+EXEC #2091757221544:c=0,e=120,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659664313
+CLOSE #2091757221544:c=0,e=1,dep=2,type=3,tim=63659664351
+EXEC #2091757595664:c=0,e=72,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659664655
+FETCH #2091757595664:c=0,e=26,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659664737
+CLOSE #2091757595664:c=0,e=1,dep=2,type=3,tim=63659664810
+EXEC #2091757572752:c=0,e=457,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659665328
+CLOSE #2091757572752:c=0,e=1,dep=2,type=3,tim=63659665423
+XCTEND rlbk=0, rd_only=0, tim=63659665476
+EXEC #2091757221544:c=0,e=135,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659665594
+CLOSE #2091757221544:c=0,e=0,dep=2,type=3,tim=63659665636
+EXEC #2091757595664:c=0,e=57,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659665927
+FETCH #2091757595664:c=0,e=17,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659666026
+CLOSE #2091757595664:c=0,e=1,dep=2,type=3,tim=63659666107
+EXEC #2091757572752:c=0,e=465,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659666659
+CLOSE #2091757572752:c=0,e=3,dep=2,type=3,tim=63659666806
+XCTEND rlbk=0, rd_only=0, tim=63659666868
+EXEC #2091757221544:c=0,e=200,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659667047
+CLOSE #2091757221544:c=0,e=4,dep=2,type=3,tim=63659667164
+EXEC #2091757595664:c=0,e=82,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659667614
+FETCH #2091757595664:c=0,e=23,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659667813
+CLOSE #2091757595664:c=0,e=1,dep=2,type=3,tim=63659667883
+EXEC #2091757206032:c=0,e=187,p=0,cr=1,cu=2,mis=0,r=1,dep=3,og=4,plh=1935744642,tim=63659668336
+CLOSE #2091757206032:c=0,e=1,dep=3,type=3,tim=63659668408
+EXEC #2091757572752:c=0,e=780,p=0,cr=1,cu=12,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659668765
+CLOSE #2091757572752:c=0,e=2,dep=2,type=3,tim=63659668929
+XCTEND rlbk=0, rd_only=0, tim=63659668986
+EXEC #2091757221544:c=0,e=107,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659669078
+CLOSE #2091757221544:c=0,e=0,dep=2,type=3,tim=63659669110
+EXEC #2091757595664:c=0,e=66,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659669401
+FETCH #2091757595664:c=0,e=20,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659669473
+CLOSE #2091757595664:c=0,e=1,dep=2,type=3,tim=63659669530
+EXEC #2091757572752:c=5661,e=433,p=0,cr=0,cu=10,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659670036
+CLOSE #2091757572752:c=1,e=1,dep=2,type=3,tim=63659670134
+XCTEND rlbk=0, rd_only=0, tim=63659670184
+EXEC #2091757221544:c=98,e=97,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659670265
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659670306
+EXEC #2091757595664:c=57,e=57,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659670605
+FETCH #2091757595664:c=15,e=14,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659670662
+CLOSE #2091757595664:c=1,e=0,dep=2,type=3,tim=63659670705
+EXEC #2091757572752:c=251,e=251,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659671022
+CLOSE #2091757572752:c=1,e=1,dep=2,type=3,tim=63659671086
+XCTEND rlbk=0, rd_only=0, tim=63659671131
+EXEC #2091757221544:c=159,e=160,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659671275
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659671373
+EXEC #2091757595664:c=71,e=72,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659671773
+FETCH #2091757595664:c=17,e=17,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659671832
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659671880
+EXEC #2091757572752:c=272,e=272,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659672197
+CLOSE #2091757572752:c=0,e=0,dep=2,type=3,tim=63659672261
+XCTEND rlbk=0, rd_only=0, tim=63659672306
+EXEC #2091757221544:c=127,e=128,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659672418
+CLOSE #2091757221544:c=0,e=0,dep=2,type=3,tim=63659672465
+EXEC #2091757595664:c=92,e=91,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659672785
+FETCH #2091757595664:c=23,e=23,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659672871
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659672937
+EXEC #2091757572752:c=375,e=375,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659673385
+CLOSE #2091757572752:c=0,e=1,dep=2,type=3,tim=63659673472
+XCTEND rlbk=0, rd_only=0, tim=63659673519
+EXEC #2091757221544:c=120,e=121,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659673625
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659673667
+EXEC #2091757595664:c=60,e=60,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659673981
+FETCH #2091757595664:c=18,e=17,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659674048
+CLOSE #2091757595664:c=0,e=0,dep=2,type=3,tim=63659674098
+EXEC #2091757572752:c=271,e=271,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659674420
+CLOSE #2091757572752:c=0,e=1,dep=2,type=3,tim=63659674482
+XCTEND rlbk=0, rd_only=0, tim=63659674525
+EXEC #2091757221544:c=139,e=139,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659674649
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659674760
+EXEC #2091757595664:c=74,e=73,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659675120
+FETCH #2091757595664:c=26,e=26,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659675228
+CLOSE #2091757595664:c=2,e=1,dep=2,type=3,tim=63659675315
+EXEC #2091757572752:c=353,e=352,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659675751
+CLOSE #2091757572752:c=0,e=1,dep=2,type=3,tim=63659675840
+XCTEND rlbk=0, rd_only=0, tim=63659675968
+EXEC #2091757221544:c=126,e=126,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659676078
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659676120
+EXEC #2091757595664:c=105,e=104,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659676492
+FETCH #2091757595664:c=19,e=19,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659676569
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659676624
+EXEC #2091757572752:c=362,e=362,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659677035
+CLOSE #2091757572752:c=2,e=1,dep=2,type=3,tim=63659677147
+XCTEND rlbk=0, rd_only=0, tim=63659677219
+EXEC #2091757221544:c=250,e=251,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659677441
+CLOSE #2091757221544:c=1,e=1,dep=2,type=3,tim=63659677528
+EXEC #2091757595664:c=61,e=62,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659677978
+FETCH #2091757595664:c=16,e=16,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659678046
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659678096
+EXEC #2091757572752:c=300,e=300,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659678466
+CLOSE #2091757572752:c=1,e=1,dep=2,type=3,tim=63659678547
+XCTEND rlbk=0, rd_only=0, tim=63659678608
+EXEC #2091757221544:c=130,e=131,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659678718
+CLOSE #2091757221544:c=0,e=0,dep=2,type=3,tim=63659678764
+EXEC #2091757595664:c=67,e=67,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=878590040,tim=63659679641
+FETCH #2091757595664:c=24,e=24,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=878590040,tim=63659679740
+CLOSE #2091757595664:c=1,e=1,dep=2,type=3,tim=63659679803
+EXEC #2091757572752:c=0,e=277,p=0,cr=0,cu=9,mis=0,r=1,dep=2,og=1,plh=514373847,tim=63659680159
+CLOSE #2091757572752:c=0,e=1,dep=2,type=3,tim=63659680226
+XCTEND rlbk=0, rd_only=0, tim=63659680268
+EXEC #2091757221544:c=0,e=117,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=63659680371
+CLOSE #2091757221544:c=0,e=1,dep=2,type=3,tim=63659680413
+EXEC #2091757485824:c=20470,e=21809,p=0,cr=38,cu=180,mis=0,r=16,dep=1,og=1,plh=3642215546,tim=63659680526
+STAT #2091757485824 id=1 cnt=0 pid=0 pos=1 obj=75715 op='UPDATE  PAYMENTS (cr=21 pr=0 pw=0 str=16 time=2120 us)'
+STAT #2091757485824 id=2 cnt=16 pid=1 pos=1 obj=75726 op='INDEX UNIQUE SCAN UQ_PAYMENTS_BOOKING_ID (cr=21 pr=0 pw=0 str=16 time=387 us cost=1 size=18 card=1)'
+CLOSE #2091757485824:c=0,e=1,dep=1,type=3,tim=63659680783
+CLOSE #2091757498944:c=0,e=0,dep=1,type=3,tim=63659680821
+EXEC #2091757316504:c=72161,e=71831,p=0,cr=99,cu=477,mis=0,r=1,dep=0,og=1,plh=0,tim=63659680962
+WAIT #2091757316504: nam='SQL*Net message to client' ela= 9 driver id=1952673792 #bytes=1 p3=0 obj#=-1 tim=63659681044
+WAIT #2091757316504: nam='SQL*Net message from client' ela= 290 driver id=1952673792 #bytes=1 p3=0 obj#=-1 tim=63659681371
+PARSE #2091757008336:c=0,e=59,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=63659681507
+WAIT #2091757008336: nam='SQL*Net message to client' ela= 10 driver id=1952673792 #bytes=1 p3=0 obj#=-1 tim=63659681984
+EXEC #2091757008336:c=0,e=455,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=63659682056
+WAIT #2091757008336: nam='SQL*Net message from client' ela= 783 driver id=1952673792 #bytes=1 p3=0 obj#=-1 tim=63659682929
+CLOSE #2091757316504:c=0,e=56,dep=0,type=0,tim=63659683175
+CLOSE #2091757008336:c=0,e=21,dep=0,type=3,tim=63659683266
+=====================
+PARSING IN CURSOR #2091757316504 len=47 dep=0 uid=109 oct=47 lid=109 tim=63659683610 hv=2503870498 ad='7ff896bd6640' sqlid='ggdxxuaamw212'
+BEGIN DBMS_SESSION.SESSION_TRACE_DISABLE; END;
+
+END OF STMT
+PARSE #2091757316504:c=0,e=217,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=63659683609
+EXEC #2091757316504:c=5779,e=1977,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=63659685865
+
+*** 2026-12-10T20:19:36.639022+02:00 (CDB$ROOT(1))
+ksmddg: DGA destroyed

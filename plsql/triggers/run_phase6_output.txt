@@ -1,0 +1,273 @@
+USER is "GAEL_ADMIN"
+
+CON_NAME                                                                                                                                                                                                
+------------------------------                                                                                                                                                                          
+C_28925_GAEL_SSFMS_DB                                                                                                                                                                                   
+
+RUN_AT                                                                                                                                                                                                  
+-----------------------------------------------------                                                                                                                                                   
+2026-12-10 20:15 Thursday                                                                                                                                                                               
+
+1 row selected.
+
+===== 00 HOLIDAYS and AUDIT_LOG tables =====
+Table HOLIDAYS created.                                                                                                                                                                                 
+Table AUDIT_LOG created.                                                                                                                                                                                
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+15 rows merged.
+
+
+Commit complete.
+
+
+HOLIDAY_D DAY          HOLIDAY_NAME                                                                                                                                                                     
+--------- ------------ ------------------------------------------                                                                                                                                       
+25-DEC-26 Fri          Christmas Day                                                                                                                                                                    
+26-DEC-26 Sat          Boxing Day                                                                                                                                                                       
+01-JAN-27 Fri          New Year's Day                                                                                                                                                                   
+02-JAN-27 Sat          Day after New Year                                                                                                                                                               
+01-FEB-27 Mon          National Heroes' Day                                                                                                                                                             
+26-MAR-27 Fri          Good Friday                                                                                                                                                                      
+29-MAR-27 Mon          Easter Monday                                                                                                                                                                    
+07-APR-27 Wed          Genocide against the Tutsi Memorial Day                                                                                                                                          
+01-MAY-27 Sat          Labour Day                                                                                                                                                                       
+01-JUL-27 Thu          Independence Day                                                                                                                                                                 
+04-JUL-27 Sun          Liberation Day                                                                                                                                                                   
+06-AUG-27 Fri          Umuganura Day                                                                                                                                                                    
+15-AUG-27 Sun          Assumption Day                                                                                                                                                                   
+25-DEC-27 Sat          Christmas Day                                                                                                                                                                    
+26-DEC-27 Sun          Boxing Day                                                                                                                                                                       
+
+15 rows selected.
+
+===== 01-03 pkg_clock and fn_dml_block_reason =====
+
+Package created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+Package body created.
+
+No errors.
+===== 04 pkg_audit =====
+
+Package created.
+
+No errors.
+
+Package body created.
+
+No errors.
+===== 05 simple triggers =====
+
+Trigger created.
+
+No errors.
+
+Trigger created.
+
+No errors.
+
+Trigger created.
+
+No errors.
+
+Trigger created.
+
+No errors.
+
+Trigger created.
+
+No errors.
+
+Trigger created.
+
+No errors.
+===== 06 compound trigger =====
+
+Trigger created.
+
+No errors.
+===== 07 pkg_secure_search =====
+
+Package created.
+
+No errors.
+
+Package body created.
+
+No errors.
+===== 08 roles, users and grants =====
+
+PL/SQL procedure successfully completed.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+Object privileges of the two roles:
+
+GRANTEE          OBJECT                     PRIVILEGE                                                                                                                                                   
+---------------- -------------------------- ----------                                                                                                                                                  
+SSFMS_EMPLOYEE   BOOKINGS                   DELETE                                                                                                                                                      
+SSFMS_EMPLOYEE   BOOKINGS                   INSERT                                                                                                                                                      
+SSFMS_EMPLOYEE   BOOKINGS                   SELECT                                                                                                                                                      
+SSFMS_EMPLOYEE   BOOKINGS                   UPDATE                                                                                                                                                      
+SSFMS_EMPLOYEE   COURTS                     SELECT                                                                                                                                                      
+SSFMS_EMPLOYEE   CUSTOMERS                  DELETE                                                                                                                                                      
+SSFMS_EMPLOYEE   CUSTOMERS                  INSERT                                                                                                                                                      
+SSFMS_EMPLOYEE   CUSTOMERS                  SELECT                                                                                                                                                      
+SSFMS_EMPLOYEE   CUSTOMERS                  UPDATE                                                                                                                                                      
+SSFMS_EMPLOYEE   FN_CALC_REFUND             EXECUTE                                                                                                                                                     
+SSFMS_EMPLOYEE   FN_IS_SLOT_AVAILABLE       EXECUTE                                                                                                                                                     
+SSFMS_EMPLOYEE   PAYMENTS                   DELETE                                                                                                                                                      
+SSFMS_EMPLOYEE   PAYMENTS                   INSERT                                                                                                                                                      
+SSFMS_EMPLOYEE   PAYMENTS                   SELECT                                                                                                                                                      
+SSFMS_EMPLOYEE   PAYMENTS                   UPDATE                                                                                                                                                      
+SSFMS_EMPLOYEE   PKG_SECURE_SEARCH          EXECUTE                                                                                                                                                     
+SSFMS_EMPLOYEE   PLANS                      SELECT                                                                                                                                                      
+SSFMS_EMPLOYEE   PRC_CANCEL_BOOKING         EXECUTE                                                                                                                                                     
+SSFMS_EMPLOYEE   PRC_CREATE_BOOKING         EXECUTE                                                                                                                                                     
+SSFMS_EMPLOYEE   PRC_REGISTER_CUSTOMER      EXECUTE                                                                                                                                                     
+SSFMS_EMPLOYEE   PRC_RESCHEDULE_BOOKING     EXECUTE                                                                                                                                                     
+SSFMS_EMPLOYEE   PRICE_TIERS                SELECT                                                                                                                                                      
+SSFMS_EMPLOYEE   PROMO_CODES                SELECT                                                                                                                                                      
+SSFMS_REPORTING  PKG_SECURE_SEARCH          EXECUTE                                                                                                                                                     
+SSFMS_REPORTING  VW_BOOKING_DETAILS         SELECT                                                                                                                                                      
+SSFMS_REPORTING  VW_CANCELLED_BOOKINGS      SELECT                                                                                                                                                      
+SSFMS_REPORTING  VW_COURT_SUMMARY           SELECT                                                                                                                                                      
+SSFMS_REPORTING  VW_MONTHLY_INCOME          SELECT                                                                                                                                                      
+
+28 rows selected.
+
+Users and their roles:
+
+GRANTEE          GRANTED_ROLE                                                                                                                                                                           
+---------------- --------------------------------------------------------------------------------------------------------------------------------                                                       
+SSFMS_STAFF      SSFMS_EMPLOYEE                                                                                                                                                                         
+SSFMS_VIEWER     SSFMS_REPORTING                                                                                                                                                                        
+
+2 rows selected.
+
+===== Compile check: Phase VI objects =====
+
+OBJECT_NAME                  OBJECT_TYPE    STATUS                                                                                                                                                      
+---------------------------- -------------- -------                                                                                                                                                     
+FN_DML_BLOCK_REASON          FUNCTION       VALID                                                                                                                                                       
+PKG_AUDIT                    PACKAGE        VALID                                                                                                                                                       
+PKG_CLOCK                    PACKAGE        VALID                                                                                                                                                       
+PKG_SECURE_SEARCH            PACKAGE        VALID                                                                                                                                                       
+PKG_AUDIT                    PACKAGE BODY   VALID                                                                                                                                                       
+PKG_CLOCK                    PACKAGE BODY   VALID                                                                                                                                                       
+PKG_SECURE_SEARCH            PACKAGE BODY   VALID                                                                                                                                                       
+TRG_BOOKINGS_DML_COMPOUND    TRIGGER        VALID                                                                                                                                                       
+TRG_COURTS_DML_RULE          TRIGGER        VALID                                                                                                                                                       
+TRG_CUSTOMERS_DML_RULE       TRIGGER        VALID                                                                                                                                                       
+TRG_PAYMENTS_DML_RULE        TRIGGER        VALID                                                                                                                                                       
+TRG_PLANS_DML_RULE           TRIGGER        VALID                                                                                                                                                       
+TRG_PRICE_TIERS_DML_RULE     TRIGGER        VALID                                                                                                                                                       
+TRG_PROMO_CODES_DML_RULE     TRIGGER        VALID                                                                                                                                                       
+
+14 rows selected.
+
+===== Triggers and the tables they protect =====
+
+TRIGGER_NAME                 TABLE_NAME   TRIGGER_TYPE     TRIGGERING_EVENT             STATUS                                                                                                          
+---------------------------- ------------ ---------------- ---------------------------- --------                                                                                                        
+TRG_BOOKINGS_DML_COMPOUND    BOOKINGS     COMPOUND         INSERT OR UPDATE OR DELETE   ENABLED                                                                                                         
+TRG_COURTS_DML_RULE          COURTS       BEFORE STATEMENT INSERT OR UPDATE OR DELETE   ENABLED                                                                                                         
+TRG_CUSTOMERS_DML_RULE       CUSTOMERS    BEFORE STATEMENT INSERT OR UPDATE OR DELETE   ENABLED                                                                                                         
+TRG_PAYMENTS_DML_RULE        PAYMENTS     BEFORE STATEMENT INSERT OR UPDATE OR DELETE   ENABLED                                                                                                         
+TRG_PLANS_DML_RULE           PLANS        BEFORE STATEMENT INSERT OR UPDATE OR DELETE   ENABLED                                                                                                         
+TRG_PRICE_TIERS_DML_RULE     PRICE_TIERS  BEFORE STATEMENT INSERT OR UPDATE OR DELETE   ENABLED                                                                                                         
+TRG_PROMO_CODES_DML_RULE     PROMO_CODES  BEFORE STATEMENT INSERT OR UPDATE OR DELETE   ENABLED                                                                                                         
+
+7 rows selected.
+
+===== Compile errors (expected: no rows selected) =====
+
+no rows selected
+
+===== Invalid objects (expected: 0) =====
+
+INVALID_OBJECTS                                                                                                                                                                                         
+---------------                                                                                                                                                                                         
+              0                                                                                                                                                                                         
+
+1 row selected.
+

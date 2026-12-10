@@ -1,0 +1,144 @@
+USER is "GAEL_ADMIN"
+
+CON_NAME                                                                                                                                                                                                                    
+------------------------------                                                                                                                                                                                              
+C_28925_GAEL_SSFMS_DB                                                                                                                                                                                                       
+
+Q1. Holidays in the upcoming month: [today, today + 1 month)
+
+HOLIDAY_D DAY_NAME  HOLIDAY_NAME                                                                                                                                                                                            
+--------- --------- ------------------------------                                                                                                                                                                          
+25-DEC-26 Friday    Christmas Day                                                                                                                                                                                           
+26-DEC-26 Saturday  Boxing Day                                                                                                                                                                                              
+01-JAN-27 Friday    New Year's Day                                                                                                                                                                                          
+02-JAN-27 Saturday  Day after New Year                                                                                                                                                                                      
+
+4 rows selected.
+
+
+Q2. The 20 most recent attempts
+
+  AUDIT_ID DB_USER      ACTION_TIME         TABLE_NAME   OPERATION RESULT   ROWS_AFFECTED MESSAGE                                                                                                                           
+---------- ------------ ------------------- ------------ --------- -------- ------------- ------------------------------------------------------------------------------------------                                        
+       374 GAEL_ADMIN   2026-12-10 20:19:36 BOOKINGS     UPDATE    ALLOWED              1 Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       375 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       376 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       377 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       378 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       379 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       380 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       381 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       382 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       383 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       384 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       385 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       386 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       387 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       388 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       389 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       390 GAEL_ADMIN   2026-12-10 20:19:36 PAYMENTS     UPDATE    ALLOWED                Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                  
+       391 SSFMS_STAFF  2026-12-10 20:20:53 CUSTOMERS    INSERT    DENIED                 INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Thursday 2026-12                                        
+       392 SSFMS_STAFF  2026-12-10 20:20:53 BOOKINGS     UPDATE    DENIED                 UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today is Thursday 2026-12-                                        
+       393 SSFMS_STAFF  2026-12-10 20:20:53 PAYMENTS     DELETE    DENIED                 DELETE on PAYMENTS denied: changes are not allowed on weekdays (today is Thursday 2026-12-                                        
+
+20 rows selected.
+
+
+Q3. Every denied attempt, with the user who tried
+
+  AUDIT_ID DB_USER      OS_USER              ACTION_TIME         RULE_DATE      TABLE_NAME   OPERATION MESSAGE                                                                                                              
+---------- ------------ -------------------- ------------------- -------------- ------------ --------- ------------------------------------------------------------------------------------------                           
+         1 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:16:57 2026-12-16 Wed CUSTOMERS    INSERT    INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Wednesday 2026-1                           
+         2 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:16:57 2026-12-16 Wed COURTS       UPDATE    UPDATE on COURTS denied: changes are not allowed on weekdays (today is Wednesday 2026-12-1                           
+         3 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:16:57 2026-12-16 Wed PROMO_CODES  DELETE    DELETE on PROMO_CODES denied: changes are not allowed on weekdays (today is Wednesday 2026                           
+         4 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:16:57 2026-12-16 Wed BOOKINGS     UPDATE    UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today is Wednesday 2026-12                           
+         5 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:16:57 2026-12-16 Wed BOOKINGS     DELETE    DELETE on BOOKINGS denied: changes are not allowed on weekdays (today is Wednesday 2026-12                           
+         6 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:16:57 2026-12-16 Wed BOOKINGS     INSERT    INSERT on BOOKINGS denied: changes are not allowed on weekdays (today is Wednesday 2026-12                           
+         7 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:16:57 2026-12-16 Wed CUSTOMERS    INSERT    INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Wednesday 2026-1                           
+        15 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:16:57 2026-12-26 Sat CUSTOMERS    INSERT    INSERT on CUSTOMERS denied: today (Saturday 2026-12-26) is a public holiday - Boxing Day.                            
+        16 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:16:57 2026-12-26 Sat BOOKINGS     INSERT    INSERT on BOOKINGS denied: today (Saturday 2026-12-26) is a public holiday - Boxing Day. C                           
+        17 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:16:57 2026-12-26 Sat PAYMENTS     DELETE    DELETE on PAYMENTS denied: today (Saturday 2026-12-26) is a public holiday - Boxing Day. C                           
+        18 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:18:31 2026-12-16 Wed CUSTOMERS    INSERT    INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Wednesday 2026-1                           
+        19 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:18:31 2026-12-16 Wed COURTS       UPDATE    UPDATE on COURTS denied: changes are not allowed on weekdays (today is Wednesday 2026-12-1                           
+        20 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:18:31 2026-12-16 Wed PROMO_CODES  DELETE    DELETE on PROMO_CODES denied: changes are not allowed on weekdays (today is Wednesday 2026                           
+        21 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:18:31 2026-12-16 Wed BOOKINGS     UPDATE    UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today is Wednesday 2026-12                           
+        22 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:18:31 2026-12-16 Wed BOOKINGS     DELETE    DELETE on BOOKINGS denied: changes are not allowed on weekdays (today is Wednesday 2026-12                           
+        23 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:18:31 2026-12-16 Wed BOOKINGS     INSERT    INSERT on BOOKINGS denied: changes are not allowed on weekdays (today is Wednesday 2026-12                           
+        24 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:18:31 2026-12-16 Wed CUSTOMERS    INSERT    INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Wednesday 2026-1                           
+        32 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:18:31 2026-12-26 Sat CUSTOMERS    INSERT    INSERT on CUSTOMERS denied: today (Saturday 2026-12-26) is a public holiday - Boxing Day.                            
+        33 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:18:31 2026-12-26 Sat BOOKINGS     INSERT    INSERT on BOOKINGS denied: today (Saturday 2026-12-26) is a public holiday - Boxing Day. C                           
+        34 GAEL_ADMIN   DESKTOP-8DIGU3M\hi   2026-12-10 20:18:31 2026-12-26 Sat PAYMENTS     DELETE    DELETE on PAYMENTS denied: today (Saturday 2026-12-26) is a public holiday - Boxing Day. C                           
+        35 SSFMS_STAFF  DESKTOP-8DIGU3M\hi   2026-12-10 20:18:32 2026-12-10 Thu CUSTOMERS    INSERT    INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Thursday 2026-12                           
+        36 SSFMS_STAFF  DESKTOP-8DIGU3M\hi   2026-12-10 20:18:32 2026-12-10 Thu BOOKINGS     UPDATE    UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today is Thursday 2026-12-                           
+        37 SSFMS_STAFF  DESKTOP-8DIGU3M\hi   2026-12-10 20:18:32 2026-12-10 Thu PAYMENTS     DELETE    DELETE on PAYMENTS denied: changes are not allowed on weekdays (today is Thursday 2026-12-                           
+       391 SSFMS_STAFF  DESKTOP-8DIGU3M\hi   2026-12-10 20:20:53 2026-12-10 Thu CUSTOMERS    INSERT    INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Thursday 2026-12                           
+       392 SSFMS_STAFF  DESKTOP-8DIGU3M\hi   2026-12-10 20:20:53 2026-12-10 Thu BOOKINGS     UPDATE    UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today is Thursday 2026-12-                           
+       393 SSFMS_STAFF  DESKTOP-8DIGU3M\hi   2026-12-10 20:20:53 2026-12-10 Thu PAYMENTS     DELETE    DELETE on PAYMENTS denied: changes are not allowed on weekdays (today is Thursday 2026-12-                           
+
+26 rows selected.
+
+
+Q4. Attempts by table, operation and result
+
+TABLE_NAME   OPERATION    ALLOWED     DENIED      TOTAL                                                                                                                                                                     
+------------ --------- ---------- ---------- ----------                                                                                                                                                                     
+BOOKINGS     DELETE             1          2          3                                                                                                                                                                     
+BOOKINGS     INSERT            93          4         97                                                                                                                                                                     
+BOOKINGS     UPDATE            89          4         93                                                                                                                                                                     
+BOOKINGS                      183         10        193                                                                                                                                                                     
+COURTS       UPDATE             3          2          5                                                                                                                                                                     
+COURTS                          3          2          5                                                                                                                                                                     
+CUSTOMERS    DELETE             2          0          2                                                                                                                                                                     
+CUSTOMERS    INSERT            10          8         18                                                                                                                                                                     
+CUSTOMERS                      12          8         20                                                                                                                                                                     
+PAYMENTS     DELETE             1          4          5                                                                                                                                                                     
+PAYMENTS     INSERT            91          0         91                                                                                                                                                                     
+PAYMENTS     UPDATE            77          0         77                                                                                                                                                                     
+PAYMENTS                      169          4        173                                                                                                                                                                     
+PROMO_CODES  DELETE             0          2          2                                                                                                                                                                     
+PROMO_CODES                     0          2          2                                                                                                                                                                     
+                              367         26        393                                                                                                                                                                     
+
+16 rows selected.
+
+
+Q5. Attempts by user and result
+
+DB_USER      RESULT     ATTEMPTS FIRST_TRY        LAST_TRY                                                                                                                                                                  
+------------ -------- ---------- ---------------- ----------------                                                                                                                                                          
+GAEL_ADMIN   ALLOWED         367 2026-12-10 20:16 2026-12-10 20:19                                                                                                                                                          
+GAEL_ADMIN   DENIED           20 2026-12-10 20:16 2026-12-10 20:18                                                                                                                                                          
+SSFMS_STAFF  DENIED            6 2026-12-10 20:18 2026-12-10 20:20                                                                                                                                                          
+
+3 rows selected.
+
+
+Q6. Real date vs simulated test date (date_simulated = Y means pkg_clock was used)
+
+SIM RULE_DATE      RESULT     ATTEMPTS                                                                                                                                                                                      
+--- -------------- -------- ----------                                                                                                                                                                                      
+N   2026-12-10 Thu DENIED            6                                                                                                                                                                                      
+Y   2026-12-12 Sat ALLOWED         367                                                                                                                                                                                      
+Y   2026-12-16 Wed DENIED           14                                                                                                                                                                                      
+Y   2026-12-26 Sat DENIED            6                                                                                                                                                                                      
+
+4 rows selected.
+
+
+Q7. The 10 latest allowed BOOKINGS changes, with the rows each statement touched
+
+  AUDIT_ID DB_USER      OPERATION ROWS_AFFECTED DETAILS                                                                                                                                                                     
+---------- ------------ --------- ------------- ------------------------------------------------------------                                                                                                                
+       365 GAEL_ADMIN   UPDATE                1 booking_id: BK05154                                                                                                                                                         
+       366 GAEL_ADMIN   UPDATE                1 booking_id: BK05155                                                                                                                                                         
+       367 GAEL_ADMIN   UPDATE                1 booking_id: BK05156                                                                                                                                                         
+       368 GAEL_ADMIN   UPDATE                1 booking_id: BK05157                                                                                                                                                         
+       369 GAEL_ADMIN   UPDATE                1 booking_id: BK05158                                                                                                                                                         
+       370 GAEL_ADMIN   UPDATE                1 booking_id: BK05159                                                                                                                                                         
+       371 GAEL_ADMIN   UPDATE                1 booking_id: BK05160                                                                                                                                                         
+       372 GAEL_ADMIN   UPDATE                1 booking_id: BK05161                                                                                                                                                         
+       373 GAEL_ADMIN   UPDATE                1 booking_id: BK05162                                                                                                                                                         
+       374 GAEL_ADMIN   UPDATE                1 booking_id: BK05163                                                                                                                                                         
+
+10 rows selected.
+

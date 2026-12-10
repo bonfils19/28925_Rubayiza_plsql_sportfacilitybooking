@@ -1,0 +1,117 @@
+USER is "GAEL_ADMIN"
+
+CON_NAME                                                                                                                                                                                                                    
+------------------------------                                                                                                                                                                                              
+C_28925_GAEL_SSFMS_DB                                                                                                                                                                                                       
+
+REAL_DATE_TIME                                                                                                                                                                                                              
+-----------------------------------------------------                                                                                                                                                                       
+2026-12-10 20:18 Thursday                                                                                                                                                                                                   
+
+=== fn_dml_block_reason: weekday / weekend / holiday of the upcoming month ===                                                                                                                                             
+ID     Test case                                                              Expected                             Actual                               Result                                                              
+--------------------------------------------------------------------------------------------------------------------------------------------------------------                                                              
+R1-01  Weekday: Thursday 2026-12-10                                           WEEKDAY                              WEEKDAY                              PASS                                                                
+R1-02  Edge: Friday 2026-12-11 (last weekday)                                 WEEKDAY                              WEEKDAY                              PASS                                                                
+R1-03  Weekend: Saturday 2026-12-12 -> allowed                                (null)                               (null)                               PASS                                                                
+R1-04  Weekend: Sunday 2026-12-13 -> allowed                                  (null)                               (null)                               PASS                                                                
+R1-05  Edge: Monday 2026-12-14 (first weekday)                                WEEKDAY                              WEEKDAY                              PASS                                                                
+R1-06  Holiday on a Saturday: 2026-12-26                                      HOLIDAY: Boxing Day                  HOLIDAY: Boxing Day                  PASS                                                                
+R1-07  Holiday on a weekday reports the holiday                               HOLIDAY: Christmas Day               HOLIDAY: Christmas Day               PASS                                                                
+R1-08  Year end: today 31 Dec, Sat 2 Jan 2027                                 HOLIDAY: Day after New               HOLIDAY: Day after New               PASS                                                                
+R1-09  Outside window: today 10 Dec, Sat 1 May 2027                           (null)                               (null)                               PASS                                                                
+R1-10  Inside window: today 15 Apr, Sat 1 May 2027                            HOLIDAY: Labour Day                  HOLIDAY: Labour Day                  PASS                                                                
+R1-11  Edge: today 15 Jul -> Sun 15 Aug is the window end (excluded)          (null)                               (null)                               PASS                                                                
+R1-12  Edge: today 16 Jul -> Sun 15 Aug is inside                             HOLIDAY: Assumption Day              HOLIDAY: Assumption Day              PASS                                                                
+R1-13  Month end: window from 31 Jan 2027 ends on                             2027-02-28                           2027-02-28                           PASS                                                                
+[pkg_clock] simulated date set to Saturday 2026-12-26                                                                                                                                                                       
+R1-14  No arguments = pkg_clock.today (simulated 26 Dec)                      HOLIDAY: Boxing Day                  HOLIDAY: Boxing Day                  PASS                                                                
+R1-15  Real date Thu 2026-12-10 (clock cleared, not simulated)                N                                    N                                    PASS                                                                
+
+=== Weekday (Wednesday 2026-12-16): INSERT / UPDATE / DELETE are DENIED ===                                                                                                                                                
+ID     Test case                                                              Expected                             Actual                               Result                                                              
+--------------------------------------------------------------------------------------------------------------------------------------------------------------                                                              
+[pkg_clock] simulated date set to Wednesday 2026-12-16                                                                                                                                                                      
+W-01   INSERT into CUSTOMERS (simple trigger)                                 ORA-20100                            ORA-20100                            PASS                                                                
+       message: ORA-20100: INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Wednesday 2026-12-16). Please make changes on a Saturday or Sunday that is not a public holiday.                       
+W-02   Message tells the user why and when to try again                       Y                                    Y                                    PASS                                                                
+W-03   Audit row: denied insert with user name                                CUSTOMERS/INSERT/DENIED/GAEL_ADMIN   CUSTOMERS/INSERT/DENIED/GAEL_ADMIN   PASS                                                                
+W-04   UPDATE COURTS (simple trigger)                                         ORA-20100                            ORA-20100                            PASS                                                                
+       message: ORA-20100: UPDATE on COURTS denied: changes are not allowed on weekdays (today is Wednesday 2026-12-16). Please make changes on a Saturday or Sunday that is not a public holiday.                          
+W-05   Audit row: denied update                                               COURTS/UPDATE/DENIED/GAEL_ADMIN      COURTS/UPDATE/DENIED/GAEL_ADMIN      PASS                                                                
+W-06   DELETE from PROMO_CODES (simple trigger)                               ORA-20100                            ORA-20100                            PASS                                                                
+       message: ORA-20100: DELETE on PROMO_CODES denied: changes are not allowed on weekdays (today is Wednesday 2026-12-16). Please make changes on a Saturday or Sunday that is not a public holiday.                     
+W-07   Audit row: denied delete                                               PROMO_CODES/DELETE/DENIED/GAEL_ADMIN PROMO_CODES/DELETE/DENIED/GAEL_ADMIN PASS                                                                
+W-08   UPDATE BOOKINGS (compound trigger)                                     ORA-20100                            ORA-20100                            PASS                                                                
+       message: ORA-20100: UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today is Wednesday 2026-12-16). Please make changes on a Saturday or Sunday that is not a public holiday.                        
+W-09   Audit row: denied booking update                                       BOOKINGS/UPDATE/DENIED/GAEL_ADMIN    BOOKINGS/UPDATE/DENIED/GAEL_ADMIN    PASS                                                                
+W-10   DELETE from BOOKINGS (compound trigger)                                ORA-20100                            ORA-20100                            PASS                                                                
+       message: ORA-20100: DELETE on BOOKINGS denied: changes are not allowed on weekdays (today is Wednesday 2026-12-16). Please make changes on a Saturday or Sunday that is not a public holiday.                        
+W-11   Phase V prc_create_booking on a weekday                                ORA-20100                            ORA-20100                            PASS                                                                
+       message: ORA-20100: INSERT on BOOKINGS denied: changes are not allowed on weekdays (today is Wednesday 2026-12-16). Please make changes on a Saturday or Sunday that is not a public holiday.                        
+W-12   Phase V prc_register_customer on a weekday                             ORA-20100                            ORA-20100                            PASS                                                                
+       message: ORA-20100: INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Wednesday 2026-12-16). Please make changes on a Saturday or Sunday that is not a public holiday.                       
+W-13   Nothing changed: C01 rate still 40                                     40.00                                40.00                                PASS                                                                
+W-14   Nothing changed: BK00001 still there, not updated                      1.00                                 1.00                                 PASS                                                                
+
+=== Weekend (Saturday 2026-12-12): INSERT / UPDATE / DELETE are ALLOWED ===                                                                                                                                                
+ID     Test case                                                              Expected                             Actual                               Result                                                              
+--------------------------------------------------------------------------------------------------------------------------------------------------------------                                                              
+[pkg_clock] simulated date set to Saturday 2026-12-12                                                                                                                                                                       
+E-01   INSERT into CUSTOMERS succeeds                                         1.00                                 1.00                                 PASS                                                                
+E-02   Audit row: allowed insert with user name                               CUSTOMERS/INSERT/ALLOWED/GAEL_ADMIN  CUSTOMERS/INSERT/ALLOWED/GAEL_ADMIN  PASS                                                                
+E-03   Audit row marks the simulated date                                     Y 2026-12-12                         Y 2026-12-12                         PASS                                                                
+E-04   UPDATE 3 BOOKINGS succeeds (compound trigger)                          3.00                                 3.00                                 PASS                                                                
+E-05   Compound trigger saved row count and ids                               3 | booking_id: BK00001,BK00002,BK0003 | booking_id: BK00001,BK00002,BK000PASS                                                                
+E-06   Edge: UPDATE that matches no row is still logged                       0 | no rows matched                  0 | no rows matched                  PASS                                                                
+E-07   DELETE from CUSTOMERS succeeds                                         1.00                                 1.00                                 PASS                                                                
+E-08   Audit row: allowed delete                                              CUSTOMERS/DELETE/ALLOWED/GAEL_ADMIN  CUSTOMERS/DELETE/ALLOWED/GAEL_ADMIN  PASS                                                                
+E-09   Phase V prc_create_booking works on a weekend                          Y                                    Y                                    PASS                                                                
+E-10   Booking + payment = 2 audit rows (both tables)                         2.00                                 2.00                                 PASS                                                                
+E-11   Edge: allowed by the rule but breaks a CHECK constraint                ORA-02290                            ORA-02290                            PASS                                                                
+       message: ORA-02290: check constraint (GAEL_ADMIN.CK_CUSTOMERS_AGE_GROUP) violated                                                                                                                                    
+E-12   The attempt is still logged as ALLOWED                                 CUSTOMERS/INSERT/ALLOWED/GAEL_ADMIN  CUSTOMERS/INSERT/ALLOWED/GAEL_ADMIN  PASS                                                                
+
+=== Holiday (Saturday 2026-12-26, Boxing Day): INSERT is DENIED ===                                                                                                                                                        
+ID     Test case                                                              Expected                             Actual                               Result                                                              
+--------------------------------------------------------------------------------------------------------------------------------------------------------------                                                              
+[pkg_clock] simulated date set to Saturday 2026-12-26                                                                                                                                                                       
+H-01   INSERT into CUSTOMERS on a Saturday holiday                            ORA-20101                            ORA-20101                            PASS                                                                
+       message: ORA-20101: INSERT on CUSTOMERS denied: today (Saturday 2026-12-26) is a public holiday - Boxing Day. Changes are not allowed on public holidays.                                                            
+H-02   Message names the holiday                                              Y                                    Y                                    PASS                                                                
+H-03   Audit row: denied holiday insert                                       CUSTOMERS/INSERT/DENIED/GAEL_ADMIN   CUSTOMERS/INSERT/DENIED/GAEL_ADMIN   PASS                                                                
+H-04   INSERT into BOOKINGS on a holiday (compound trigger)                   ORA-20101                            ORA-20101                            PASS                                                                
+       message: ORA-20101: INSERT on BOOKINGS denied: today (Saturday 2026-12-26) is a public holiday - Boxing Day. Changes are not allowed on public holidays.                                                             
+H-05   Audit row: denied booking insert                                       BOOKINGS/INSERT/DENIED/GAEL_ADMIN    BOOKINGS/INSERT/DENIED/GAEL_ADMIN    PASS                                                                
+
+=== A denied attempt survives the ROLLBACK (autonomous transaction) ===                                                                                                                                                    
+ID     Test case                                                              Expected                             Actual                               Result                                                              
+--------------------------------------------------------------------------------------------------------------------------------------------------------------                                                              
+A-01   DELETE from PAYMENTS on a holiday                                      ORA-20101                            ORA-20101                            PASS                                                                
+       message: ORA-20101: DELETE on PAYMENTS denied: today (Saturday 2026-12-26) is a public holiday - Boxing Day. Changes are not allowed on public holidays.                                                             
+A-02   After ROLLBACK the denied attempt is still in AUDIT_LOG (+1)           20.00                                20.00                                PASS                                                                
+A-03   After ROLLBACK the business data is back (no test customers)           0.00                                 0.00                                 PASS                                                                
+
+SUMMARY: 49 passed, 0 failed, 49 checks.                                                                                                                                                                                   
+
+Audit rows written by this test run:
+
+  AUDIT_ID DB_USER     TIME     RULE_DATE  SIM TABLE_NAME   OPERATION RESULT   ROWS_AFF MESSAGE                                                                                                                             
+---------- ----------- -------- ---------- --- ------------ --------- -------- -------- ----------------------------------------------------------------------                                                              
+        18 GAEL_ADMIN  20:18:31 2026-12-16 Y   CUSTOMERS    INSERT    DENIED            INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today                                                              
+        19 GAEL_ADMIN  20:18:31 2026-12-16 Y   COURTS       UPDATE    DENIED            UPDATE on COURTS denied: changes are not allowed on weekdays (today is                                                              
+        20 GAEL_ADMIN  20:18:31 2026-12-16 Y   PROMO_CODES  DELETE    DENIED            DELETE on PROMO_CODES denied: changes are not allowed on weekdays (tod                                                              
+        21 GAEL_ADMIN  20:18:31 2026-12-16 Y   BOOKINGS     UPDATE    DENIED            UPDATE on BOOKINGS denied: changes are not allowed on weekdays (today                                                               
+        22 GAEL_ADMIN  20:18:31 2026-12-16 Y   BOOKINGS     DELETE    DENIED            DELETE on BOOKINGS denied: changes are not allowed on weekdays (today                                                               
+        23 GAEL_ADMIN  20:18:31 2026-12-16 Y   BOOKINGS     INSERT    DENIED            INSERT on BOOKINGS denied: changes are not allowed on weekdays (today                                                               
+        24 GAEL_ADMIN  20:18:31 2026-12-16 Y   CUSTOMERS    INSERT    DENIED            INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today                                                              
+        25 GAEL_ADMIN  20:18:31 2026-12-12 Y   CUSTOMERS    INSERT    ALLOWED           Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
+        26 GAEL_ADMIN  20:18:31 2026-12-12 Y   BOOKINGS     UPDATE    ALLOWED         3 Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
+        27 GAEL_ADMIN  20:18:31 2026-12-12 Y   BOOKINGS     UPDATE    ALLOWED         0 Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
+        28 GAEL_ADMIN  20:18:31 2026-12-12 Y   CUSTOMERS    DELETE    ALLOWED           Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
+        29 GAEL_ADMIN  20:18:31 2026-12-12 Y   BOOKINGS     INSERT    ALLOWED         1 Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
+        30 GAEL_ADMIN  20:18:31 2026-12-12 Y   PAYMENTS     INSERT    ALLOWED           Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
+        31 GAEL_ADMIN  20:18:31 2026-12-12 Y   CUSTOMERS    INSERT    ALLOWED           Allowed: Saturday 2026-12-12 is a weekend day and not a holiday.                                                                    
+        32 GAEL_ADMIN  20:18:31 2026-12-26 Y   CUSTOMERS    INSERT    DENIED            INSERT on CUSTOMERS denied: today (Saturday 2026-12-26) is a public ho                                                              
+        33 GAEL_ADMIN  20:18:31 2026-12-26 Y   BOOKINGS     INSERT    DENIED            INSERT on BOOKINGS denied: today (Saturday 2026-12-26) is a public hol                                                              
+        34 GAEL_ADMIN  20:18:31 2026-12-26 Y   PAYMENTS     DELETE    DENIED            DELETE on PAYMENTS denied: today (Saturday 2026-12-26) is a public hol                                                              

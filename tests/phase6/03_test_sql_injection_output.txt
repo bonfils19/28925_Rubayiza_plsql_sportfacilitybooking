@@ -1,0 +1,35 @@
+USER is "GAEL_ADMIN"
+
+CON_NAME                                                                                                                                                                                                                    
+------------------------------                                                                                                                                                                                              
+C_28925_GAEL_SSFMS_DB                                                                                                                                                                                                       
+
+=== The threat: an UNSAFE concatenated query (test-only code) ===                                                                                                                                                          
+ID     Test case                                                              Expected                             Actual                               Result                                                              
+--------------------------------------------------------------------------------------------------------------------------------------------------------------                                                              
+J-01   Unsafe search for "x' OR '1'='1" returns EVERY customer                330.00                               330.00                               PASS                                                                
+J-02   Unsafe count of "bookings WHERE 1=0" is falsified to 0                 0.00                                 0.00                                 PASS                                                                
+J-03   Unsafe count via UNION reads the hidden AUDIT_LOG instead              37.00                                37.00                                PASS                                                                
+
+=== The protection: pkg_secure_search (bind variables + whitelist + DBMS_ASSERT) ===                                                                                                                                       
+ID     Test case                                                              Expected                             Actual                               Result                                                              
+--------------------------------------------------------------------------------------------------------------------------------------------------------------                                                              
+J-04   Normal: search "otieno" finds the same rows as plain SQL               9.00                                 9.00                                 PASS                                                                
+J-05   Normal: empty search, sorted by customer_type = all customers          330.00                               330.00                               PASS                                                                
+J-06   Attack "x' OR '1'='1" is just text: 0 rows                             0.00                                 0.00                                 PASS                                                                
+J-07   Sort by "customer_name; DROP TABLE courts"                             ORA-20110                            ORA-20110                            PASS                                                                
+       message: ORA-20110: Cannot sort by "customer_name; DROP TABLE courts". Choose customer_name, customer_id, customer_type or age_group.                                                                                
+J-08   Sort by a sub-query that reads HOLIDAYS                                ORA-20110                            ORA-20110                            PASS                                                                
+       message: ORA-20110: Cannot sort by "(SELECT MAX(holiday_name) FROM holidays)". Choose customer_name, customer_id, customer_type or age_group.                                                                        
+J-09   Normal: count_rows('bookings')                                         4820.00                              4820.00                              PASS                                                                
+J-10   Count "bookings WHERE 1=0"                                             ORA-20111                            ORA-20111                            PASS                                                                
+       message: ORA-20111: Table "bookings WHERE 1=0" cannot be counted from this screen.                                                                                                                                   
+J-11   Count with UNION into AUDIT_LOG                                        ORA-20111                            ORA-20111                            PASS                                                                
+       message: ORA-20111: Table "courts HAVING 1=0 UNION ALL SELECT COUNT(*) FROM a" cannot be counted from this screen.                                                                                                   
+J-12   Count a real table that is not on the whitelist (AUDIT_LOG)            ORA-20111                            ORA-20111                            PASS                                                                
+       message: ORA-20111: Table "audit_log" cannot be counted from this screen.                                                                                                                                            
+J-13   Edge: 60-character search text (max 50)                                ORA-20112                            ORA-20112                            PASS                                                                
+       message: ORA-20112: Search text is too long (max 50 characters).                                                                                                                                                     
+J-14   COURTS still has its 10 rows after the attacks                         10.00                                10.00                                PASS                                                                
+
+SUMMARY: 14 passed, 0 failed, 14 checks.                                                                                                                                                                                   
