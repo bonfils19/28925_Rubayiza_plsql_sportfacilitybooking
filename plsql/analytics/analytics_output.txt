@@ -1,0 +1,138 @@
+USER is "GAEL_ADMIN"
+
+CON_NAME                                                                                                                                                                                                
+------------------------------                                                                                                                                                                          
+C_28925_GAEL_SSFMS_DB                                                                                                                                                                                   
+
+===== a1: Which courts bring in the most money, overall and within their sport? =====
+
+COURT_NAME           SPORT         BOOKINGS INCOME_KEPT VENUE_RANK RANK_IN_SPORT PCT_OF_VENUE PCT_OF_SPORT                                                                                              
+-------------------- ----------- ---------- ----------- ---------- ------------- ------------ ------------                                                                                              
+Football Pitch B     Football           643     29555.4          1             1         19.4           50                                                                                              
+Football Pitch A     Football           614     29526.8          2             2         19.4           50                                                                                              
+Basketball Court 1   Basketball         548    18764.48          3             1         12.3         51.1                                                                                              
+Basketball Court 2   Basketball         519     17974.5          4             2         11.8         48.9                                                                                              
+Tennis Court 3       Tennis             446    11627.83          5             1          7.6           36                                                                                              
+Tennis Court 2       Tennis             448    10618.95          6             2            7         32.9                                                                                              
+Tennis Court 1       Tennis             422     10077.8          7             3          6.6         31.2                                                                                              
+Volleyball Court     Volleyball         321     9239.96          8             1          6.1          100                                                                                              
+Badminton Court 1    Badminton          456     7814.76          9             1          5.1         52.5                                                                                              
+Badminton Court 2    Badminton          403     7078.71         10             2          4.6         47.5                                                                                              
+
+10 rows selected.
+
+
+===== a2: Is income growing month to month for each sport? =====
+
+SPORT       MONTH     BOOKINGS INCOME_KEPT PREV_MONTH_INCOME     CHANGE PCT_CHANGE                                                                                                                      
+----------- ------- ---------- ----------- ----------------- ---------- ----------                                                                                                                      
+Badminton   2026-09        253     4121.42                                                                                                                                                              
+Badminton   2026-10        309     5217.31           4121.42    1095.89       26.6                                                                                                                      
+Badminton   2026-11        297     5554.74           5217.31     337.43        6.5                                                                                                                      
+Basketball  2026-09        318    10203.45                                                                                                                                                              
+Basketball  2026-10        376    12935.18          10203.45    2731.73       26.8                                                                                                                      
+Basketball  2026-11        373    13600.35          12935.18     665.17        5.1                                                                                                                      
+Football    2026-09        368     16486.6                                                                                                                                                              
+Football    2026-10        440     20562.6           16486.6       4076       24.7                                                                                                                      
+Football    2026-11        449       22033           20562.6     1470.4        7.2                                                                                                                      
+Tennis      2026-09        380     8627.77                                                                                                                                                              
+Tennis      2026-10        435    11238.21           8627.77    2610.44       30.3                                                                                                                      
+Tennis      2026-11        501     12458.6          11238.21    1220.39       10.9                                                                                                                      
+Volleyball  2026-09        100     2686.86                                                                                                                                                              
+Volleyball  2026-10        111     3295.49           2686.86     608.63       22.7                                                                                                                      
+Volleyball  2026-11        110     3257.61           3295.49     -37.88       -1.1                                                                                                                      
+
+15 rows selected.
+
+
+===== a3: How fast does income build up over the quarter (running total, 4-week average)? =====
+
+WEEK_OF    DAYS_IN_DATA   BOOKINGS INCOME_KEPT RUNNING_INCOME MOVING_AVG_4WK                                                                                                                            
+---------- ------------ ---------- ----------- -------------- --------------                                                                                                                            
+2026-08-31            6        269     7809.21        7809.21        7809.21                                                                                                                            
+2026-09-07            7        322     9371.01       17180.22        8590.11                                                                                                                            
+2026-09-14            7        339    10126.63       27306.85        9102.28                                                                                                                            
+2026-09-21            7        348    10357.04       37663.89        9415.97                                                                                                                            
+2026-09-28            7        352    11246.36       48910.25       10275.26                                                                                                                            
+2026-10-05            7        378    11768.99       60679.24       10874.76                                                                                                                            
+2026-10-12            7        354    11433.98       72113.22       11201.59                                                                                                                            
+2026-10-19            7        401    12440.39       84553.61       11722.43                                                                                                                            
+2026-10-26            7        396    13022.88       97576.49       12166.56                                                                                                                            
+2026-11-02            7        400    13340.52      110917.01       12559.44                                                                                                                            
+2026-11-09            7        382    12956.72      123873.73       12940.13                                                                                                                            
+2026-11-16            7        401    13162.34      137036.07       13120.62                                                                                                                            
+2026-11-23            7        418    13513.06      150549.13       13243.16                                                                                                                            
+2026-11-30            1         60     1730.06      152279.19       10340.55                                                                                                                            
+
+14 rows selected.
+
+
+===== a4: Who are our most valuable customers? =====
+--- a4 (part 1): top 10 customers by income kept, with cumulative share of all income
+
+  POSITION CUSTOMER_I CUSTOMER_NAME          CUSTOMER_TYPE     BOOKINGS INCOME_KEPT CUMULATIVE_PCT                                                                                                      
+---------- ---------- ---------------------- --------------- ---------- ----------- --------------                                                                                                      
+         1 CU0031     Idris Khan             Team/Corporate         138      5788.3            3.8                                                                                                      
+         2 CU0245     Naomi Uwase            Individual             128     4497.18            6.8                                                                                                      
+         3 CU0120     Leo Habimana           Individual             142     3774.16            9.2                                                                                                      
+         4 CU0211     Irene Ndayisenga       Individual              89      3514.1           11.5                                                                                                      
+         5 CU0157     Peter Johnson          Individual              69     2908.64           13.5                                                                                                      
+         6 CU0188     Victor Johnson         Individual              79     2883.85           15.3                                                                                                      
+         7 CU0208     Diane Ndayisenga       Individual              86     2606.18           17.1                                                                                                      
+         8 CU0001     Leo Silva              Individual              88      2111.5           18.4                                                                                                      
+         9 CU0070     Felix Chen             Individual              55     1999.42           19.8                                                                                                      
+        10 CU0121     Olivia Chen            Student                 64     1999.32           21.1                                                                                                      
+
+10 rows selected.
+
+--- a4 (part 2): customers split into 4 equal groups (quartiles) by income kept
+
+  QUARTILE  CUSTOMERS AVG_BOOKINGS AVG_INCOME INCOME_KEPT PCT_OF_INCOME                                                                                                                                 
+---------- ---------- ------------ ---------- ----------- -------------                                                                                                                                 
+         1         83         37.5    1242.02   103087.67          67.7                                                                                                                                 
+         2         83         11.9     369.89    30700.91          20.2                                                                                                                                 
+         3         82          5.8     168.79    13840.82           9.1                                                                                                                                 
+         4         82          3.1       56.7     4649.79           3.1                                                                                                                                 
+
+4 rows selected.
+
+
+===== a5: Which start hours are busiest / quietest on weekdays and weekends? =====
+
+DAY_TYPE START_TIME    BOOKINGS  BUSY_RANK NEXT_HOUR_BOOKINGS CHANGE_TO_NEXT_HOUR                                                                                                                       
+-------- ----------- ---------- ---------- ------------------ -------------------                                                                                                                       
+Weekday  06:00              164          6                139                 -25                                                                                                                       
+Weekday  07:00              139          8                124                 -15                                                                                                                       
+Weekday  08:00              124          9                 54                 -70                                                                                                                       
+Weekday  09:00               54         14                 67                  13                                                                                                                       
+Weekday  10:00               67         10                 61                  -6                                                                                                                       
+Weekday  11:00               61         11                 50                 -11                                                                                                                       
+Weekday  12:00               50         15                 48                  -2                                                                                                                       
+Weekday  13:00               48         16                 56                   8                                                                                                                       
+Weekday  14:00               56         12                 56                   0                                                                                                                       
+Weekday  15:00               56         12                184                 128                                                                                                                       
+Weekday  16:00              184          5                374                 190                                                                                                                       
+Weekday  17:00              374          1                349                 -25                                                                                                                       
+Weekday  18:00              349          3                353                   4                                                                                                                       
+Weekday  19:00              353          2                345                  -8                                                                                                                       
+Weekday  20:00              345          4                158                -187                                                                                                                       
+Weekday  21:00              158          7                                                                                                                                                              
+Weekend  06:00               33         16                 92                  59                                                                                                                       
+Weekend  07:00               92         14                 93                   1                                                                                                                       
+Weekend  08:00               93         13                125                  32                                                                                                                       
+Weekend  09:00              125          4                124                  -1                                                                                                                       
+Weekend  10:00              124          5                115                  -9                                                                                                                       
+Weekend  11:00              115          8                119                   4                                                                                                                       
+Weekend  12:00              119          7                128                   9                                                                                                                       
+Weekend  13:00              128          2                136                   8                                                                                                                       
+Weekend  14:00              136          1                113                 -23                                                                                                                       
+Weekend  15:00              113         10                122                   9                                                                                                                       
+Weekend  16:00              122          6                127                   5                                                                                                                       
+Weekend  17:00              127          3                104                 -23                                                                                                                       
+Weekend  18:00              104         11                 95                  -9                                                                                                                       
+Weekend  19:00               95         12                115                  20                                                                                                                       
+Weekend  20:00              115          8                 49                 -66                                                                                                                       
+Weekend  21:00               49         15                                                                                                                                                              
+
+32 rows selected.
+

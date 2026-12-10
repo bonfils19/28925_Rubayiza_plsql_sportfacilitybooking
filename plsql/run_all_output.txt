@@ -1,0 +1,153 @@
+USER is "GAEL_ADMIN"
+
+CON_NAME                                                                                                                                                                                                
+------------------------------                                                                                                                                                                          
+C_28925_GAEL_SSFMS_DB                                                                                                                                                                                   
+
+RUN_AT                                                                                                                                                                                                  
+----------------                                                                                                                                                                                        
+2026-12-10 19:48                                                                                                                                                                                        
+
+1 row selected.
+
+===== 00 setup: settings table, sequences, Booked status =====
+Table SSFMS_SETTINGS already exists.                                                                                                                                                                    
+
+PL/SQL procedure successfully completed.
+
+
+14 rows merged.
+
+
+Commit complete.
+
+
+PL/SQL procedure successfully completed.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Index dropped.
+
+
+Index created.
+
+
+SETTING_KEY              SETTING_VALUE DESCRIPTION                                                                                                                                                      
+------------------------ ------------- ----------------------------------------------------------------------                                                                                           
+BULK_FETCH_LIMIT                   100 Rows fetched per BULK COLLECT round in pkg_court_ops                                                                                                             
+CLOSE_HOUR                          22 Venue closes at 22:00; every session must end by then                                                                                                            
+FULL_REFUND_HOURS                   24 Cancel at least this many hours before the start = full refund                                                                                                   
+HALF_REFUND_HOURS                    2 Cancel at least this many hours before the start = partial refund                                                                                                
+HALF_REFUND_PCT                     .5 Share of the price returned for a partial refund                                                                                                                 
+MAX_HOURS_PER_BOOKING                2 Longest session a customer may book, in hours                                                                                                                    
+MAX_PLAYERS                         30 Largest group allowed in one booking                                                                                                                             
+OPEN_HOUR                            6 First hour a session may start (06:00)                                                                                                                           
+TEAMNIGHT_HOURS                      2 TEAMNIGHT10 promo: booking must be this many hours                                                                                                               
+TEAMNIGHT_MIN_PLAYERS                8 TEAMNIGHT10 promo: minimum number of players                                                                                                                     
+WD_OFFPEAK_UNTIL                    11 Weekdays: sessions starting before this hour are Off-peak                                                                                                        
+WD_PEAK_FROM                        17 Weekdays: sessions starting from this hour are Peak                                                                                                              
+WE_PEAK_FROM                         9 Weekends: Peak starts at this hour                                                                                                                               
+WE_PEAK_UNTIL                       18 Weekends: sessions starting before this hour are Peak                                                                                                            
+
+14 rows selected.
+
+
+SEQUENCE_NAME        LAST_NUMBER                                                                                                                                                                        
+-------------------- -----------                                                                                                                                                                        
+SEQ_BOOKING_NO              5046                                                                                                                                                                        
+SEQ_CUSTOMER_NO              363                                                                                                                                                                        
+
+2 rows selected.
+
+===== Functions =====
+
+Function created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+Function created.
+
+No errors.
+===== Procedures =====
+
+Procedure created.
+
+No errors.
+
+Procedure created.
+
+No errors.
+
+Procedure created.
+
+No errors.
+
+Procedure created.
+
+No errors.
+===== Package =====
+
+Package created.
+
+No errors.
+
+Package body created.
+
+No errors.
+===== Compile check: every object must be VALID =====
+
+OBJECT_NAME                OBJECT_TYPE    STATUS  COMPILED_AT                                                                                                                                           
+-------------------------- -------------- ------- ----------------                                                                                                                                      
+FN_CALC_BOOKING_PRICE      FUNCTION       VALID   2026-12-10 19:34                                                                                                                                      
+FN_CALC_DISCOUNT           FUNCTION       VALID   2026-12-10 19:34                                                                                                                                      
+FN_CALC_REFUND             FUNCTION       VALID   2026-12-10 19:48                                                                                                                                      
+FN_GET_PRICE_TIER          FUNCTION       VALID   2026-12-10 19:34                                                                                                                                      
+FN_GET_SETTING             FUNCTION       VALID   2026-12-10 19:34                                                                                                                                      
+FN_IS_SLOT_AVAILABLE       FUNCTION       VALID   2026-12-10 19:34                                                                                                                                      
+PKG_COURT_OPS              PACKAGE        VALID   2026-12-10 19:34                                                                                                                                      
+PKG_TEST_UTIL              PACKAGE        VALID   2026-12-10 19:37                                                                                                                                      
+PKG_COURT_OPS              PACKAGE BODY   VALID   2026-12-10 19:34                                                                                                                                      
+PKG_TEST_UTIL              PACKAGE BODY   VALID   2026-12-10 19:41                                                                                                                                      
+PRC_CANCEL_BOOKING         PROCEDURE      VALID   2026-12-10 19:48                                                                                                                                      
+PRC_CREATE_BOOKING         PROCEDURE      VALID   2026-12-10 19:34                                                                                                                                      
+PRC_REGISTER_CUSTOMER      PROCEDURE      VALID   2026-12-10 19:34                                                                                                                                      
+PRC_RESCHEDULE_BOOKING     PROCEDURE      VALID   2026-12-10 19:48                                                                                                                                      
+
+14 rows selected.
+
+===== Compile errors (expected: no rows selected) =====
+
+no rows selected
+
+===== Invalid objects (expected: 0) =====
+
+INVALID_OBJECTS                                                                                                                                                                                         
+---------------                                                                                                                                                                                         
+              0                                                                                                                                                                                         
+
+1 row selected.
+

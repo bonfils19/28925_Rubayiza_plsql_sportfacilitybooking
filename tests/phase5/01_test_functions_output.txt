@@ -1,0 +1,130 @@
+USER is "GAEL_ADMIN"
+
+CON_NAME                                                                                                                                                                                                                    
+------------------------------                                                                                                                                                                                              
+C_28925_GAEL_SSFMS_DB                                                                                                                                                                                                       
+
+RUN_AT           TEST_MONDAY                                                                                                                                                                                                
+---------------- -----------------------                                                                                                                                                                                    
+2026-12-10 19:48 2026-12-14 MON                                                                                                                                                                                             
+
+=== fn_get_setting (lookup) ===                                                                                                                                                                                            
+ID     Test case                                                              Expected                   Actual                     Result                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------                                                                                  
+F1-01  Normal: OPEN_HOUR                                                      6.00                       6.00                       PASS                                                                                    
+F1-02  Normal: HALF_REFUND_PCT                                                0.50                       0.50                       PASS                                                                                    
+F1-03  Edge: lower case key with spaces " close_hour "                        22.00                      22.00                      PASS                                                                                    
+F1-04  Invalid: unknown key                                                   ORA-20001                  ORA-20001                  PASS                                                                                    
+       message: ORA-20001: Setting "NOT_A_SETTING" is not defined. Add it to SSFMS_SETTINGS.                                                                                                                                
+F1-05  Invalid: NULL key                                                      ORA-20006                  ORA-20006                  PASS                                                                                    
+       message: ORA-20006: A setting name is required.                                                                                                                                                                      
+
+=== fn_get_price_tier (lookup) ===                                                                                                                                                                                         
+ID     Test case                                                              Expected                   Actual                     Result                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------                                                                                  
+F2-01  Normal: Monday 07:00                                                   OFFPEAK                    OFFPEAK                    PASS                                                                                    
+F2-02  Normal: Monday 13:00                                                   NORMAL                     NORMAL                     PASS                                                                                    
+F2-03  Normal: Monday 19:00                                                   PEAK                       PEAK                       PASS                                                                                    
+F2-04  Normal: Saturday 12:00                                                 PEAK                       PEAK                       PASS                                                                                    
+F2-05  Edge: Monday 06:00 (opening hour)                                      OFFPEAK                    OFFPEAK                    PASS                                                                                    
+F2-06  Edge: Monday 10:00 (last off-peak hour)                                OFFPEAK                    OFFPEAK                    PASS                                                                                    
+F2-07  Edge: Monday 11:00 (first normal hour)                                 NORMAL                     NORMAL                     PASS                                                                                    
+F2-08  Edge: Monday 16:00 (last normal hour)                                  NORMAL                     NORMAL                     PASS                                                                                    
+F2-09  Edge: Monday 17:00 (first peak hour)                                   PEAK                       PEAK                       PASS                                                                                    
+F2-10  Edge: Monday 21:00 (last start hour)                                   PEAK                       PEAK                       PASS                                                                                    
+F2-11  Edge: Saturday 08:00 (before weekend peak)                             NORMAL                     NORMAL                     PASS                                                                                    
+F2-12  Edge: Saturday 09:00 (weekend peak starts)                             PEAK                       PEAK                       PASS                                                                                    
+F2-13  Edge: Saturday 17:00 (last weekend peak)                               PEAK                       PEAK                       PASS                                                                                    
+F2-14  Edge: Saturday 18:00 (weekend normal again)                            NORMAL                     NORMAL                     PASS                                                                                    
+F2-15  Normal: all 4,820 loaded bookings get their stored tier (mismatches)   0.00                       0.00                       PASS                                                                                    
+F2-16  Invalid: 05:00 is before opening                                       ORA-20002                  ORA-20002                  PASS                                                                                    
+       message: ORA-20002: Start hour 5 on 2026-12-14 is outside opening hours 6:00-22:00.                                                                                                                                  
+F2-17  Invalid: 22:00 is closing time                                         ORA-20002                  ORA-20002                  PASS                                                                                    
+       message: ORA-20002: Start hour 22 on 2026-12-14 is outside opening hours 6:00-22:00.                                                                                                                                 
+F2-18  Invalid: no date                                                       ORA-20002                  ORA-20002                  PASS                                                                                    
+       message: ORA-20002: Start hour 10 on (no date) is outside opening hours 6:00-22:00.                                                                                                                                  
+
+=== fn_calc_booking_price (calculation) ===                                                                                                                                                                                
+ID     Test case                                                              Expected                   Actual                     Result                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------                                                                                  
+F3-01  Normal: C05 tennis 20 x 1h x PEAK 1.30                                 26.00                      26.00                      PASS                                                                                    
+F3-02  Normal: C01 football 40 x 2h x NORMAL 1.00                             80.00                      80.00                      PASS                                                                                    
+F3-03  Normal: C08 badminton 15 x 1h x OFFPEAK 0.80                           12.00                      12.00                      PASS                                                                                    
+F3-04  Edge: C07 rate 22 x 1h x 1.30 (decimal result)                         28.60                      28.60                      PASS                                                                                    
+F3-05  Edge: 2 hours = maximum allowed                                        65.00                      65.00                      PASS                                                                                    
+F3-06  Normal: all loaded bookings, stored vs calculated (mismatches)         0.00                       0.00                       PASS                                                                                    
+F3-07  Invalid: 3 hours (max is 2)                                            ORA-20006                  ORA-20006                  PASS                                                                                    
+       message: ORA-20006: Hours booked must be between 1 and 2 (got 3).                                                                                                                                                    
+F3-08  Invalid: 0 hours                                                       ORA-20006                  ORA-20006                  PASS                                                                                    
+       message: ORA-20006: Hours booked must be between 1 and 2 (got 0).                                                                                                                                                    
+F3-09  Invalid: court C99 does not exist                                      ORA-20003                  ORA-20003                  PASS                                                                                    
+       message: ORA-20003: Court "C99" does not exist.                                                                                                                                                                      
+F3-10  Invalid: price tier XMAS does not exist                                ORA-20006                  ORA-20006                  PASS                                                                                    
+       message: ORA-20006: Price tier "XMAS" does not exist.                                                                                                                                                                
+
+=== fn_calc_discount (calculation) ===                                                                                                                                                                                     
+ID     Test case                                                              Expected                   Actual                     Result                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------                                                                                  
+F4-01  Normal: no discount                                                    0.00                       0.00                       PASS                                                                                    
+F4-02  Normal: promo WELCOME10 on 26.00                                       2.60                       2.60                       PASS                                                                                    
+F4-03  Normal: Monthly Basic P02 10% on 15.00                                 1.50                       1.50                       PASS                                                                                    
+F4-04  Normal: Student Monthly P05 15% on 28.60                               4.29                       4.29                       PASS                                                                                    
+F4-05  Normal: package credit covers the whole 78.00                          78.00                      78.00                      PASS                                                                                    
+F4-06  Edge: price 0.00 with Premium 20%                                      0.00                       0.00                       PASS                                                                                    
+F4-07  Edge: promo typed in lower case "offpeak5"                             0.60                       0.60                       PASS                                                                                    
+F4-08  Invalid: package plan P04 used as membership                           ORA-20009                  ORA-20009                  PASS                                                                                    
+       message: ORA-20009: Plan "P04" is a Package plan and gives no membership discount.                                                                                                                                   
+F4-09  Invalid: promo FREE50 does not exist                                   ORA-20009                  ORA-20009                  PASS                                                                                    
+       message: ORA-20009: Promo code "FREE50" does not exist.                                                                                                                                                              
+F4-10  Invalid: category Coupon is not known                                  ORA-20009                  ORA-20009                  PASS                                                                                    
+       message: ORA-20009: Discount category "Coupon" is not known.                                                                                                                                                         
+F4-11  Invalid: negative price                                                ORA-20006                  ORA-20006                  PASS                                                                                    
+       message: ORA-20006: Original price must be zero or more (got -5).                                                                                                                                                    
+
+=== fn_calc_refund (calculation) - BKTEST1 starts Monday 18:00, charged 52.00 ===                                                                                                                                          
+ID     Test case                                                              Expected                   Actual                     Result                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------                                                                                  
+F5-01  Normal: cancelled 48 h before -> full                                  52.00                      52.00                      PASS                                                                                    
+F5-02  Normal: cancelled 6 h before -> half                                   26.00                      26.00                      PASS                                                                                    
+F5-03  Edge: exactly 24 h before -> full                                      52.00                      52.00                      PASS                                                                                    
+F5-04  Edge: 23 h 59 min before -> half                                       26.00                      26.00                      PASS                                                                                    
+F5-05  Edge: exactly 2 h before -> half                                       26.00                      26.00                      PASS                                                                                    
+F5-06  Edge: 1 h 59 min before -> nothing                                     0.00                       0.00                       PASS                                                                                    
+F5-07  Edge: after the start -> nothing                                       0.00                       0.00                       PASS                                                                                    
+F5-08  Edge: package credit booking (charged 0)                               0.00                       0.00                       PASS                                                                                    
+F5-09  Invalid: booking BK99999 does not exist                                ORA-20007                  ORA-20007                  PASS                                                                                    
+       message: ORA-20007: Booking "BK99999" does not exist.                                                                                                                                                                
+
+=== fn_is_slot_available (validation) - BKTEST1 holds C01 Monday 18:00-20:00 ===                                                                                                                                           
+ID     Test case                                                              Expected                   Actual                     Result                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------                                                                                  
+F6-01  Normal: C01 Monday 13:00 1h is free                                    Y                          Y                          PASS                                                                                    
+F6-02  Normal: C01 Monday 18:00 1h, same start                                N                          N                          PASS                                                                                    
+F6-03  Edge: 19:00 is inside the 2-hour booking                               N                          N                          PASS                                                                                    
+F6-04  Edge: 17:00 for 2h runs into 18:00                                     N                          N                          PASS                                                                                    
+F6-05  Edge: 16:00 for 2h ends exactly at 18:00                               Y                          Y                          PASS                                                                                    
+F6-06  Edge: 20:00 for 2h starts at end, ends at closing                      Y                          Y                          PASS                                                                                    
+F6-07  Edge: ignore BKTEST1 itself (used when rescheduling)                   Y                          Y                          PASS                                                                                    
+F6-08  Edge: a cancelled booking does not block the court                     Y                          Y                          PASS                                                                                    
+F6-09  Invalid: 21:00 for 2h ends after closing                               ORA-20002                  ORA-20002                  PASS                                                                                    
+       message: ORA-20002: A 2-hour session starting at 21:00 does not fit opening hours 6:00-22:00.                                                                                                                        
+F6-10  Invalid: 3 hours                                                       ORA-20006                  ORA-20006                  PASS                                                                                    
+       message: ORA-20006: Hours booked must be between 1 and 2.                                                                                                                                                            
+F6-11  Invalid: court C99 does not exist                                      ORA-20003                  ORA-20003                  PASS                                                                                    
+       message: ORA-20003: Court "C99" does not exist.                                                                                                                                                                      
+
+SUMMARY: 64 passed, 0 failed, 64 checks.                                                                                                                                                                                   
+Functions used directly inside SQL (first 5 loaded bookings):
+
+BOOKING_ID BOOKING_D START_HOUR COURT TIER_ID    CALC_TIER  ORIGINAL_PRICE CALC_PRICE DISCOUNT_AMOUNT CALC_DISCOUNT                                                                                                         
+---------- --------- ---------- ----- ---------- ---------- -------------- ---------- --------------- -------------                                                                                                         
+BK00001    01-SEP-26         17 C06   PEAK       PEAK                   26         26             2.6           2.6                                                                                                         
+BK00002    01-SEP-26          7 C09   OFFPEAK    OFFPEAK                12         12             1.2           1.2                                                                                                         
+BK00003    01-SEP-26         16 C08   NORMAL     NORMAL                 15         15             1.5           1.5                                                                                                         
+BK00004    02-SEP-26         20 C04   PEAK       PEAK                   78         78             7.8           7.8                                                                                                         
+BK00005    03-SEP-26         18 C07   PEAK       PEAK                 57.2       57.2            57.2          57.2                                                                                                         
+Test rows left behind (expected 0):
+
+LEFTOVER_TEST_ROWS                                                                                                                                                                                                          
+------------------                                                                                                                                                                                                          
+                 0                                                                                                                                                                                                          
