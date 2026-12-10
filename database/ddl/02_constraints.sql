@@ -92,12 +92,18 @@ ALTER TABLE payments ADD CONSTRAINT ck_payments_payment_method CHECK (payment_me
 ALTER TABLE payments ADD CONSTRAINT ck_payments_payment_status CHECK (payment_status IN ('Paid','Partially Refunded','Refunded','Package Credit'));
 ALTER TABLE payments ADD CONSTRAINT ck_payments_refund_amount CHECK (refund_amount >= 0);
 
-ALTER TABLE bookings ADD CONSTRAINT fk_bookings_courts FOREIGN KEY (court_id) REFERENCES courts (court_id);   -- NO ACTION
-ALTER TABLE bookings ADD CONSTRAINT fk_bookings_customers FOREIGN KEY (customer_id) REFERENCES customers (customer_id);   -- NO ACTION
-ALTER TABLE bookings ADD CONSTRAINT fk_bookings_price_tiers FOREIGN KEY (tier_id) REFERENCES price_tiers (tier_id);   -- NO ACTION
-ALTER TABLE bookings ADD CONSTRAINT fk_bookings_plans FOREIGN KEY (plan_id) REFERENCES plans (plan_id) ON DELETE SET NULL;   -- SET NULL
-ALTER TABLE bookings ADD CONSTRAINT fk_bookings_promo_codes FOREIGN KEY (promo_code) REFERENCES promo_codes (promo_code) ON DELETE SET NULL;   -- SET NULL
-ALTER TABLE payments ADD CONSTRAINT fk_payments_bookings FOREIGN KEY (booking_id) REFERENCES bookings (booking_id) ON DELETE CASCADE;   -- CASCADE
+-- NO ACTION
+ALTER TABLE bookings ADD CONSTRAINT fk_bookings_courts FOREIGN KEY (court_id) REFERENCES courts (court_id);
+-- NO ACTION
+ALTER TABLE bookings ADD CONSTRAINT fk_bookings_customers FOREIGN KEY (customer_id) REFERENCES customers (customer_id);
+-- NO ACTION
+ALTER TABLE bookings ADD CONSTRAINT fk_bookings_price_tiers FOREIGN KEY (tier_id) REFERENCES price_tiers (tier_id);
+-- SET NULL
+ALTER TABLE bookings ADD CONSTRAINT fk_bookings_plans FOREIGN KEY (plan_id) REFERENCES plans (plan_id) ON DELETE SET NULL;
+-- SET NULL
+ALTER TABLE bookings ADD CONSTRAINT fk_bookings_promo_codes FOREIGN KEY (promo_code) REFERENCES promo_codes (promo_code) ON DELETE SET NULL;
+-- CASCADE
+ALTER TABLE payments ADD CONSTRAINT fk_payments_bookings FOREIGN KEY (booking_id) REFERENCES bookings (booking_id) ON DELETE CASCADE;
 
 COLUMN constraint_name FORMAT A32
 COLUMN table_name      FORMAT A14

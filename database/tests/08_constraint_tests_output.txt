@@ -1,0 +1,242 @@
+USER is "GAEL_ADMIN"
+
+CON_NAME                                                                                                                                                                                                
+------------------------------                                                                                                                                                                          
+C_28925_GAEL_SSFMS_DB                                                                                                                                                                                   
+INSERT INTO courts (court_id, court_name, sport, hourly_rate)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (GAEL_ADMIN.PK_COURTS) violated 
+
+
+INSERT INTO bookings (booking_id, booking_date, start_hour, hours_booked, court_id, customer_id,
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (GAEL_ADMIN.FK_BOOKINGS_COURTS) violated - parent key not found 
+
+
+INSERT INTO payments (payment_id, booking_id, payment_method)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (GAEL_ADMIN.FK_PAYMENTS_BOOKINGS) violated - parent key not found 
+
+
+VALUES ('CU9999', NULL, '21-25', 'Student')
+                  *
+ERROR at line 2:
+ORA-01400: cannot insert NULL into ("GAEL_ADMIN"."CUSTOMERS"."CUSTOMER_NAME") 
+
+
+INSERT INTO courts (court_id, court_name, sport, hourly_rate)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (GAEL_ADMIN.UQ_COURTS_COURT_NAME) violated 
+
+
+INSERT INTO payments (payment_id, booking_id, payment_method)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (GAEL_ADMIN.UQ_PAYMENTS_BOOKING_ID) violated 
+
+
+UPDATE courts SET sport = 'Swimming' WHERE court_id = 'C01'
+*
+ERROR at line 1:
+ORA-02290: check constraint (GAEL_ADMIN.CK_COURTS_SPORT) violated 
+
+
+UPDATE courts SET hourly_rate = 0 WHERE court_id = 'C01'
+*
+ERROR at line 1:
+ORA-02290: check constraint (GAEL_ADMIN.CK_COURTS_HOURLY_RATE) violated 
+
+
+UPDATE bookings SET hours_booked = 3 WHERE booking_id = 'BK00001'
+*
+ERROR at line 1:
+ORA-02290: check constraint (GAEL_ADMIN.CK_BOOKINGS_HOURS_BOOKED) violated 
+
+
+UPDATE bookings SET start_hour = 5 WHERE booking_id = 'BK00001'
+*
+ERROR at line 1:
+ORA-02290: check constraint (GAEL_ADMIN.CK_BOOKINGS_START_HOUR) violated 
+
+
+UPDATE bookings SET start_hour = 21, hours_booked = 2 WHERE booking_id = 'BK00001'
+*
+ERROR at line 1:
+ORA-02290: check constraint (GAEL_ADMIN.CK_BOOKINGS_END_HOUR) violated 
+
+
+UPDATE bookings SET status = 'Pending' WHERE booking_id = 'BK00001'
+*
+ERROR at line 1:
+ORA-02290: check constraint (GAEL_ADMIN.CK_BOOKINGS_STATUS) violated 
+
+
+UPDATE bookings SET status = 'Cancelled', cancel_reason = NULL WHERE booking_id = 'BK00001'
+*
+ERROR at line 1:
+ORA-02290: check constraint (GAEL_ADMIN.CK_BOOKINGS_CANCEL_REASON) violated 
+
+
+UPDATE bookings SET discount_amount = original_price + 1 WHERE booking_id = 'BK00001'
+*
+ERROR at line 1:
+ORA-02290: check constraint (GAEL_ADMIN.CK_BOOKINGS_DISCOUNT_AMOUNT) violated 
+
+
+UPDATE bookings SET players = 0 WHERE booking_id = 'BK00001'
+*
+ERROR at line 1:
+ORA-02290: check constraint (GAEL_ADMIN.CK_BOOKINGS_PLAYERS) violated 
+
+
+INSERT INTO customers (customer_id, customer_name, age_group, customer_type)
+*
+ERROR at line 1:
+ORA-02290: check constraint (GAEL_ADMIN.CK_CUSTOMERS_AGE_GROUP) violated 
+
+
+INSERT INTO plans (plan_id, plan_name, plan_type, discount_pct, hours_included)
+*
+ERROR at line 1:
+ORA-02290: check constraint (GAEL_ADMIN.CK_PLANS_TYPE_RULE) violated 
+
+
+UPDATE payments SET refund_amount = -5 WHERE booking_id = 'BK00001'
+*
+ERROR at line 1:
+ORA-02290: check constraint (GAEL_ADMIN.CK_PAYMENTS_REFUND_AMOUNT) violated 
+
+
+INSERT INTO bookings (booking_id, booking_date, start_hour, hours_booked, court_id, customer_id,
+*
+ERROR at line 1:
+ORA-00001: unique constraint (GAEL_ADMIN.IDX_BOOKINGS_ACTIVE_SLOT) violated 
+
+
+UPDATE vw_booking_details SET status = 'No-Show' WHERE booking_id = 'BK00001'
+                              *
+ERROR at line 1:
+ORA-42399: cannot perform a DML operation on a read-only view 
+
+
+UPDATE vw_cancelled_bookings SET status = 'Completed', cancel_reason = NULL
+                                                                *
+ERROR at line 1:
+ORA-01402: view WITH CHECK OPTION where-clause violation 
+
+
+
+1 row created.
+
+
+1 row created.
+
+
+BOOKING_ID BOOKED_VIA   STATUS     DISCOUNT_C DISCOUNT_AMOUNT REMINDER_OPENED PAYMENT_ST REFUND_AMOUNT                                                                                                  
+---------- ------------ ---------- ---------- --------------- --------------- ---------- -------------                                                                                                  
+BK99003    Mobile App   Completed  None                     0               0 Paid                   0                                                                                                  
+
+1 row selected.
+
+
+Rollback complete.
+
+
+TEST_ROWS_LEFT                                                                                                                                                                                          
+--------------                                                                                                                                                                                          
+             0                                                                                                                                                                                          
+
+1 row selected.
+
+
+CONSTRAINT_NAME                  C TABLE_NAME     STATUS     VALIDATED     DELETE_RULE                                                                                                                  
+-------------------------------- - -------------- ---------- ------------- -----------                                                                                                                  
+CK_BOOKINGS_BOOKED_VIA           C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+CK_BOOKINGS_BOOKING_DATE         C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+CK_BOOKINGS_CANCEL_REASON        C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+CK_BOOKINGS_DISCOUNT_AMOUNT      C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+CK_BOOKINGS_DISCOUNT_CATEGORY    C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+CK_BOOKINGS_END_HOUR             C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+CK_BOOKINGS_HOURS_BOOKED         C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+CK_BOOKINGS_ORIGINAL_PRICE       C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+CK_BOOKINGS_PLAYERS              C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+CK_BOOKINGS_REMINDER_OPENED      C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+CK_BOOKINGS_START_HOUR           C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+CK_BOOKINGS_STATUS               C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+NN_BOOKINGS_BOOKED_VIA           C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+NN_BOOKINGS_BOOKING_DATE         C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+NN_BOOKINGS_COURT_ID             C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+NN_BOOKINGS_CUSTOMER_ID          C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+NN_BOOKINGS_DISCOUNT_AMOUNT      C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+NN_BOOKINGS_DISCOUNT_CATEGORY    C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+NN_BOOKINGS_HOURS_BOOKED         C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+NN_BOOKINGS_ORIGINAL_PRICE       C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+NN_BOOKINGS_PLAYERS              C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+NN_BOOKINGS_REMINDER_OPENED      C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+NN_BOOKINGS_START_HOUR           C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+NN_BOOKINGS_STATUS               C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+NN_BOOKINGS_TIER_ID              C BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+PK_BOOKINGS                      P BOOKINGS       ENABLED    VALIDATED                                                                                                                                  
+FK_BOOKINGS_COURTS               R BOOKINGS       ENABLED    VALIDATED     NO ACTION                                                                                                                    
+FK_BOOKINGS_CUSTOMERS            R BOOKINGS       ENABLED    VALIDATED     NO ACTION                                                                                                                    
+FK_BOOKINGS_PLANS                R BOOKINGS       ENABLED    VALIDATED     SET NULL                                                                                                                     
+FK_BOOKINGS_PRICE_TIERS          R BOOKINGS       ENABLED    VALIDATED     NO ACTION                                                                                                                    
+FK_BOOKINGS_PROMO_CODES          R BOOKINGS       ENABLED    VALIDATED     SET NULL                                                                                                                     
+CK_COURTS_HOURLY_RATE            C COURTS         ENABLED    VALIDATED                                                                                                                                  
+CK_COURTS_SPORT                  C COURTS         ENABLED    VALIDATED                                                                                                                                  
+NN_COURTS_COURT_NAME             C COURTS         ENABLED    VALIDATED                                                                                                                                  
+NN_COURTS_HOURLY_RATE            C COURTS         ENABLED    VALIDATED                                                                                                                                  
+NN_COURTS_SPORT                  C COURTS         ENABLED    VALIDATED                                                                                                                                  
+PK_COURTS                        P COURTS         ENABLED    VALIDATED                                                                                                                                  
+UQ_COURTS_COURT_NAME             U COURTS         ENABLED    VALIDATED                                                                                                                                  
+CK_CUSTOMERS_AGE_GROUP           C CUSTOMERS      ENABLED    VALIDATED                                                                                                                                  
+CK_CUSTOMERS_CUSTOMER_TYPE       C CUSTOMERS      ENABLED    VALIDATED                                                                                                                                  
+NN_CUSTOMERS_AGE_GROUP           C CUSTOMERS      ENABLED    VALIDATED                                                                                                                                  
+NN_CUSTOMERS_CUSTOMER_NAME       C CUSTOMERS      ENABLED    VALIDATED                                                                                                                                  
+NN_CUSTOMERS_CUSTOMER_TYPE       C CUSTOMERS      ENABLED    VALIDATED                                                                                                                                  
+PK_CUSTOMERS                     P CUSTOMERS      ENABLED    VALIDATED                                                                                                                                  
+CK_PAYMENTS_PAYMENT_METHOD       C PAYMENTS       ENABLED    VALIDATED                                                                                                                                  
+CK_PAYMENTS_PAYMENT_STATUS       C PAYMENTS       ENABLED    VALIDATED                                                                                                                                  
+CK_PAYMENTS_REFUND_AMOUNT        C PAYMENTS       ENABLED    VALIDATED                                                                                                                                  
+NN_PAYMENTS_BOOKING_ID           C PAYMENTS       ENABLED    VALIDATED                                                                                                                                  
+NN_PAYMENTS_PAYMENT_METHOD       C PAYMENTS       ENABLED    VALIDATED                                                                                                                                  
+NN_PAYMENTS_PAYMENT_STATUS       C PAYMENTS       ENABLED    VALIDATED                                                                                                                                  
+NN_PAYMENTS_REFUND_AMOUNT        C PAYMENTS       ENABLED    VALIDATED                                                                                                                                  
+PK_PAYMENTS                      P PAYMENTS       ENABLED    VALIDATED                                                                                                                                  
+FK_PAYMENTS_BOOKINGS             R PAYMENTS       ENABLED    VALIDATED     CASCADE                                                                                                                      
+UQ_PAYMENTS_BOOKING_ID           U PAYMENTS       ENABLED    VALIDATED                                                                                                                                  
+CK_PLANS_DISCOUNT_PCT            C PLANS          ENABLED    VALIDATED                                                                                                                                  
+CK_PLANS_HOURS_INCLUDED          C PLANS          ENABLED    VALIDATED                                                                                                                                  
+CK_PLANS_PLAN_TYPE               C PLANS          ENABLED    VALIDATED                                                                                                                                  
+CK_PLANS_TYPE_RULE               C PLANS          ENABLED    VALIDATED                                                                                                                                  
+NN_PLANS_PLAN_NAME               C PLANS          ENABLED    VALIDATED                                                                                                                                  
+NN_PLANS_PLAN_TYPE               C PLANS          ENABLED    VALIDATED                                                                                                                                  
+PK_PLANS                         P PLANS          ENABLED    VALIDATED                                                                                                                                  
+UQ_PLANS_PLAN_NAME               U PLANS          ENABLED    VALIDATED                                                                                                                                  
+CK_PRICE_TIERS_MULTIPLIER        C PRICE_TIERS    ENABLED    VALIDATED                                                                                                                                  
+NN_PRICE_TIERS_MULTIPLIER        C PRICE_TIERS    ENABLED    VALIDATED                                                                                                                                  
+NN_PRICE_TIERS_TIER_NAME         C PRICE_TIERS    ENABLED    VALIDATED                                                                                                                                  
+NN_PRICE_TIERS_TIER_RULE         C PRICE_TIERS    ENABLED    VALIDATED                                                                                                                                  
+PK_PRICE_TIERS                   P PRICE_TIERS    ENABLED    VALIDATED                                                                                                                                  
+UQ_PRICE_TIERS_TIER_NAME         U PRICE_TIERS    ENABLED    VALIDATED                                                                                                                                  
+CK_PROMO_CODES_DISCOUNT_PCT      C PROMO_CODES    ENABLED    VALIDATED                                                                                                                                  
+NN_PROMO_CODES_DISCOUNT_PCT      C PROMO_CODES    ENABLED    VALIDATED                                                                                                                                  
+NN_PROMO_CODES_PROMO_RULE        C PROMO_CODES    ENABLED    VALIDATED                                                                                                                                  
+PK_PROMO_CODES                   P PROMO_CODES    ENABLED    VALIDATED                                                                                                                                  
+
+72 rows selected.
+
+
+C      TOTAL ENABLED_VALIDATED SYSTEM_NAMED                                                                                                                                                             
+- ---------- ----------------- ------------                                                                                                                                                             
+C         55                55            0                                                                                                                                                             
+P          7                 7            0                                                                                                                                                             
+R          6                 6            0                                                                                                                                                             
+U          4                 4            0                                                                                                                                                             
+
+4 rows selected.
+

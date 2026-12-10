@@ -1,0 +1,150 @@
+USER is "GAEL_ADMIN"
+
+CON_NAME                                                                                                                                                                                                
+------------------------------                                                                                                                                                                          
+C_28925_GAEL_SSFMS_DB                                                                                                                                                                                   
+
+TABLE_NAME   STAGING_ROWS TABLE_ROWS                                                                                                                                                                    
+------------ ------------ ----------                                                                                                                                                                    
+bookings             4820       4820                                                                                                                                                                    
+payments             4820       4820                                                                                                                                                                    
+customers             330        330                                                                                                                                                                    
+courts                 10         10                                                                                                                                                                    
+price_tiers             3          3                                                                                                                                                                    
+plans                   4          4                                                                                                                                                                    
+promo_codes             3          3                                                                                                                                                                    
+
+7 rows selected.
+
+
+STAGING_ROWS_NOT_LOADED                                                                                                                                                                                 
+-----------------------                                                                                                                                                                                 
+                      0                                                                                                                                                                                 
+
+1 row selected.
+
+
+RELATIONSHIP                ORPHANS                                                                                                                                                                     
+------------------------ ----------                                                                                                                                                                     
+bookings -> courts                0                                                                                                                                                                     
+bookings -> customers             0                                                                                                                                                                     
+bookings -> price_tiers           0                                                                                                                                                                     
+bookings -> plans                 0                                                                                                                                                                     
+bookings -> promo_codes           0                                                                                                                                                                     
+payments -> bookings              0                                                                                                                                                                     
+bookings without payment          0                                                                                                                                                                     
+
+7 rows selected.
+
+
+no rows selected
+
+
+TOTAL_CONSTRAINTS ENABLED_VALIDATED                                                                                                                                                                     
+----------------- -----------------                                                                                                                                                                     
+               72                72                                                                                                                                                                     
+
+1 row selected.
+
+
+INDEX_NAME                     TABLE_NAME   STATUS   TABLESPACE_NAME                                                                                                                                    
+------------------------------ ------------ -------- ----------------                                                                                                                                   
+IDX_BOOKINGS_ACTIVE_SLOT       BOOKINGS     VALID    SSFMS_IDX                                                                                                                                          
+IDX_BOOKINGS_BOOKING_DATE      BOOKINGS     VALID    SSFMS_IDX                                                                                                                                          
+IDX_BOOKINGS_COURT_DATE_HOUR   BOOKINGS     VALID    SSFMS_IDX                                                                                                                                          
+IDX_BOOKINGS_CUSTOMER_ID       BOOKINGS     VALID    SSFMS_IDX                                                                                                                                          
+IDX_BOOKINGS_PLAN_ID           BOOKINGS     VALID    SSFMS_IDX                                                                                                                                          
+IDX_BOOKINGS_PROMO_CODE        BOOKINGS     VALID    SSFMS_IDX                                                                                                                                          
+IDX_BOOKINGS_TIER_ID           BOOKINGS     VALID    SSFMS_IDX                                                                                                                                          
+PK_BOOKINGS                    BOOKINGS     VALID    SSFMS_IDX                                                                                                                                          
+PK_COURTS                      COURTS       VALID    SSFMS_IDX                                                                                                                                          
+UQ_COURTS_COURT_NAME           COURTS       VALID    SSFMS_IDX                                                                                                                                          
+PK_CUSTOMERS                   CUSTOMERS    VALID    SSFMS_IDX                                                                                                                                          
+PK_PAYMENTS                    PAYMENTS     VALID    SSFMS_IDX                                                                                                                                          
+UQ_PAYMENTS_BOOKING_ID         PAYMENTS     VALID    SSFMS_IDX                                                                                                                                          
+PK_PLANS                       PLANS        VALID    SSFMS_IDX                                                                                                                                          
+UQ_PLANS_PLAN_NAME             PLANS        VALID    SSFMS_IDX                                                                                                                                          
+PK_PRICE_TIERS                 PRICE_TIERS  VALID    SSFMS_IDX                                                                                                                                          
+UQ_PRICE_TIERS_TIER_NAME       PRICE_TIERS  VALID    SSFMS_IDX                                                                                                                                          
+PK_PROMO_CODES                 PROMO_CODES  VALID    SSFMS_IDX                                                                                                                                          
+
+18 rows selected.
+
+
+CHECK_NAME                                PROBLEMS                                                                                                                                                      
+--------------------------------------- ----------                                                                                                                                                      
+cancelled without reason                         0                                                                                                                                                      
+promo booking without code                       0                                                                                                                                                      
+membership/package booking without plan          0                                                                                                                                                      
+refund larger than amount paid                   0                                                                                                                                                      
+weekday differs from raw file                    0                                                                                                                                                      
+price charged differs from raw file              0                                                                                                                                                      
+
+6 rows selected.
+
+
+CHARGED_IN_TABLES CHARGED_IN_RAW_FILE REFUNDS_IN_TABLES REFUNDS_IN_RAW_FILE                                                                                                                             
+----------------- ------------------- ----------------- -------------------                                                                                                                             
+        164783.75           164783.75          12504.56            12504.56                                                                                                                             
+
+1 row selected.
+
+
+PL/SQL procedure successfully completed.
+
+
+Index altered.
+
+
+Index altered.
+
+
+Index altered.
+
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 2518249199                                                                                                                                                                             
+                                                                                                                                                                                                        
+-----------------------------------------------------------                                                                                                                                             
+| Id  | Operation         | Name     | Rows  | Cost (%CPU)|                                                                                                                                             
+-----------------------------------------------------------                                                                                                                                             
+|   0 | SELECT STATEMENT  |          |     5 |    19   (0)|                                                                                                                                             
+|   1 |  TABLE ACCESS FULL| BOOKINGS |     5 |    19   (0)|                                                                                                                                             
+-----------------------------------------------------------                                                                                                                                             
+
+8 rows selected.
+
+
+Index altered.
+
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 2322059792                                                                                                                                                                             
+                                                                                                                                                                                                        
+-------------------------------------------------------------------------------------------------                                                                                                       
+| Id  | Operation                           | Name                         | Rows  | Cost (%CPU)|                                                                                                       
+-------------------------------------------------------------------------------------------------                                                                                                       
+|   0 | SELECT STATEMENT                    |                              |     5 |     6   (0)|                                                                                                       
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| BOOKINGS                     |     5 |     6   (0)|                                                                                                       
+|   2 |   INDEX RANGE SCAN                  | IDX_BOOKINGS_COURT_DATE_HOUR |     5 |     2   (0)|                                                                                                       
+-------------------------------------------------------------------------------------------------                                                                                                       
+
+9 rows selected.
+
+
+Index altered.
+
+
+Index altered.
+
+
+no rows selected
+
