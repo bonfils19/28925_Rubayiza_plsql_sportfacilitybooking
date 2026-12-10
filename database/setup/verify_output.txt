@@ -1,0 +1,29 @@
+
+DATE_AND_TIME      
+-------------------
+2026-12-10 12:07:13
+
+
+Session altered.
+
+
+NAME                             OPEN_MODE 
+-------------------------------- ----------
+C_28925_GAEL_SSFMS_DB           MOUNTED  
+
+
+NAME                             LOG_MODE    
+-------------------------------- ------------
+XE                              NOARCHIVELOG
+
+
+Error starting at line : 31 in command -
+ALTER SESSION SET CONTAINER = c_28925_gael_ssfms_db
+Error report -
+ORA-65024: Pluggable database C_28925_GAEL_SSFMS_DB is not open.
+Help: https://docs.oracle.com/error-help/db/ora-65024/
+CON_NAME 
+------------------------------
+CDB$ROOT
+no rows selected
+no rows selected

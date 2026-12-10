@@ -1,0 +1,23 @@
+-- Student: RUBAYIZA Bonfils Gael | Student ID: 28925 | Group: Wednesday
+-- Project: Smart Sports Facility Booking and Managament System
+ALTER SESSION SET CONTAINER = c_28925_gael_ssfms_db;
+
+CREATE TABLESPACE ssfms_data
+  DATAFILE 'ssfms_data01.dbf' SIZE 100M
+  AUTOEXTEND ON NEXT 10M MAXSIZE 1G;
+
+CREATE TABLESPACE ssfms_idx
+  DATAFILE 'ssfms_idx01.dbf' SIZE 50M
+  AUTOEXTEND ON NEXT 10M MAXSIZE 500M;
+
+CREATE TEMPORARY TABLESPACE ssfms_temp
+  TEMPFILE 'ssfms_temp01.dbf' SIZE 50M
+  AUTOEXTEND ON NEXT 10M MAXSIZE 500M;
+
+ALTER USER gael_admin DEFAULT TABLESPACE ssfms_data;
+ALTER USER gael_admin TEMPORARY TABLESPACE ssfms_temp;
+ALTER USER gael_admin QUOTA UNLIMITED ON ssfms_data;
+ALTER USER gael_admin QUOTA UNLIMITED ON ssfms_idx;
+
+EXEC DBMS_XDB_CONFIG.SETHTTPSPORT(5525);
+SELECT DBMS_XDB_CONFIG.GETHTTPSPORT AS https_port FROM dual;
