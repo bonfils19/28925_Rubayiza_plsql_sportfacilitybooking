@@ -28,6 +28,9 @@ SET SERVEROUTPUT ON SIZE UNLIMITED FORMAT WRAPPED
 SPOOL 04_test_transactions_output.txt
 SHOW USER
 SHOW CON_NAME
+-- Phase VI rule: data can only change on a weekend day that is not a holiday. These tests
+-- change data, so they run on a simulated open day (pkg_clock, owner only, this session only).
+EXEC pkg_clock.set_test_date(pkg_clock.next_open_day)
 
 PROMPT Row counts BEFORE the test:
 SELECT (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM payments) AS payments,

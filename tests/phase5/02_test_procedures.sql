@@ -21,6 +21,9 @@ SET SERVEROUTPUT ON SIZE UNLIMITED FORMAT WRAPPED
 SPOOL 02_test_procedures_output.txt
 SHOW USER
 SHOW CON_NAME
+-- Phase VI rule: data can only change on a weekend day that is not a holiday. These tests
+-- change data, so they run on a simulated open day (pkg_clock, owner only, this session only).
+EXEC pkg_clock.set_test_date(pkg_clock.next_open_day)
 SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI') AS run_at,
        TO_CHAR(TRUNC(SYSDATE + 7, 'IW'), 'YYYY-MM-DD DY', 'NLS_DATE_LANGUAGE=ENGLISH') AS test_monday
   FROM dual;

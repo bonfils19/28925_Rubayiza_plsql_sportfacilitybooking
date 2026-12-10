@@ -57,6 +57,9 @@ EXCEPTION
     RAISE_APPLICATION_ERROR(-20010, 'A customer value is too long for its column (name max ' ||
       'is the size of CUSTOMERS.CUSTOMER_NAME).');
   WHEN OTHERS THEN
+    IF SQLCODE BETWEEN -20999 AND -20000 THEN
+      RAISE;   -- keep clear messages from triggers (e.g. the Phase VI weekday rule)
+    END IF;
     RAISE_APPLICATION_ERROR(-20099, 'prc_register_customer failed: ' || SQLERRM);
 END prc_register_customer;
 /

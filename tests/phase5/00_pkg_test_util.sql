@@ -34,16 +34,16 @@ CREATE OR REPLACE PACKAGE BODY pkg_test_util IS
   BEGIN
     IF p_ok THEN g_pass := g_pass + 1; ELSE g_fail := g_fail + 1; END IF;
     DBMS_OUTPUT.PUT_LINE(RPAD(p_id, 7) || RPAD(SUBSTR(p_case, 1, 70), 71) ||
-                         RPAD(NVL(p_expected, '(null)'), 27) || RPAD(NVL(p_actual, '(null)'), 27) ||
+                         RPAD(NVL(p_expected, '(null)'), 37) || RPAD(NVL(p_actual, '(null)'), 37) ||
                          CASE WHEN p_ok THEN 'PASS' ELSE 'FAIL' END);
   END print_line;
 
   PROCEDURE start_section (p_title IN VARCHAR2) IS
   BEGIN
     DBMS_OUTPUT.PUT_LINE(CHR(10) || '=== ' || p_title || ' ===');
-    DBMS_OUTPUT.PUT_LINE(RPAD('ID', 7) || RPAD('Test case', 71) || RPAD('Expected', 27) ||
-                         RPAD('Actual', 27) || 'Result');
-    DBMS_OUTPUT.PUT_LINE(RPAD('-', 138, '-'));
+    DBMS_OUTPUT.PUT_LINE(RPAD('ID', 7) || RPAD('Test case', 71) || RPAD('Expected', 37) ||
+                         RPAD('Actual', 37) || 'Result');
+    DBMS_OUTPUT.PUT_LINE(RPAD('-', 158, '-'));
   END start_section;
 
   PROCEDURE check_text (p_id IN VARCHAR2, p_case IN VARCHAR2, p_expected IN VARCHAR2, p_actual IN VARCHAR2) IS
@@ -60,10 +60,10 @@ CREATE OR REPLACE PACKAGE BODY pkg_test_util IS
 
   PROCEDURE check_error (p_id IN VARCHAR2, p_case IN VARCHAR2, p_expected_code IN VARCHAR2,
                          p_sqlcode IN NUMBER, p_sqlerrm IN VARCHAR2) IS
-    v_actual VARCHAR2(12) := 'ORA' || TO_CHAR(p_sqlcode);
+    v_actual VARCHAR2(12) := 'ORA-' || LPAD(ABS(p_sqlcode), 5, '0');
   BEGIN
     print_line(p_id, p_case, p_expected_code, v_actual, v_actual = p_expected_code);
-    DBMS_OUTPUT.PUT_LINE(RPAD(' ', 7) || 'message: ' || SUBSTR(p_sqlerrm, 1, 300));
+    DBMS_OUTPUT.PUT_LINE(RPAD(' ', 7) || 'message: ' || REGEXP_SUBSTR(p_sqlerrm, '[^' || CHR(10) || ']+'));  -- first line = what the user sees
   END check_error;
 
   -- Called when a call that should have failed did not.
