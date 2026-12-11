@@ -7,7 +7,7 @@
 # PDB        : c_28925_gael_ssfms_db
 # ============================================================
 # Runs the two traced transactions and formats each trace file with TKPROF
-# (sys=no hides Oracle's own SYS SQL). Run from the trace folder: .un_trace.ps1
+# (sys=no hides Oracle's own SYS SQL). Run from the trace folder: .\run_trace.ps1
 
 Set-Location $PSScriptRoot
 
