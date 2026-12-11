@@ -1,0 +1,85 @@
+USER is "SSFMS_API"
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+TODAY                                                                                                                                                                                                   
+-----------------------------------------------                                                                                                                                                         
+BLOCK_REASON                                                                                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Friday 2026-12-11                                                                                                                                                                                       
+WEEKDAY                                                                                                                                                                                                 
+                                                                                                                                                                                                        
+
+1 row selected.
+
+===== Test 1: no direct table access (expected ORA-00942) =====
+SELECT COUNT(*) FROM bookings
+                     *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+INSERT INTO customers (customer_id, customer_name, age_group, customer_type) VALUES ('CU9999', 'Direct Insert', '26-35', 'Individual')
+            *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+===== Test 2: views and functions work =====
+
+    COURTS FIRST                                                                                                                                                                                        
+---------- -----                                                                                                                                                                                        
+        10 C01                                                                                                                                                                                          
+
+1 row selected.
+
+
+C01_SAT_10H_FREE                                                                                                                                                                                        
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Y                                                                                                                                                                                                       
+
+1 row selected.
+
+
+TOTAL_BOOKINGS INCOME_KEPT                                                                                                                                                                              
+-------------- -----------                                                                                                                                                                              
+          4820   152279.19                                                                                                                                                                              
+
+1 row selected.
+
+===== Test 3: SQL injection text is only data (expected 0 rows) =====
+
+PL/SQL procedure successfully completed.
+
+
+no rows selected
+
+===== Test 4: book for an existing customer on a weekday (expected ORA-20100) =====
+ORA-20100: INSERT on BOOKINGS denied: changes are not allowed on weekdays (today is Friday 2026-12-11). Please make changes on a Saturday or Sunday that is not a public holiday.                       
+
+PL/SQL procedure successfully completed.
+
+===== Test 5: new customer and booking on a weekday (expected ORA-20100 on CUSTOMERS, nothing saved) =====
+ORA-20100: INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today is Friday 2026-12-11). Please make changes on a Saturday or Sunday that is not a public holiday.                      
+
+PL/SQL procedure successfully completed.
+
+===== Test 6: customer ID and new details together (expected ORA-20020) =====
+ORA-20020: Give either an existing customer ID or the details of a new customer, not both.                                                                                                              
+
+PL/SQL procedure successfully completed.
+
+===== Test 7: the denials in the audit log, with the module =====
+
+  AUDIT_ID DB_USER    MODULE     TABLE_NAME OPERATION  RESULT  MESSAGE                                                                                                                                  
+---------- ---------- ---------- ---------- ---------- ------- ----------------------------------------------------------------------                                                                   
+       522 SSFMS_API  ssfms-web  CUSTOMERS  INSERT     DENIED  INSERT on CUSTOMERS denied: changes are not allowed on weekdays (today                                                                   
+       521 SSFMS_API  ssfms-web  BOOKINGS   INSERT     DENIED  INSERT on BOOKINGS denied: changes are not allowed on weekdays (today                                                                    
+       513 SSFMS_API             BOOKINGS   INSERT     DENIED  INSERT on BOOKINGS denied: changes are not allowed on weekdays (today                                                                    
+
+3 rows selected.
+

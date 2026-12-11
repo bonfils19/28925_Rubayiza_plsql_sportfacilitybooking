@@ -1,0 +1,54 @@
+USER is "GAEL_ADMIN"
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+OPTION_TYPE    OPTION_VALUE                                                                                                                                                                             
+-------------- ----------------                                                                                                                                                                         
+AGE_GROUP      16-20                                                                                                                                                                                    
+AGE_GROUP      21-25                                                                                                                                                                                    
+AGE_GROUP      26-35                                                                                                                                                                                    
+AGE_GROUP      36-45                                                                                                                                                                                    
+AGE_GROUP      46+                                                                                                                                                                                      
+CUSTOMER_TYPE  Individual                                                                                                                                                                               
+CUSTOMER_TYPE  Student                                                                                                                                                                                  
+CUSTOMER_TYPE  Team/Corporate                                                                                                                                                                           
+PAYMENT_METHOD Card                                                                                                                                                                                     
+PAYMENT_METHOD Mobile Money                                                                                                                                                                             
+PAYMENT_METHOD Digital Wallet                                                                                                                                                                           
+
+11 rows selected.
+
+
+    COURTS                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+        10                                                                                                                                                                                              
+
+1 row selected.
+
+
+  BOOKINGS                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      4820                                                                                                                                                                                              
+
+1 row selected.
+
+
+OBJECT_NAME                                                                                                                      STATUS                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------                                                                
+VW_ALERTS                                                                                                                        VALID                                                                  
+VW_BOOKING_LOOKUP                                                                                                                VALID                                                                  
+VW_COURT_LIST                                                                                                                    VALID                                                                  
+VW_CUSTOMER_OPTIONS                                                                                                              VALID                                                                  
+
+4 rows selected.
+

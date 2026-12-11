@@ -1,0 +1,27 @@
+USER is "GAEL_ADMIN"
+Column AUDIT_LOG.MODULE already exists.                                                                                                                                                                 
+
+PL/SQL procedure successfully completed.
+
+
+Trigger created.
+
+No errors.
+
+View created.
+
+
+COLUMN_NAME  DATA_TYPE  DATA_LENGTH                                                                                                                                                                     
+------------ ---------- -----------                                                                                                                                                                     
+MODULE       VARCHAR2            64                                                                                                                                                                     
+
+1 row selected.
+
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS                                         
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -------                                        
+TRG_AUDIT_LOG_MODULE                                                                                                             TRIGGER                 VALID                                          
+VW_AUDIT_RECENT                                                                                                                  VIEW                    VALID                                          
+
+2 rows selected.
+

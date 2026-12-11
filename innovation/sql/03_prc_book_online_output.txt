@@ -1,0 +1,12 @@
+USER is "GAEL_ADMIN"
+
+Procedure created.
+
+No errors.
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS                                         
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -------                                        
+PRC_BOOK_ONLINE                                                                                                                  PROCEDURE               VALID                                          
+
+1 row selected.
+

@@ -1,0 +1,143 @@
+USER is "GAEL_ADMIN"
+
+CON_NAME                                                                                                                                                                                                
+------------------------------                                                                                                                                                                          
+C_28925_GAEL_SSFMS_DB                                                                                                                                                                                   
+===== 1. Alerts table and settings =====
+
+PL/SQL procedure successfully completed.
+
+
+0 rows merged.
+
+
+Commit complete.
+
+===== 2. pkg_automation =====
+
+Package created.
+
+No errors.
+
+Package body created.
+
+No errors.
+===== 3. Scheduler jobs =====
+
+PL/SQL procedure successfully completed.
+
+===== 4. Views for the web API =====
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+===== 5. Web API account (least privilege) =====
+
+PL/SQL procedure successfully completed.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+===== Evidence =====
+
+PL/SQL procedure successfully completed.
+
+
+JOB_NAME               ENABL STATE                REPEAT_INTERVAL                                    NEXT_RUN                                                                                           
+---------------------- ----- -------------------- -------------------------------------------------- --------------------                                                                               
+SSFMS_JOB_ALERTS       TRUE  SCHEDULED            FREQ=HOURLY;BYMINUTE=0                             2026-12-10 22:00                                                                                   
+SSFMS_JOB_CLOSE_OUT    TRUE  SCHEDULED            FREQ=WEEKLY;BYDAY=SAT,SUN;BYHOUR=22;BYMINUTE=30    2026-12-12 22:30                                                                                   
+
+2 rows selected.
+
+
+TABLE_NAME               PRIVILEGE                                                                                                                                                                      
+------------------------ ------------------------------                                                                                                                                                 
+FN_DML_BLOCK_REASON      EXECUTE                                                                                                                                                                        
+PKG_AUTOMATION           EXECUTE                                                                                                                                                                        
+SSFMS_ALERTS             SELECT                                                                                                                                                                         
+VW_AUDIT_DAILY           SELECT                                                                                                                                                                         
+VW_AUDIT_RECENT          SELECT                                                                                                                                                                         
+VW_DASHBOARD_KPIS        SELECT                                                                                                                                                                         
+VW_HOURLY_DEMAND         SELECT                                                                                                                                                                         
+VW_UPCOMING_BOOKINGS     SELECT                                                                                                                                                                         
+
+8 rows selected.
+
+
+GRANTED_ROLE                                                                                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------                                                                        
+SSFMS_EMPLOYEE                                                                                                                                                                                          
+SSFMS_REPORTING                                                                                                                                                                                         
+
+2 rows selected.
+
+
+  ALERT_ID SEVER ALERT_TYPE                     MESSAGE                                                                                                                                                 
+---------- ----- ------------------------------ ----------------------------------------------------------------------------------------------------                                                    
+         1 HIGH  DENIED_ATTEMPTS                GAEL_ADMIN had 30 denied changes in the last 24 hours (BOOKINGS, COURTS, CUSTOMERS, PAYMENTS, PROMO_                                                    
+                                                CODES).                                                                                                                                                 
+                                                                                                                                                                                                        
+         2 HIGH  DENIED_ATTEMPTS                SSFMS_STAFF had 9 denied changes in the last 24 hours (BOOKINGS, CUSTOMERS, PAYMENTS).                                                                  
+         3 INFO  LOW_DEMAND                     Low demand on Fri 11 Dec: 0 of 160 court hours booked. Consider promoting OFFPEAK5.                                                                     
+         4 INFO  LOW_DEMAND                     Low demand on Sat 12 Dec: 0 of 160 court hours booked. Consider promoting OFFPEAK5.                                                                     
+         5 INFO  LOW_DEMAND                     Low demand on Sun 13 Dec: 0 of 160 court hours booked. Consider promoting OFFPEAK5.                                                                     
+         6 INFO  LOW_DEMAND                     Low demand on Mon 14 Dec: 0 of 160 court hours booked. Consider promoting OFFPEAK5.                                                                     
+         7 INFO  LOW_DEMAND                     Low demand on Tue 15 Dec: 0 of 160 court hours booked. Consider promoting OFFPEAK5.                                                                     
+         8 INFO  LOW_DEMAND                     Low demand on Wed 16 Dec: 0 of 160 court hours booked. Consider promoting OFFPEAK5.                                                                     
+         9 INFO  LOW_DEMAND                     Low demand on Thu 17 Dec: 0 of 160 court hours booked. Consider promoting OFFPEAK5.                                                                     
+
+9 rows selected.
+
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS                                         
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -------                                        
+PKG_AUTOMATION                                                                                                                   PACKAGE                 VALID                                          
+PKG_AUTOMATION                                                                                                                   PACKAGE BODY            VALID                                          
+SSFMS_ALERTS                                                                                                                     TABLE                   VALID                                          
+VW_AUDIT_DAILY                                                                                                                   VIEW                    VALID                                          
+VW_AUDIT_RECENT                                                                                                                  VIEW                    VALID                                          
+VW_DASHBOARD_KPIS                                                                                                                VIEW                    VALID                                          
+VW_HOURLY_DEMAND                                                                                                                 VIEW                    VALID                                          
+VW_UPCOMING_BOOKINGS                                                                                                             VIEW                    VALID                                          
+
+8 rows selected.
+

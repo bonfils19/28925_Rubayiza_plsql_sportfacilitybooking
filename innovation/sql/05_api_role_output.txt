@@ -1,0 +1,109 @@
+USER is "GAEL_ADMIN"
+
+PL/SQL procedure successfully completed.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+GRANTED_ROLE         DEF                                                                                                                                                                                
+-------------------- ---                                                                                                                                                                                
+SSFMS_API_ROLE       YES                                                                                                                                                                                
+
+1 row selected.
+
+
+PRIVILEGE                                                                                                                                                                                               
+----------------                                                                                                                                                                                        
+CREATE SESSION                                                                                                                                                                                          
+
+1 row selected.
+
+
+DIRECT_OBJECT_GRANTS                                                                                                                                                                                    
+--------------------                                                                                                                                                                                    
+                   0                                                                                                                                                                                    
+
+1 row selected.
+
+
+TABLE_NAME               PRIVILEGE        OBJECT_TYPE                                                                                                                                                   
+------------------------ ---------------- -----------------------                                                                                                                                       
+FN_DML_BLOCK_REASON      EXECUTE          FUNCTION                                                                                                                                                      
+FN_IS_SLOT_AVAILABLE     EXECUTE          FUNCTION                                                                                                                                                      
+PKG_AUTOMATION           EXECUTE          PACKAGE                                                                                                                                                       
+PKG_SECURE_SEARCH        EXECUTE          PACKAGE                                                                                                                                                       
+PRC_BOOK_ONLINE          EXECUTE          PROCEDURE                                                                                                                                                     
+PRC_CANCEL_BOOKING       EXECUTE          PROCEDURE                                                                                                                                                     
+VW_ALERTS                SELECT           VIEW                                                                                                                                                          
+VW_AUDIT_DAILY           SELECT           VIEW                                                                                                                                                          
+VW_AUDIT_RECENT          SELECT           VIEW                                                                                                                                                          
+VW_BOOKING_LOOKUP        SELECT           VIEW                                                                                                                                                          
+VW_COURT_LIST            SELECT           VIEW                                                                                                                                                          
+VW_COURT_SUMMARY         SELECT           VIEW                                                                                                                                                          
+VW_CUSTOMER_OPTIONS      SELECT           VIEW                                                                                                                                                          
+VW_DASHBOARD_KPIS        SELECT           VIEW                                                                                                                                                          
+VW_HOURLY_DEMAND         SELECT           VIEW                                                                                                                                                          
+VW_MONTHLY_INCOME        SELECT           VIEW                                                                                                                                                          
+VW_UPCOMING_BOOKINGS     SELECT           VIEW                                                                                                                                                          
+
+17 rows selected.
+
+Table privileges of SSFMS_API_ROLE (expected: no rows):
+
+no rows selected
+
