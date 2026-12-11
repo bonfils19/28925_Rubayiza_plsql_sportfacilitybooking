@@ -20,3 +20,16 @@ Tool Name: Lucid Chart
 - Audit log queries: [queries](queries)
 - SQL Trace and TKPROF comparison: [trace](trace)
 - Screenshots: [screenshots/phase6](screenshots/phase6)
+
+### Phase VII: Innovation and Presentation
+
+A JavaScript web system on top of the database, plus smart automation inside the PDB. Full details: [innovation/README.md](innovation/README.md)
+
+- Customer site (React, port 5173): book a court, find or cancel a booking; [innovation/apps/web](innovation/apps/web)
+- Admin app (React, port 5174): dashboard, upcoming bookings, customers, security log; [innovation/apps/admin](innovation/apps/admin)
+- API (NestJS, port 3000): connects as `SSFMS_API`, a role with no table privileges; every write calls a PL/SQL procedure and every value is a bind variable; [innovation/apps/api](innovation/apps/api)
+- Database additions (audit module column, `prc_book_online`, API views, `ssfms_api_role`, scheduler jobs): [innovation/sql](innovation/sql); install with `innovation/sql/innovation_run_all.sql`
+- The Phase VI rule still applies: a weekday booking from the website is refused with ORA-20100 and logged in `AUDIT_LOG`
+- Run: `pnpm install`, then `pnpm dev` in [innovation](innovation)
+- Screenshots: [innovation/screenshots](innovation/screenshots)
+- Presentation (9 slides): [presentation/SSFMS_Phase7_Presentation.pptx](presentation/SSFMS_Phase7_Presentation.pptx)
