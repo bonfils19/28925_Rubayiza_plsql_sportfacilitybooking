@@ -32,4 +32,4 @@ A JavaScript web system on top of the database, plus smart automation inside the
 - The Phase VI rule still applies: a weekday booking from the website is refused with ORA-20100 and logged in `AUDIT_LOG`
 - Run: `pnpm install`, then `pnpm dev` in [innovation](innovation)
 - Screenshots: [innovation/screenshots](innovation/screenshots)
-- Presentation (9 slides): [presentation/SSFMS_Phase7_Presentation.pptx](presentation/SSFMS_Phase7_Presentation.pptx)
+- Presentation (9 slides): [presentation/RBG_Sports_Booking_Phase7_Presentation.pptx](presentation/RBG_Sports_Booking_Phase7_Presentation.pptx)
