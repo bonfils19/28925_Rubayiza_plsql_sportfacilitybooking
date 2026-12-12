@@ -1,0 +1,19 @@
+
+1 row updated.
+
+
+Commit complete.
+
+
+SETTING_KEY               SETTING_VALUE DESCRIPTION                                                                                                                                                     
+------------------------- ------------- --------------------------------------------------                                                                                                              
+MAX_HOURS_PER_BOOKING                 4 Longest session a customer may book, in hours                                                                                                                   
+
+1 row selected.
+
+A 4-hour session is now accepted; a 5-hour one is refused with ORA-20006:
+4 hours at 18:00 in 30 days, free: Y                                                                                                                                                                    
+5 hours: ORA-20006: Hours booked must be between 1 and 4.                                                                                                                                               
+
+PL/SQL procedure successfully completed.
+
