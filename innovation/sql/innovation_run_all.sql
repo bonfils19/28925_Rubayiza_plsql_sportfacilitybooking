@@ -24,5 +24,6 @@ SET SERVEROUTPUT ON
 @@04_api_views.sql
 @@05_api_role.sql
 @@07_max_hours.sql
+@@08_prc_check_in.sql
 
 EXIT

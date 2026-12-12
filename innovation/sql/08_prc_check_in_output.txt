@@ -1,0 +1,21 @@
+USER is "GAEL_ADMIN"
+
+1 row merged.
+
+
+Commit complete.
+
+
+Procedure created.
+
+No errors.
+
+Grant succeeded.
+
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS                                         
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -------                                        
+PRC_CHECK_IN_BOOKING                                                                                                             PROCEDURE               VALID                                          
+
+1 row selected.
+
