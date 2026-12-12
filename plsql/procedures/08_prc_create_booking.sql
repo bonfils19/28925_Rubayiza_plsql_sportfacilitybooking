@@ -59,8 +59,9 @@ BEGIN
     WHEN NO_DATA_FOUND THEN RAISE e_customer_not_found;
   END;
 
-  -- 2. Only today or later, and a sensible group size.
-  IF v_booking_date IS NULL OR v_booking_date < TRUNC(SYSDATE) THEN
+  -- 2. Only a session that has not started yet, and a sensible group size.
+  IF v_booking_date IS NULL OR v_booking_date < TRUNC(SYSDATE)
+     OR v_booking_date + p_start_hour / 24 <= SYSDATE THEN
     RAISE e_past_date;
   END IF;
   IF p_players IS NULL OR p_players < 1 OR p_players > fn_get_setting('MAX_PLAYERS') THEN
@@ -159,8 +160,8 @@ EXCEPTION
     RAISE_APPLICATION_ERROR(-20004, 'Customer "' || p_customer_id || '" does not exist.');
   WHEN e_past_date THEN
     ROLLBACK TO sp_create_booking;
-    RAISE_APPLICATION_ERROR(-20002, 'Booking date ' || NVL(TO_CHAR(p_booking_date, 'YYYY-MM-DD'), '(none)') ||
-      ' is missing or in the past. Book today or later.');
+    RAISE_APPLICATION_ERROR(-20002, 'A session on ' || NVL(TO_CHAR(p_booking_date, 'YYYY-MM-DD'), '(no date)') ||
+      ' at ' || NVL(TO_CHAR(p_start_hour), '(no hour)') || ':00 is missing or has already started. Book a later time.');
   WHEN e_invalid_input THEN
     ROLLBACK TO sp_create_booking;
     RAISE_APPLICATION_ERROR(-20006, v_msg);
