@@ -182,3 +182,8 @@ export interface SecurityResponse {
   deniedPerDay: DeniedPerDay[];
   recent: AuditRow[];
 }
+
+// Ticket check-in. The QR code on a ticket holds "RBG-TICKET:<booking ID>:<customer ID>".
+export interface CheckInRequest {
+  code: string;
+}

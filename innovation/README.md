@@ -7,11 +7,12 @@
 A JavaScript full-stack system that works directly on the live PDB. It has four parts:
 
 1. **Customer website** (`apps/web`, port 5173)
-   - **Book a court**: pick a court, a date and a free start hour, then book with a customer ID or register as a new customer. The confirmation shows the customer ID to use next time. Calls `prc_book_online`.
-   - **My bookings**: enter your customer ID and your first, last or full name to see your upcoming and past bookings, and cancel any upcoming one. Calls `prc_cancel_booking`.
+   - **Book a court**: pick a court, a date and a free start hour, then book with a customer ID or register as a new customer. The confirmation shows the customer ID to use next time and a ticket with a QR code that can be downloaded as a PDF (`qrcode` and `jspdf`, made in the browser). Calls `prc_book_online`.
+   - **My bookings**: enter your customer ID and your first, last or full name to see your upcoming and past bookings, and cancel any upcoming one or download its ticket again. Calls `prc_cancel_booking`.
 2. **Admin app** (`apps/admin`, port 5174), for the facility owner
    - **Dashboard**: how the facility is doing: bookings, customers, money earned, cancellations and no-shows, with charts of money earned per month and per sport and the busiest hours.
    - **Bookings**: upcoming bookings with a cancel button.
+   - **Check-in**: staff scan the QR code on a ticket with the camera (`qr-scanner`), or type the booking ID and customer ID. `prc_check_in_booking` checks the ticket and marks it as used (`Completed`), so it cannot be used twice. It opens `CHECKIN_EARLY_MINUTES` (60) before the start and closes when the session ends. It changes `BOOKINGS`, so on a weekday or holiday it is refused like any other change.
    - **Customers**: every customer with their customer ID, and a search by name, so the owner can tell a customer who forgot their ID what it is.
    - **Security**: how many changes were allowed and refused, refused changes per day, and the latest changes with who made them (website, staff or database owner).
 3. **API** (`apps/api`, port 3000): a NestJS server that connects to Oracle as `SSFMS_API` and returns JSON. It calls PL/SQL procedures and reads views; it never writes to a table itself.
@@ -63,6 +64,7 @@ innovation/
 | `04_api_views.sql` | `vw_court_list`, `vw_customer_options`, `vw_booking_lookup`, `vw_alerts` |
 | `05_api_role.sql` | `ssfms_api_role`: only EXECUTE on the procedures and functions the API uses and SELECT on views; no table privileges |
 | `07_max_hours.sql` | raises the `MAX_HOURS_PER_BOOKING` setting from 2 to 4, so a customer can book up to 4 hours in one session; the PL/SQL checks already read this setting, so no code changes |
+| `08_prc_check_in.sql` | `prc_check_in_booking` and the `CHECKIN_EARLY_MINUTES` setting: marks a ticket as used when its QR code is scanned; errors ORA-20030 (no booking matches), ORA-20031 (cancelled or already used), ORA-20032 (too early or session over) |
 | `06_api_account_tests.sql` | tests run as `ssfms_api`: table access denied, views work, weekday booking denied, injection returns nothing |
 
 ## How to run
@@ -105,6 +107,7 @@ All paths start with `/api`.
 | `GET /admin/customers?q=` | `pkg_secure_search.find_customers` |
 | `GET /admin/bookings/upcoming` | `vw_upcoming_bookings` |
 | `POST /admin/bookings/:id/cancel` | `prc_cancel_booking` with the owner's reason |
+| `POST /admin/check-in` | `prc_check_in_booking` with the scanned code `RBG-TICKET:<booking ID>:<customer ID>` |
 | `GET /admin/security` | `vw_audit_daily`, `vw_audit_recent` |
 
 Database errors come back as JSON with the Oracle code and message: ORA-20000 to ORA-20999 (business rules) as HTTP 409, ORA-00942 / ORA-01031 (no access) as HTTP 403.

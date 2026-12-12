@@ -6,9 +6,10 @@ import type {
   CreateBookingResponse,
   CustomerOptions,
 } from '@ssfms/shared';
-import { Check, CircleCheck, Copy, Loader } from 'lucide-react';
+import { CircleCheck, Loader } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { ErrorAlert } from '@/components/error-alert';
+import { TicketCard, type TicketData } from '@/components/ticket';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -34,7 +35,6 @@ export function BookPage() {
   const [customerName, setCustomerName] = useState('');
   const [ageGroup, setAgeGroup] = useState('26-35');
   const [customerType, setCustomerType] = useState('Individual');
-  const [copied, setCopied] = useState(false);
 
   const courts = useQuery({ queryKey: ['courts'], queryFn: () => api<Court[]>('/courts') });
   const options = useQuery({ queryKey: ['options'], queryFn: () => api<CustomerOptions>('/options') });
@@ -56,7 +56,6 @@ export function BookPage() {
   function submit(event: FormEvent) {
     event.preventDefault();
     if (startHour === null) return;
-    setCopied(false);
     const customer =
       mode === 'existing' ? { customerId: customerId.trim() } : { customerName: customerName.trim(), ageGroup, customerType };
     booking.mutate({
@@ -71,12 +70,25 @@ export function BookPage() {
     });
   }
 
-  async function copyCustomerId(id: string) {
-    await navigator.clipboard.writeText(id);
-    setCopied(true);
-  }
-
   const court = courts.data?.find((c) => c.courtId === courtId);
+
+  // Built from what was sent, since the form resets its start time after a booking.
+  const sent = booking.variables;
+  const bookedCourt = courts.data?.find((c) => c.courtId === sent?.courtId);
+  const ticket: TicketData | null =
+    booking.data && sent && bookedCourt
+      ? {
+          bookingId: booking.data.bookingId,
+          customerId: booking.data.customerId,
+          customerName: sent.customerName,
+          courtName: bookedCourt.courtName,
+          sport: bookedCourt.sport,
+          date: sent.date,
+          startHour: sent.startHour,
+          hours: sent.hours,
+          priceCharged: booking.data.priceCharged,
+        }
+      : null;
 
   return (
     <div className="flex flex-col gap-6">
@@ -277,16 +289,15 @@ export function BookPage() {
               Booking ID <strong className="font-mono">{booking.data.bookingId}</strong>. Price charged{' '}
               {formatNumber(booking.data.priceCharged)}.
             </p>
-            <div className="flex flex-wrap items-center gap-2">
-              <span>
-                Your customer ID is <strong className="font-mono">{booking.data.customerId}</strong>. Use it the next
-                time you book, and to see or cancel your bookings under My bookings.
-              </span>
-              <Button type="button" size="sm" variant="outline" onClick={() => void copyCustomerId(booking.data.customerId)}>
-                {copied ? <Check /> : <Copy />}
-                {copied ? 'Copied' : 'Copy customer ID'}
-              </Button>
-            </div>
+            <p>
+              Your customer ID is <strong className="font-mono">{booking.data.customerId}</strong>. Use it the next time
+              you book, and to see or cancel your bookings under My bookings.
+            </p>
+            {ticket && (
+              <div className="mt-2 w-full">
+                <TicketCard ticket={ticket} />
+              </div>
+            )}
           </AlertDescription>
         </Alert>
       )}

@@ -1,11 +1,12 @@
 import { NavLink, useLocation } from "react-router-dom";
-import { CalendarDays, LayoutDashboard, ShieldCheck, Users } from "lucide-react";
+import { CalendarDays, LayoutDashboard, ScanLine, ShieldCheck, Users } from "lucide-react";
 import { cn } from "../../lib/cn";
 import type { NavItem } from "../../@types/nav";
 
 export const navData: NavItem[] = [
   { title: "Dashboard", url: "/", icon: LayoutDashboard },
   { title: "Bookings", url: "/bookings", icon: CalendarDays },
+  { title: "Check-in", url: "/check-in", icon: ScanLine },
   { title: "Customers", url: "/customers", icon: Users },
   { title: "Security", url: "/security", icon: ShieldCheck },
 ];

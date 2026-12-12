@@ -3,6 +3,7 @@ import type { BookingDetails, CancelBookingRequest, CancelBookingResponse } from
 import { CircleCheck, Loader, Search } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { ErrorAlert } from '@/components/error-alert';
+import { DownloadTicketButton } from '@/components/ticket';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -115,20 +116,36 @@ export function MyBookingPage() {
               {upcoming.length === 0 && <p className="text-sm text-muted-foreground">No upcoming bookings.</p>}
               {upcoming.map((b) => (
                 <BookingRow key={b.bookingId} b={b}>
-                  <Button
-                    variant="destructive"
-                    size="sm"
-                    disabled={cancel.isPending}
-                    onClick={() => {
-                      if (!window.confirm(`Cancel booking ${b.bookingId} on ${b.bookingDate}?`)) return;
-                      cancel.mutate({ bookingId: b.bookingId, body: { name: lookup!.name, reason: 'Customer request' } });
-                    }}
-                  >
-                    {cancel.isPending && cancel.variables?.bookingId === b.bookingId && (
-                      <Loader className="animate-spin" />
-                    )}
-                    Cancel
-                  </Button>
+                  <div className="flex gap-2">
+                    <DownloadTicketButton
+                      size="sm"
+                      ticket={{
+                        bookingId: b.bookingId,
+                        customerId: b.customerId,
+                        customerName: b.customerName,
+                        courtName: b.courtName,
+                        sport: b.sport,
+                        date: b.bookingDate,
+                        startHour: b.startHour,
+                        hours: b.hoursBooked,
+                        priceCharged: b.priceCharged,
+                      }}
+                    />
+                    <Button
+                      variant="destructive"
+                      size="sm"
+                      disabled={cancel.isPending}
+                      onClick={() => {
+                        if (!window.confirm(`Cancel booking ${b.bookingId} on ${b.bookingDate}?`)) return;
+                        cancel.mutate({ bookingId: b.bookingId, body: { name: lookup!.name, reason: 'Customer request' } });
+                      }}
+                    >
+                      {cancel.isPending && cancel.variables?.bookingId === b.bookingId && (
+                        <Loader className="animate-spin" />
+                      )}
+                      Cancel
+                    </Button>
+                  </div>
                 </BookingRow>
               ))}
             </CardContent>
