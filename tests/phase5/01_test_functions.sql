@@ -107,10 +107,10 @@ BEGIN
      AND fn_calc_booking_price(court_id, hours_booked, tier_id) <> original_price;
   pkg_test_util.check_num('F3-06', 'Normal: all loaded bookings, stored vs calculated (mismatches)', 0, v_num);
   BEGIN
-    v_num := fn_calc_booking_price('C01', 3, 'PEAK');
-    pkg_test_util.no_error('F3-07', 'Invalid: 3 hours (max is 2)', 'ORA-20006', v_num);
+    v_num := fn_calc_booking_price('C01', 5, 'PEAK');
+    pkg_test_util.no_error('F3-07', 'Invalid: 5 hours (over the maximum)', 'ORA-20006', v_num);
   EXCEPTION WHEN OTHERS THEN
-    pkg_test_util.check_error('F3-07', 'Invalid: 3 hours (max is 2)', 'ORA-20006', SQLCODE, SQLERRM);
+    pkg_test_util.check_error('F3-07', 'Invalid: 5 hours (over the maximum)', 'ORA-20006', SQLCODE, SQLERRM);
   END;
   BEGIN
     v_num := fn_calc_booking_price('C01', 0, 'PEAK');
@@ -197,10 +197,10 @@ BEGIN
     pkg_test_util.check_error('F6-09', 'Invalid: 21:00 for 2h ends after closing', 'ORA-20002', SQLCODE, SQLERRM);
   END;
   BEGIN
-    v_txt := fn_is_slot_available('C01', v_mon, 10, 3);
-    pkg_test_util.no_error('F6-10', 'Invalid: 3 hours', 'ORA-20006', v_txt);
+    v_txt := fn_is_slot_available('C01', v_mon, 10, 5);
+    pkg_test_util.no_error('F6-10', 'Invalid: 5 hours', 'ORA-20006', v_txt);
   EXCEPTION WHEN OTHERS THEN
-    pkg_test_util.check_error('F6-10', 'Invalid: 3 hours', 'ORA-20006', SQLCODE, SQLERRM);
+    pkg_test_util.check_error('F6-10', 'Invalid: 5 hours', 'ORA-20006', SQLCODE, SQLERRM);
   END;
   BEGIN
     v_txt := fn_is_slot_available('C99', v_mon, 10, 1);

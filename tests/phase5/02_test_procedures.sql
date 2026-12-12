@@ -185,11 +185,11 @@ BEGIN
   END;
   BEGIN
     prc_create_booking(p_customer_id => 'CU0016', p_court_id => 'C02', p_booking_date => v_mon, p_start_hour => 10,
-                       p_hours_booked => 3, p_players => 2, p_payment_method => 'Card',
+                       p_hours_booked => 5, p_players => 2, p_payment_method => 'Card',
                        p_booking_id => v_id, p_price_charged => v_price);
-    pkg_test_util.no_error('P2-17', 'Invalid: 3 hours', 'ORA-20006', v_id);
+    pkg_test_util.no_error('P2-17', 'Invalid: 5 hours', 'ORA-20006', v_id);
   EXCEPTION WHEN OTHERS THEN
-    pkg_test_util.check_error('P2-17', 'Invalid: 3 hours', 'ORA-20006', SQLCODE, SQLERRM);
+    pkg_test_util.check_error('P2-17', 'Invalid: 5 hours', 'ORA-20006', SQLCODE, SQLERRM);
   END;
   BEGIN
     prc_create_booking(p_customer_id => 'CU0016', p_court_id => 'C02', p_booking_date => v_mon, p_start_hour => 10,

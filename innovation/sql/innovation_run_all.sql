@@ -23,5 +23,6 @@ SET SERVEROUTPUT ON
 @@03_prc_book_online.sql
 @@04_api_views.sql
 @@05_api_role.sql
+@@07_max_hours.sql
 
 EXIT
