@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { BookingDetails, CancelBookingRequest, CancelBookingResponse } from '@ssfms/shared';
 import { CircleCheck, Loader, Search } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { ErrorAlert } from '@/components/error-alert';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -13,55 +13,69 @@ import { api } from '@/lib/api';
 import { formatHour, formatNumber } from '@/lib/utils';
 
 interface Lookup {
-  bookingId: string;
+  customerId: string;
   name: string;
+}
+
+function today(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 export function MyBookingPage() {
   const queryClient = useQueryClient();
-  const [bookingId, setBookingId] = useState('');
+  const [customerId, setCustomerId] = useState('');
   const [name, setName] = useState('');
   const [lookup, setLookup] = useState<Lookup | null>(null);
-  const [reason, setReason] = useState('Customer request');
 
-  const booking = useQuery({
-    queryKey: ['booking', lookup?.bookingId, lookup?.name],
+  const bookings = useQuery({
+    queryKey: ['my-bookings', lookup?.customerId, lookup?.name],
     queryFn: () =>
-      api<BookingDetails>(`/bookings/${encodeURIComponent(lookup!.bookingId)}?name=${encodeURIComponent(lookup!.name)}`),
+      api<BookingDetails[]>(
+        `/bookings?customerId=${encodeURIComponent(lookup!.customerId)}&name=${encodeURIComponent(lookup!.name)}`,
+      ),
     enabled: lookup !== null,
   });
 
   const cancel = useMutation({
-    mutationFn: (body: CancelBookingRequest) =>
-      api<CancelBookingResponse>(`/bookings/${encodeURIComponent(lookup!.bookingId)}/cancel`, body),
-    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ['booking'] }),
+    mutationFn: ({ bookingId, body }: { bookingId: string; body: CancelBookingRequest }) =>
+      api<CancelBookingResponse>(`/bookings/${encodeURIComponent(bookingId)}/cancel`, body),
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ['my-bookings'] }),
   });
 
   function find(event: FormEvent) {
     event.preventDefault();
     cancel.reset();
-    setLookup({ bookingId: bookingId.trim(), name: name.trim() });
+    setLookup({ customerId: customerId.trim(), name: name.trim() });
   }
 
-  const b = booking.data;
+  const now = today();
+  const hour = new Date().getHours();
+  const isUpcoming = (b: BookingDetails) =>
+    b.status === 'Booked' && (b.bookingDate > now || (b.bookingDate === now && b.startHour > hour));
+  const list = bookings.data ?? [];
+  const upcoming = list.filter(isUpcoming).reverse();
+  const past = list.filter((b) => !isUpcoming(b));
 
   return (
     <div className="flex flex-col gap-6">
       <Card>
         <CardHeader>
-          <CardTitle>Find my booking</CardTitle>
-          <CardDescription>Enter your booking ID and the name the booking was made under.</CardDescription>
+          <CardTitle>My bookings</CardTitle>
+          <CardDescription>
+            Enter your customer ID and your first name, last name or full name. Forgot your ID? Ask at the front desk.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={find} className="grid gap-4 sm:grid-cols-[1fr_2fr_auto] sm:items-end">
             <div className="grid gap-2">
-              <Label htmlFor="booking-id">Booking ID</Label>
+              <Label htmlFor="customer-id">Customer ID</Label>
               <Input
-                id="booking-id"
-                placeholder="BK00505"
+                id="customer-id"
+                placeholder="CU0016"
                 maxLength={10}
-                value={bookingId}
-                onChange={(e) => setBookingId(e.target.value)}
+                value={customerId}
+                onChange={(e) => setCustomerId(e.target.value)}
                 required
               />
             </div>
@@ -69,62 +83,15 @@ export function MyBookingPage() {
               <Label htmlFor="name">Name</Label>
               <Input id="name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} required />
             </div>
-            <Button type="submit" disabled={booking.isFetching}>
-              {booking.isFetching ? <Loader className="animate-spin" /> : <Search />}
+            <Button type="submit" disabled={bookings.isFetching}>
+              {bookings.isFetching ? <Loader className="animate-spin" /> : <Search />}
               Find
             </Button>
           </form>
         </CardContent>
       </Card>
 
-      {booking.isError && <ErrorAlert error={booking.error} title="Booking not found" />}
-
-      {b && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-3">
-              Booking {b.bookingId}
-              <Badge variant={b.status === 'Booked' ? 'default' : 'secondary'}>{b.status}</Badge>
-            </CardTitle>
-            <CardDescription>
-              {b.customerName} ({b.customerId})
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-6">
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
-              <Item label="Court" value={`${b.courtName} (${b.sport})`} />
-              <Item label="Date" value={b.bookingDate} />
-              <Item label="Time" value={`${formatHour(b.startHour)} for ${b.hoursBooked} hour${b.hoursBooked > 1 ? 's' : ''}`} />
-              <Item label="Players" value={String(b.players)} />
-              <Item label="Price charged" value={formatNumber(b.priceCharged)} />
-              <Item label="Refund" value={formatNumber(b.refundAmount)} />
-              <Item label="Payment" value={b.paymentMethod ?? 'None'} />
-              <Item label="Booked through" value={b.bookedVia} />
-              {b.cancelReason && <Item label="Cancel reason" value={b.cancelReason} />}
-            </dl>
-
-            {b.status === 'Booked' && (
-              <form
-                className="grid gap-3 border-t pt-4 sm:grid-cols-[2fr_auto] sm:items-end"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  cancel.mutate({ name: lookup!.name, reason: reason.trim() });
-                }}
-              >
-                <div className="grid gap-2">
-                  <Label htmlFor="reason">Reason for cancelling</Label>
-                  <Input id="reason" maxLength={40} value={reason} onChange={(e) => setReason(e.target.value)} required />
-                </div>
-                <Button type="submit" variant="destructive" disabled={cancel.isPending}>
-                  {cancel.isPending && <Loader className="animate-spin" />}
-                  Cancel booking
-                </Button>
-              </form>
-            )}
-          </CardContent>
-        </Card>
-      )}
-
+      {bookings.isError && <ErrorAlert error={bookings.error} title="No bookings found" />}
       {cancel.isError && <ErrorAlert error={cancel.error} title="The cancellation was not accepted" />}
       {cancel.isSuccess && (
         <Alert variant="success">
@@ -133,15 +100,74 @@ export function MyBookingPage() {
           <AlertDescription>Refund: {formatNumber(cancel.data.refund)}.</AlertDescription>
         </Alert>
       )}
+
+      {bookings.isSuccess && (
+        <>
+          <Card>
+            <CardHeader>
+              <CardTitle>Coming up</CardTitle>
+              <CardDescription>
+                {list[0].customerName} ({list[0].customerId}). Cancel any session you will not use; the refund
+                depends on how early you cancel.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-3">
+              {upcoming.length === 0 && <p className="text-sm text-muted-foreground">No upcoming bookings.</p>}
+              {upcoming.map((b) => (
+                <BookingRow key={b.bookingId} b={b}>
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    disabled={cancel.isPending}
+                    onClick={() => {
+                      if (!window.confirm(`Cancel booking ${b.bookingId} on ${b.bookingDate}?`)) return;
+                      cancel.mutate({ bookingId: b.bookingId, body: { name: lookup!.name, reason: 'Customer request' } });
+                    }}
+                  >
+                    {cancel.isPending && cancel.variables?.bookingId === b.bookingId && (
+                      <Loader className="animate-spin" />
+                    )}
+                    Cancel
+                  </Button>
+                </BookingRow>
+              ))}
+            </CardContent>
+          </Card>
+
+          {past.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Past and cancelled</CardTitle>
+                <CardDescription>Sessions that are over or were cancelled.</CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-3">
+                {past.map((b) => (
+                  <BookingRow key={b.bookingId} b={b} />
+                ))}
+              </CardContent>
+            </Card>
+          )}
+        </>
+      )}
     </div>
   );
 }
 
-function Item({ label, value }: { label: string; value: string }) {
+function BookingRow({ b, children }: { b: BookingDetails; children?: ReactNode }) {
   return (
-    <div>
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="font-medium">{value}</dd>
+    <div className="flex flex-wrap items-center justify-between gap-3 border p-3 text-sm">
+      <div className="grid gap-1">
+        <div className="flex items-center gap-2 font-medium">
+          {b.courtName} ({b.sport})
+          <Badge variant={b.status === 'Booked' ? 'default' : 'secondary'}>{b.status}</Badge>
+        </div>
+        <div className="text-muted-foreground">
+          {b.bookingDate}, {formatHour(b.startHour)} for {b.hoursBooked} hour{b.hoursBooked > 1 ? 's' : ''} ·{' '}
+          {formatNumber(b.priceCharged)}
+          {b.refundAmount > 0 && <> · refund {formatNumber(b.refundAmount)}</>} · {b.bookingId}
+        </div>
+      </div>
+      {children}
     </div>
   );
 }

@@ -4,15 +4,26 @@ import oracledb from 'oracledb';
 import { OracleService } from '../database/oracle.service';
 import { CreateBookingDto } from './bookings.dto';
 
-const FIND_BY_ID_AND_NAME = `
+// The name matches when it is the full name or any one whole word of it (first or last name).
+// INSTR, not LIKE, so % and _ typed by a customer are not wildcards.
+const SELECT_BOOKING = `
   SELECT booking_id AS "bookingId", customer_id AS "customerId", customer_name AS "customerName",
          TO_CHAR(booking_date, 'YYYY-MM-DD') AS "bookingDate", start_hour AS "startHour",
          hours_booked AS "hoursBooked", court_id AS "courtId", court_name AS "courtName", sport AS "sport",
          players AS "players", status AS "status", booked_via AS "bookedVia", cancel_reason AS "cancelReason",
          price_charged AS "priceCharged", refund_amount AS "refundAmount", payment_method AS "paymentMethod"
-    FROM vw_booking_lookup
+    FROM vw_booking_lookup`;
+
+const FIND_BY_ID_AND_NAME = `${SELECT_BOOKING}
    WHERE booking_id = UPPER(TRIM(:bookingId))
-     AND UPPER(customer_name) = UPPER(TRIM(:customerName))`;
+     AND INSTR(' ' || UPPER(customer_name) || ' ', ' ' || UPPER(TRIM(:customerName)) || ' ') > 0`;
+
+// Newest first, so upcoming sessions are at the top; capped so a regular customer's history stays short.
+const FIND_BY_CUSTOMER = `${SELECT_BOOKING}
+   WHERE customer_id = UPPER(TRIM(:customerId))
+     AND INSTR(' ' || UPPER(customer_name) || ' ', ' ' || UPPER(TRIM(:customerName)) || ' ') > 0
+   ORDER BY booking_date DESC, start_hour DESC
+   FETCH FIRST 50 ROWS ONLY`;
 
 @Injectable()
 export class BookingsRepository {
@@ -56,9 +67,9 @@ export class BookingsRepository {
     });
   }
 
-  findByIdAndName(bookingId: string, customerName: string): Promise<BookingDetails | undefined> {
+  findByCustomer(customerId: string, customerName: string): Promise<BookingDetails[]> {
     return this.db.withConnection('ssfms-web', (conn) =>
-      this.db.queryOne<BookingDetails>(conn, FIND_BY_ID_AND_NAME, { bookingId, customerName }),
+      this.db.query<BookingDetails>(conn, FIND_BY_CUSTOMER, { customerId, customerName }),
     );
   }
 

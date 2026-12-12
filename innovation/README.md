@@ -8,7 +8,7 @@ A JavaScript full-stack system that works directly on the live PDB. It has four 
 
 1. **Customer website** (`apps/web`, port 5173)
    - **Book a court**: pick a court, a date and a free start hour, then book with a customer ID or register as a new customer. The confirmation shows the customer ID to use next time. Calls `prc_book_online`.
-   - **My booking**: find a booking by its ID and the customer's name, and cancel it. Calls `prc_cancel_booking`.
+   - **My bookings**: enter your customer ID and your first, last or full name to see your upcoming and past bookings, and cancel any upcoming one. Calls `prc_cancel_booking`.
 2. **Admin app** (`apps/admin`, port 5174), for the facility owner
    - **Dashboard**: how the facility is doing: bookings, customers, money earned, cancellations and no-shows, with charts of money earned per month and per sport and the busiest hours.
    - **Bookings**: upcoming bookings with a cancel button.
@@ -62,6 +62,7 @@ innovation/
 | `03_prc_book_online.sql` | `prc_book_online`: registers a new customer if needed, then calls `prc_create_booking` with `p_booked_via => 'Web'`, all inside one savepoint |
 | `04_api_views.sql` | `vw_court_list`, `vw_customer_options`, `vw_booking_lookup`, `vw_alerts` |
 | `05_api_role.sql` | `ssfms_api_role`: only EXECUTE on the procedures and functions the API uses and SELECT on views; no table privileges |
+| `07_max_hours.sql` | raises the `MAX_HOURS_PER_BOOKING` setting from 2 to 4, so a customer can book up to 4 hours in one session; the PL/SQL checks already read this setting, so no code changes |
 | `06_api_account_tests.sql` | tests run as `ssfms_api`: table access denied, views work, weekday booking denied, injection returns nothing |
 
 ## How to run
@@ -98,7 +99,7 @@ All paths start with `/api`.
 | `GET /courts`, `GET /options` | `vw_court_list`, `vw_customer_options` (form choices) |
 | `GET /availability?courtId=C01&date=2026-12-12` | `fn_is_slot_available` for every hour from 06:00 to 21:00 |
 | `POST /bookings` | `prc_book_online` |
-| `GET /bookings/:id?name=` | `vw_booking_lookup`, only when the name matches |
+| `GET /bookings?customerId=&name=` | `vw_booking_lookup`: that customer's latest 50 bookings, only when the name is the full name or one whole word of it |
 | `POST /bookings/:id/cancel` | `prc_cancel_booking`, only when the name matches |
 | `GET /admin/dashboard/summary`, `/monthly`, `/by-sport`, `/hourly` | `vw_dashboard_kpis`, `vw_monthly_income`, `vw_court_summary`, `vw_hourly_demand` |
 | `GET /admin/customers?q=` | `pkg_secure_search.find_customers` |

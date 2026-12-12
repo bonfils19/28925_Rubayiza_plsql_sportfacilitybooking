@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, Param, Post, Query } from '@nestjs/common';
 import type { BookingDetails, CancelBookingResponse, CreateBookingResponse } from '@ssfms/shared';
-import { CancelBookingDto, CreateBookingDto, FindBookingQueryDto } from './bookings.dto';
+import { CancelBookingDto, CreateBookingDto, FindCustomerBookingsQueryDto } from './bookings.dto';
 import { BookingsService } from './bookings.service';
 
 @Controller('bookings')
@@ -12,9 +12,9 @@ export class BookingsController {
     return this.bookings.create(dto);
   }
 
-  @Get(':id')
-  find(@Param('id') id: string, @Query() query: FindBookingQueryDto): Promise<BookingDetails> {
-    return this.bookings.find(id, query.name);
+  @Get()
+  findForCustomer(@Query() query: FindCustomerBookingsQueryDto): Promise<BookingDetails[]> {
+    return this.bookings.findForCustomer(query.customerId, query.name);
   }
 
   @Post(':id/cancel')

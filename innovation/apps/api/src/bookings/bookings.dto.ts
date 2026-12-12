@@ -49,7 +49,11 @@ export class CreateBookingDto {
   promoCode?: string;
 }
 
-export class FindBookingQueryDto {
+export class FindCustomerBookingsQueryDto {
+  @IsString()
+  @Length(1, 10)
+  customerId!: string;
+
   @IsString()
   @Length(1, 100)
   name!: string;

@@ -71,7 +71,7 @@ export function BookPage() {
     });
   }
 
-  async function copyBookingId(id: string) {
+  async function copyCustomerId(id: string) {
     await navigator.clipboard.writeText(id);
     setCopied(true);
   }
@@ -164,6 +164,8 @@ export function BookPage() {
                 <NativeSelect id="hours" value={hours} onChange={(e) => setHours(Number(e.target.value))}>
                   <option value={1}>1 hour</option>
                   <option value={2}>2 hours</option>
+                  <option value={3}>3 hours</option>
+                  <option value={4}>4 hours</option>
                 </NativeSelect>
               </div>
               <div className="grid gap-2">
@@ -271,21 +273,20 @@ export function BookPage() {
           <CircleCheck />
           <AlertTitle>Booking confirmed</AlertTitle>
           <AlertDescription>
+            <p>
+              Booking ID <strong className="font-mono">{booking.data.bookingId}</strong>. Price charged{' '}
+              {formatNumber(booking.data.priceCharged)}.
+            </p>
             <div className="flex flex-wrap items-center gap-2">
               <span>
-                Booking ID <strong className="font-mono">{booking.data.bookingId}</strong>. Price charged{' '}
-                {formatNumber(booking.data.priceCharged)}.
+                Your customer ID is <strong className="font-mono">{booking.data.customerId}</strong>. Use it the next
+                time you book, and to see or cancel your bookings under My bookings.
               </span>
-              <Button type="button" size="sm" variant="outline" onClick={() => void copyBookingId(booking.data.bookingId)}>
+              <Button type="button" size="sm" variant="outline" onClick={() => void copyCustomerId(booking.data.customerId)}>
                 {copied ? <Check /> : <Copy />}
-                {copied ? 'Copied' : 'Copy booking ID'}
+                {copied ? 'Copied' : 'Copy customer ID'}
               </Button>
             </div>
-            <p>
-              Your customer ID is <strong className="font-mono">{booking.data.customerId}</strong>. Use it the next time
-              you book.
-            </p>
-            <p className="text-xs">Keep the booking ID and your name to find or cancel this booking later.</p>
           </AlertDescription>
         </Alert>
       )}
