@@ -1,6 +1,6 @@
 import type { ApiErrorResponse } from "@ssfms/shared";
 
-const API_URL = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:3000/api";
+const API_URL = import.meta.env.VITE_API_URL ?? "/api";
 
 export class ApiError extends Error {
   readonly status: number;
